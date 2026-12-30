@@ -7,7 +7,21 @@ const I18N = {
     nav_showcase: "Tampilan Asli",
     nav_catalog: "Katalog 20 Tema",
     nav_install: "Pasang Plugin",
+    cta_download_hub: "Unduh Android & Windows (v1.1.0)",
     cta_download_apk: "Unduh Android APK (v1.1.0 · 15 MB)",
+    mq_kicker: "DINDING KARYA NUSANTARA · 20 DAERAH",
+    mq_title: "Dari Sabang sampai Merauke, Hidup di Layarmu",
+    mq_sub: "Sentuh atau arahkan kursor untuk menjeda, lalu ketuk kartu daerah mana saja untuk melihat 5 tangkapan layar aslinya.",
+    mq_pause: "Jeda Aliran",
+    mq_play: "Alirkan Lagi",
+    dock_android: "Android",
+    dock_windows: "Windows",
+    share_kicker: "BAGIKAN KALDERA NUSANTARA",
+    share_title: "Ajak Teman Nikmati Musik Nusantara",
+    share_desc: "Bagikan halaman resmi Kaldera Nusantara (Android APK & Windows Setup v1.1.0) lewat WhatsApp atau salin tautannya.",
+    share_copy: "Salin",
+    share_wa: "Bagikan ke WhatsApp",
+    share_native: "Bagikan via Aplikasi Lain…",
     dl_kicker: "RILIS RESMI · GRATIS & TANPA IKLAN",
     dl_title: "Unduh Kaldera Nusantara",
     dl_sub: "Satu ruang dengar musik & budaya Nusantara untuk Android dan Windows PC — lengkap dengan Studio Audio DSP, 5 tema bawaan HD, Toko Tema Online 15 daerah, dan Auto-Update Checker.",
@@ -81,7 +95,21 @@ const I18N = {
     nav_showcase: "Live Showcase",
     nav_catalog: "20 Themes",
     nav_install: "Install Plugin",
+    cta_download_hub: "Download Android & Windows (v1.1.0)",
     cta_download_apk: "Download Android APK (v1.1.0 · 15 MB)",
+    mq_kicker: "NUSANTARA THEME WALL · 20 REGIONS",
+    mq_title: "From Sabang to Merauke, Alive on Your Screen",
+    mq_sub: "Hover or tap to pause, then tap any regional card to explore its 5 real screenshots and theme palette.",
+    mq_pause: "Pause Flow",
+    mq_play: "Resume Flow",
+    dock_android: "Android",
+    dock_windows: "Windows",
+    share_kicker: "SHARE KALDERA NUSANTARA",
+    share_title: "Share Indonesian Music & Heritage",
+    share_desc: "Share the official Kaldera Nusantara website (Android APK & Windows Setup v1.1.0) on WhatsApp or copy the link.",
+    share_copy: "Copy",
+    share_wa: "Share on WhatsApp",
+    share_native: "Share via Another App…",
     dl_kicker: "OFFICIAL RELEASE · FREE & AD-FREE",
     dl_title: "Download Kaldera Nusantara",
     dl_sub: "One Indonesian music & culture listening space for Android and Windows PC — complete with Studio Audio DSP, 5 HD built-in themes, an Online 15-Region Theme Store, and Auto-Update Checker.",
@@ -263,6 +291,9 @@ function applyLang(lang) {
   const muteText = document.getElementById("stageMuteText");
   const vid = document.getElementById("heroTrailerVideo");
   if (muteText && vid) muteText.textContent = vid.muted ? dict.stage_unmute : dict.stage_muted_on;
+  const mqLabel = document.getElementById("marqueeToggleLabel");
+  const mqWall = document.getElementById("marqueeWall");
+  if (mqLabel && mqWall) mqLabel.textContent = mqWall.classList.contains("is-paused") ? dict.mq_play : dict.mq_pause;
   const searchInput = document.getElementById("catalogSearch");
   if (searchInput) {
     searchInput.placeholder =
@@ -452,7 +483,9 @@ const catalogCount = document.getElementById("catalogCount");
 const catalogSearch = document.getElementById("catalogSearch");
 const filterChips = [...document.querySelectorAll(".filter-chip")];
 const modal = document.getElementById("themeModal");
+const shareModal = document.getElementById("shareModal");
 const resetAccentBtn = document.getElementById("resetAccentBtn");
+let customThemePreviewActive = false;
 
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
@@ -595,14 +628,20 @@ function openThemeModal(item) {
 
 document.getElementById("modalApplyAccentBtn").addEventListener("click", () => {
   if (!activeModalItem) return;
+  customThemePreviewActive = true;
   document.documentElement.style.setProperty("--accent", activeModalItem.hexAccent);
+  document.documentElement.style.setProperty("--scroll-orb-a", activeModalItem.hexAccent);
+  document.documentElement.style.setProperty("--scroll-orb-b", activeModalItem.hexAccent);
   setColorScheme(activeModalItem.isDark ? "dark" : "light", false);
   resetAccentBtn.hidden = false;
   showToast(`Tema ${activeModalItem.displayName} (${activeModalItem.isDark ? "Gelap" : "Cerah"}) diterapkan ke halaman ini!`);
 });
 
 resetAccentBtn.addEventListener("click", () => {
+  customThemePreviewActive = false;
   document.documentElement.style.removeProperty("--accent");
+  document.documentElement.style.removeProperty("--scroll-orb-a");
+  document.documentElement.style.removeProperty("--scroll-orb-b");
   try {
     const saved = localStorage.getItem("color-scheme");
     metaScheme.content = saved ?? "light dark";
@@ -713,7 +752,7 @@ async function closeTopLayer(el) {
   el.close();
 }
 
-for (const dlg of [modal, lightbox]) {
+for (const dlg of [modal, lightbox, shareModal].filter(Boolean)) {
   dlg.addEventListener("cancel", (e) => {
     e.preventDefault();
     closeTopLayer(dlg);
@@ -744,6 +783,200 @@ function showToast(msg) {
   }, 3200);
 }
 
+// =========================================================================
+// 8. Spotify × Nusantara v2.0: Scroll-Reactive Ambient, Marquee Wall & Dock
+// =========================================================================
+
+function buildMarqueeCard(item, isClone = false) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "marquee-card";
+  btn.style.setProperty("--mq-accent", item.hexAccent);
+  if (isClone) {
+    btn.dataset.clone = "1";
+    btn.tabIndex = -1;
+    btn.setAttribute("aria-hidden", "true");
+  }
+  btn.innerHTML = `
+    <img class="marquee-card-bg" src="${item.backdrop}" alt="" loading="lazy" decoding="async" width="178" height="248">
+    <div class="marquee-card-scrim" aria-hidden="true"></div>
+    <img class="marquee-card-mascot" src="${item.mascot}" alt="${isClone ? "" : item.displayName}" loading="lazy" decoding="async" width="160" height="160">
+    <div class="marquee-card-top">
+      <span class="marquee-dot" aria-hidden="true"></span>
+      <span class="marquee-tag">${item.kind === "builtin" ? "Resmi" : ".kplug"}</span>
+    </div>
+    <div class="marquee-card-meta">
+      <small>${item.region}</small>
+      <strong>${item.displayName}</strong>
+    </div>
+  `;
+  btn.addEventListener("click", () => openThemeModal(item));
+  return btn;
+}
+
+function renderMarqueeWall() {
+  const trackA = document.getElementById("marqueeTrackA");
+  const trackB = document.getElementById("marqueeTrackB");
+  if (!trackA || !trackB || !allThemes.length) return;
+
+  const half = Math.ceil(allThemes.length / 2);
+  const rowA = allThemes.slice(0, half);
+  const rowB = allThemes.slice(half);
+
+  const fillTrack = (trackEl, items) => {
+    trackEl.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    items.forEach((item) => frag.appendChild(buildMarqueeCard(item, false)));
+    items.forEach((item) => frag.appendChild(buildMarqueeCard(item, true)));
+    trackEl.appendChild(frag);
+  };
+
+  fillTrack(trackA, rowA);
+  fillTrack(trackB, rowB.length ? rowB : rowA);
+}
+
+// Marquee Pause / Play Control
+const marqueeWall = document.getElementById("marqueeWall");
+const marqueeToggleBtn = document.getElementById("marqueeToggleBtn");
+const marqueeToggleIcon = document.getElementById("marqueeToggleIcon");
+const marqueeToggleLabel = document.getElementById("marqueeToggleLabel");
+if (marqueeToggleBtn && marqueeWall) {
+  marqueeToggleBtn.addEventListener("click", () => {
+    const paused = marqueeWall.classList.toggle("is-paused");
+    marqueeToggleBtn.setAttribute("aria-pressed", String(paused));
+    marqueeToggleIcon.textContent = paused ? "▶" : "❚❚";
+    marqueeToggleLabel.textContent = paused ? I18N[currentLang].mq_play : I18N[currentLang].mq_pause;
+  });
+}
+
+// Scroll-Reactive Ambient Zones + Editorial Reveal + Reading Progress Bar
+(function initScrollExperience() {
+  const root = document.documentElement;
+  const progressBar = document.getElementById("scrollProgressBar");
+  const floatingDock = document.getElementById("floatingDock");
+  const heroEl = document.getElementById("heroSection");
+  const unduhEl = document.getElementById("unduh");
+
+  root.dataset.ambientActive = "hero";
+
+  // 1) Thin reading progress ribbon (rAF-throttled)
+  let scrollTick = false;
+  function updateProgress() {
+    scrollTick = false;
+    if (!progressBar) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    progressBar.style.width = `${pct.toFixed(1)}%`;
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(updateProgress);
+      }
+    },
+    { passive: true },
+  );
+
+  if (typeof IntersectionObserver !== "function") {
+    document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
+    return;
+  }
+
+  // 2) Ambient color zone observer
+  const zoneObserver = new IntersectionObserver(
+    (entries) => {
+      if (customThemePreviewActive) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target.dataset.ambientZone) {
+          root.dataset.ambientActive = entry.target.dataset.ambientZone;
+        }
+      }
+    },
+    { rootMargin: "-38% 0px -46% 0px", threshold: 0 },
+  );
+  document.querySelectorAll("[data-ambient-zone]").forEach((sec) => zoneObserver.observe(sec));
+
+  // 3) Smooth editorial section reveal
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.06, rootMargin: "0px 0px -40px 0px" },
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+  // 4) Sticky Floating Download & Share Dock (shown once past Hero & not over #unduh)
+  if (floatingDock && heroEl && unduhEl) {
+    let heroVisible = true;
+    let unduhVisible = false;
+    const syncDock = () => {
+      const show = !heroVisible && !unduhVisible;
+      if (show) {
+        floatingDock.hidden = false;
+        requestAnimationFrame(() => floatingDock.classList.add("is-visible"));
+      } else {
+        floatingDock.classList.remove("is-visible");
+      }
+      document.body.classList.toggle("has-floating-dock", show);
+    };
+
+    const dockObs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.target === heroEl) heroVisible = e.isIntersecting;
+          if (e.target === unduhEl) unduhVisible = e.isIntersecting;
+        }
+        syncDock();
+      },
+      { threshold: 0.12 },
+    );
+    dockObs.observe(heroEl);
+    dockObs.observe(unduhEl);
+  }
+})();
+
+// Share Modal + Native Web Share API + Clipboard Copy
+(function initShareControls() {
+  const shareUrl = "https://kaldera-nusantara.github.io/";
+  const openShare = () => {
+    if (!shareModal) return;
+    const nativeBtn = document.getElementById("shareNativeBtn");
+    if (nativeBtn) nativeBtn.hidden = typeof navigator.share !== "function";
+    if (!shareModal.open) shareModal.showModal();
+  };
+
+  document.getElementById("headerShareBtn")?.addEventListener("click", openShare);
+  document.getElementById("dockShareBtn")?.addEventListener("click", openShare);
+
+  document.getElementById("shareCopyBtn")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(currentLang === "id" ? "Tautan Kaldera Nusantara berhasil disalin!" : "Kaldera Nusantara link copied!");
+    } catch {
+      showToast(shareUrl);
+    }
+  });
+
+  document.getElementById("shareNativeBtn")?.addEventListener("click", async () => {
+    if (typeof navigator.share !== "function") return;
+    try {
+      await navigator.share({
+        title: "Kaldera Nusantara v1.1.0",
+        text: "Ruang dengar musik & 20 tema budaya Indonesia untuk Android & Windows PC!",
+        url: shareUrl,
+      });
+      closeTopLayer(shareModal);
+    } catch {}
+  });
+})();
+
 // Load 20-Theme + 100-Screenshot Catalog JSON
 fetch("assets/catalog.json")
   .then((r) => r.json())
@@ -757,6 +990,7 @@ fetch("assets/catalog.json")
       btn.setAttribute("download", data.masterPack.fileName);
       badge.textContent = `MASTER PACK v1.2.0 · ${data.masterPack.sizeMb} MB · 15 TEMA SEKALIGUS`;
     }
+    renderMarqueeWall();
     renderShowcase("builtin_bromo");
     renderCatalog();
   })

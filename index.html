@@ -12,8 +12,8 @@
     } catch {}
   </script>
   <title>Kaldera Nusantara — Ruang Dengar Musik &amp; Budaya Indonesia</title>
-  <meta name="description" content="Kaldera Nusantara — Pemutar musik Android open-source dengan 20 tema &amp; maskot budaya Indonesia, 100 tangkapan layar asli, Studio Audio DSP C++ NDK 32-bit float, dan ekosistem plugin .kplug.">
-  <meta name="keywords" content="Kaldera Nusantara, pemutar musik Android, tema budaya Indonesia, plugin kplug, Audio DSP NDK, Material 3 Expressive, musik Nusantara, aplikasi open source Indonesia">
+  <meta name="description" content="Kaldera Nusantara — Ruang dengar musik &amp; budaya Indonesia untuk Android dan Windows PC dengan 20 tema &amp; maskot budaya Nusantara, 100 tangkapan layar asli, Studio Audio DSP, dan ekosistem plugin .kplug.">
+  <meta name="keywords" content="Kaldera Nusantara, pemutar musik Android, pemutar musik Windows, tema budaya Indonesia, plugin kplug, Audio DSP NDK, Material 3 Expressive, musik Nusantara, aplikasi open source Indonesia">
   <meta name="author" content="DarkNess · Kaldera Nusantara">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kaldera-nusantara.github.io/">
@@ -43,7 +43,7 @@
       "@type": "SoftwareApplication",
       "name": "Kaldera Nusantara",
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Android",
+      "operatingSystem": "Android, Windows",
       "softwareVersion": "1.1.0",
       "url": "https://kaldera-nusantara.github.io/",
       "image": "https://kaldera-nusantara.github.io/assets/frames/01_bromo_fajar_frame.jpg",
@@ -67,7 +67,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-a"></span>
+    <span class="ambient-orb ambient-orb-b"></span>
+  </div>
 
   <!-- Sticky Frosted Glass Header -->
   <header class="site-header">
@@ -89,6 +93,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="headerShareBtn" class="pill-btn pill-icon" aria-label="Bagikan Kaldera Nusantara" title="Bagikan">
+          <span aria-hidden="true">↗</span>
+        </button>
         <button type="button" id="langToggle" class="pill-btn pill-ghost" aria-label="Ganti bahasa Indonesia atau English">
           <span id="langLabel">ID</span>
         </button>
@@ -102,7 +109,7 @@
 
   <main id="top">
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="heroSection" data-ambient-zone="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-pill">
@@ -120,8 +127,8 @@
           </p>
 
           <div class="hero-cta">
-            <a href="downloads/Kaldera-Nusantara-v1.1.0.apk" download class="btn-primary">
-              <span data-i18n="cta_download_apk">Unduh Android APK (v1.1.0 · 15 MB)</span>
+            <a href="#unduh" class="btn-primary">
+              <span data-i18n="cta_download_hub">Unduh Android &amp; Windows (v1.1.0)</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a href="#katalog" class="btn-secondary" data-i18n="cta_explore">
@@ -203,7 +210,7 @@
     </section>
 
     <!-- OFFICIAL DOWNLOAD SECTION (ANDROID APK + WINDOWS EXE BOTH LIVE!) -->
-    <section id="unduh" class="section section-tinted">
+    <section id="unduh" class="section section-tinted" data-ambient-zone="unduh" data-reveal>
       <div class="container">
         <div class="section-head">
           <span class="section-kicker" data-i18n="dl_kicker">RILIS RESMI · GRATIS &amp; TANPA IKLAN</span>
@@ -259,7 +266,7 @@
     </section>
 
     <!-- FEATURES BENTO SECTION -->
-    <section id="fitur" class="section">
+    <section id="fitur" class="section" data-ambient-zone="fitur" data-reveal>
       <div class="container">
         <div class="section-head">
           <span class="section-kicker" data-i18n="feat_kicker">TEKNOLOGI &amp; ESTETIKA</span>
@@ -303,8 +310,34 @@
       </div>
     </section>
 
+    <!-- SPOTIFY-STYLE 2-ROW FLOWING 20-THEME WALL MARQUEE -->
+    <section id="dinding-tema" class="section marquee-section" data-ambient-zone="marquee" data-reveal>
+      <div class="container">
+        <div class="section-head section-head-row marquee-head">
+          <div>
+            <span class="section-kicker" data-i18n="mq_kicker">DINDING KARYA NUSANTARA · 20 DAERAH</span>
+            <h2 class="section-title" data-i18n="mq_title">Dari Sabang sampai Merauke, Hidup di Layarmu</h2>
+            <p class="section-sub" data-i18n="mq_sub">Sentuh atau arahkan kursor untuk menjeda, lalu ketuk kartu daerah mana saja untuk melihat 5 tangkapan layar aslinya.</p>
+          </div>
+          <button type="button" id="marqueeToggleBtn" class="pill-btn pill-ghost marquee-ctrl-btn" aria-pressed="false">
+            <span id="marqueeToggleIcon" aria-hidden="true">❚❚</span>
+            <span id="marqueeToggleLabel" data-i18n="mq_pause">Jeda Aliran</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="marquee-wall" id="marqueeWall" aria-label="Galeri berjalan 20 tema budaya Nusantara">
+        <div class="marquee-row marquee-row-left">
+          <div class="marquee-track" id="marqueeTrackA"></div>
+        </div>
+        <div class="marquee-row marquee-row-right">
+          <div class="marquee-track" id="marqueeTrackB"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- REAL APP SCREENSHOT SHOWCASE (ALL 5 BUILT-IN THEMES, 5 REAL SHOTS EACH, TAP TO ZOOM!) -->
-    <section id="showcase" class="section section-tinted">
+    <section id="showcase" class="section section-tinted" data-ambient-zone="showcase" data-reveal>
       <div class="container">
         <div class="section-head section-head-row">
           <div>
@@ -327,7 +360,7 @@
     </section>
 
     <!-- 20-THEME & MASCOT CATALOG (5 BUILT-IN + 15 REAL DOWNLOADABLE .KPLUG PLUGINS) -->
-    <section id="katalog" class="section">
+    <section id="katalog" class="section" data-ambient-zone="katalog" data-reveal>
       <div class="container">
         <div class="section-head">
           <span class="section-kicker" data-i18n="cat_kicker">KATALOG RESMI · 5 BAWAAN + 15 PLUGIN .KPLUG</span>
@@ -378,7 +411,7 @@
     </section>
 
     <!-- HOW TO INSTALL PLUGIN SECTION -->
-    <section id="cara-pasang" class="section section-tinted">
+    <section id="cara-pasang" class="section section-tinted" data-ambient-zone="cara-pasang" data-reveal>
       <div class="container">
         <div class="section-head">
           <span class="section-kicker" data-i18n="how_kicker">CARA PASANG PLUGIN</span>
@@ -418,6 +451,61 @@
       </div>
     </div>
   </footer>
+
+  <!-- Sticky Floating Download & Share Dock (Spotify-style glass pill, zero download counter) -->
+  <aside id="floatingDock" class="floating-dock" aria-label="Akses cepat unduh dan bagikan" hidden>
+    <div class="floating-dock-inner">
+      <div class="dock-brand-mini">
+        <span class="dock-orb" aria-hidden="true"></span>
+        <div class="dock-brand-copy">
+          <strong>Kaldera</strong>
+          <span>v1.1.0</span>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <a href="downloads/Kaldera-Nusantara-v1.1.0.apk" download class="dock-btn dock-btn-primary">
+          <span data-i18n="dock_android">Android</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.1.0/Kaldera-Nusantara-Setup-1.1.0-x64.exe" class="dock-btn dock-btn-secondary">
+          <span data-i18n="dock_windows">Windows</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <button type="button" id="dockShareBtn" class="dock-btn dock-btn-icon" aria-label="Bagikan Kaldera Nusantara" title="Bagikan">
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NATIVE SHARE DIALOG (<dialog>, WhatsApp + Web Share + Copy Link) -->
+  <dialog id="shareModal" class="share-dialog" closedby="any" aria-labelledby="shareModalTitle">
+    <div class="share-shell">
+      <div class="share-head">
+        <div>
+          <span class="section-kicker" style="margin-bottom:0.2rem;display:block;" data-i18n="share_kicker">BAGIKAN KALDERA NUSANTARA</span>
+          <h2 id="shareModalTitle" class="share-title" data-i18n="share_title">Ajak Teman Nikmati Musik Nusantara</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="modal-close-btn" aria-label="Tutup bagikan">✕</button>
+        </form>
+      </div>
+      <p class="share-desc" data-i18n="share_desc">Bagikan halaman resmi Kaldera Nusantara (Android APK &amp; Windows Setup v1.1.0) lewat WhatsApp atau salin tautannya.</p>
+      <div class="share-link-box">
+        <code>https://kaldera-nusantara.github.io/</code>
+        <button type="button" id="shareCopyBtn" class="pill-btn" data-i18n="share_copy">Salin</button>
+      </div>
+      <div class="share-actions">
+        <a id="shareWaBtn" href="https://wa.me/?text=Coba%20Kaldera%20Nusantara%20v1.1.0%20%E2%80%94%20Ruang%20dengar%20musik%20%26%2020%20tema%20budaya%20Indonesia%20untuk%20Android%20%26%20Windows%20PC!%20https%3A%2F%2Fkaldera-nusantara.github.io%2F" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <span data-i18n="share_wa">Bagikan ke WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" id="shareNativeBtn" class="btn-secondary" hidden>
+          <span data-i18n="share_native">Bagikan via Aplikasi Lain…</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Floating Reset Live-Theme Preview Pill -->
   <button type="button" id="resetAccentBtn" class="reset-accent-pill" hidden>

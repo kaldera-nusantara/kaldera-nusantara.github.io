@@ -1636,3 +1636,588 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   max-width: calc(100vw - 2rem);
   text-align: center;
 }
+
+
+/* ==========================================================================
+   SPOTIFY × NUSANTARA PREMIUM v2.0 ADDITIONS
+   - #1 Scroll-Reactive Ambient Aurora Orbs + Editorial Typography + Reveal
+   - #4 2-Row Opposite-Direction 20-Theme Flowing Wall Marquee
+   - #5 Sticky Floating Download & Share Glass Dock (Zero Download Counter)
+   ========================================================================== */
+
+:root {
+  --scroll-orb-a: #c86418;
+  --scroll-orb-b: #f5b855;
+}
+
+/* Subtle top reading progress ribbon */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--scroll-orb-a), var(--scroll-orb-b));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--scroll-orb-a) 70%, transparent);
+  transition: width 0.08s linear;
+}
+
+/* Scroll-reactive dual-orb ambient backdrop */
+.ambient-bg {
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 0%, transparent 0 54px, color-mix(in srgb, var(--border) 62%, transparent) 54px 55px);
+  opacity: 0.92;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  will-change: transform, background-color;
+  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease, opacity 0.8s ease;
+}
+
+.ambient-orb-a {
+  width: min(64vw, 680px);
+  height: min(64vw, 680px);
+  top: -16%;
+  left: -12%;
+  background: var(--scroll-orb-a);
+  opacity: light-dark(0.18, 0.24);
+}
+
+.ambient-orb-b {
+  width: min(56vw, 580px);
+  height: min(56vw, 580px);
+  bottom: -18%;
+  right: -10%;
+  background: var(--scroll-orb-b);
+  opacity: light-dark(0.15, 0.20);
+}
+
+/* Ambient Zone Palette Shifts as User Scrolls (Spotify Wrapped Vibe) */
+:root[data-ambient-active="hero"] {
+  --scroll-orb-a: #c86418;
+  --scroll-orb-b: #f5b855;
+}
+:root[data-ambient-active="unduh"] {
+  --scroll-orb-a: #d86e1f;
+  --scroll-orb-b: #e6a846;
+}
+:root[data-ambient-active="fitur"] {
+  --scroll-orb-a: #28a886;
+  --scroll-orb-b: #1c7c66;
+}
+:root[data-ambient-active="marquee"] {
+  --scroll-orb-a: #426be0;
+  --scroll-orb-b: #e0a442;
+}
+:root[data-ambient-active="showcase"] {
+  --scroll-orb-a: #a45125;
+  --scroll-orb-b: #de8e48;
+}
+:root[data-ambient-active="katalog"] {
+  --scroll-orb-a: #1d7a5c;
+  --scroll-orb-b: #5bc298;
+}
+:root[data-ambient-active="cara-pasang"] {
+  --scroll-orb-a: #c86418;
+  --scroll-orb-b: #a24e24;
+}
+
+/* Spotify-Grade Editorial Typography & Section Breathing Room */
+.hero {
+  padding: clamp(2.8rem, 6.2vw, 5.4rem) 0 clamp(3rem, 6.8vw, 5.2rem);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 6.4vw, 4.35rem);
+  line-height: 1.03;
+  letter-spacing: -0.034em;
+}
+
+.hero-title .title-accent {
+  background: linear-gradient(115deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 62%, #ffd07a) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section {
+  padding: clamp(3.6rem, 7vw, 6rem) 0;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.8vw, 2.75rem);
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+}
+
+.section-kicker {
+  letter-spacing: 0.16em;
+}
+
+/* Subtle editorial section reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Extra polish on Bento & Download Cards */
+.dl-card,
+.bento-card,
+.step-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+.dl-card:hover,
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--border-strong));
+  box-shadow: 0 22px 46px color-mix(in srgb, var(--accent) 14%, rgb(0 0 0 / 0.26));
+}
+
+/* ==========================================================================
+   #4 SPOTIFY-STYLE 2-ROW FLOWING 20-THEME WALL MARQUEE
+   ========================================================================== */
+.marquee-section {
+  overflow: hidden;
+  padding-bottom: clamp(3.4rem, 6.5vw, 5.4rem);
+}
+
+.marquee-head {
+  margin-bottom: 1.75rem;
+}
+
+.marquee-ctrl-btn {
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.marquee-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee-row {
+  overflow: hidden;
+  width: 100%;
+  padding: 0.35rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.95rem;
+  will-change: transform;
+}
+
+@keyframes kalderaMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes kalderaMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-row-left .marquee-track {
+  animation: kalderaMarqueeLeft 46s linear infinite;
+}
+
+.marquee-row-right .marquee-track {
+  animation: kalderaMarqueeRight 52s linear infinite;
+}
+
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track,
+.marquee-wall.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-card {
+  flex: 0 0 auto;
+  width: 152px;
+  height: 214px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--mq-accent, var(--accent)) 36%, var(--border-strong));
+  background: var(--elevated);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+@media (min-width: 760px) {
+  .marquee-card {
+    width: 178px;
+    height: 248px;
+  }
+}
+
+.marquee-card:hover,
+.marquee-card:focus-visible {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--mq-accent, var(--accent));
+  box-shadow: 0 20px 38px color-mix(in srgb, var(--mq-accent, var(--accent)) 32%, rgb(0 0 0 / 0.38));
+}
+
+.marquee-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.marquee-card:hover .marquee-card-bg {
+  transform: scale(1.07);
+}
+
+.marquee-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(10 9 8 / 0.26) 0%,
+    transparent 34%,
+    rgb(10 9 8 / 0.86) 100%
+  );
+}
+
+.marquee-card-mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  width: 84%;
+  height: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.52));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.marquee-card:hover .marquee-card-mascot {
+  transform: translateX(-50%) translateY(-5px) scale(1.05);
+}
+
+.marquee-card-top {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  right: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.marquee-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mq-accent, var(--accent));
+  box-shadow: 0 0 0 2.5px rgb(255 255 255 / 0.72);
+}
+
+.marquee-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.16rem 0.46rem;
+  border-radius: 999px;
+  background: rgb(12 10 9 / 0.66);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.marquee-card-meta {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 10px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.75);
+}
+
+.marquee-card-meta small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.86;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marquee-card-meta strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Reduced motion: graceful touch-scrollable horizontal rails */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-row {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-inline: 1rem;
+  }
+  .marquee-row-left .marquee-track,
+  .marquee-row-right .marquee-track {
+    animation: none !important;
+  }
+  .marquee-wall {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-card[data-clone="1"] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   #5 STICKY FLOATING DOWNLOAD & SHARE DOCK (ZERO DOWNLOAD COUNTER)
+   ========================================================================== */
+.floating-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 45;
+  width: min(520px, calc(100vw - 1.2rem));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-dock.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.floating-dock-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.58rem 0.5rem 0.78rem;
+  border-radius: 999px;
+  background: light-dark(rgb(255 252 246 / 0.88), rgb(20 18 16 / 0.88));
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border-strong));
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 0.32), 0 0 0 1px rgb(255 255 255 / 0.06) inset;
+}
+
+.dock-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.dock-orb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #ffd27a));
+  box-shadow: 0 4px 12px var(--accent-glow);
+  position: relative;
+}
+
+.dock-orb::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  border: 1.8px solid rgb(255 255 255 / 0.88);
+}
+
+.dock-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.dock-brand-copy strong {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dock-brand-copy span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  height: 36px;
+  padding: 0 0.88rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, filter 0.18s ease, border-color 0.2s ease;
+}
+
+.dock-btn:active {
+  transform: scale(0.95);
+}
+
+.dock-btn-primary {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 74%, #ff9d3b));
+  color: var(--accent-fg);
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.dock-btn-secondary {
+  background: var(--elevated);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.dock-btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.dock-btn-icon {
+  width: 36px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+  font-size: 0.96rem;
+}
+
+.dock-btn-icon:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Keep Reset Pill & Toast cleanly above Floating Dock */
+body.has-floating-dock .reset-accent-pill,
+body.has-floating-dock .toast {
+  bottom: 76px;
+}
+
+body.has-floating-dock .site-footer {
+  padding-bottom: 5.5rem;
+}
+
+/* Native Share Modal Dialog */
+.share-dialog {
+  width: min(440px, calc(100vw - 1.5rem));
+  padding: 0;
+  border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--elevated);
+  color: var(--text);
+  box-shadow: 0 28px 64px rgb(0 0 0 / 0.45);
+}
+
+.share-shell {
+  padding: 1.35rem 1.4rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.share-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.share-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.share-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.share-link-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.48rem 0.52rem 0.48rem 0.85rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.share-link-box code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.share-actions > * {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 390px) {
+  .dock-brand-copy { display: none; }
+  .dock-btn { padding: 0 0.72rem; font-size: 0.74rem; }
+}
