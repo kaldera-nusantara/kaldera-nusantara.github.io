@@ -2,12 +2,51 @@
 
 const I18N = {
   id: {
+    nav_top: "Sorotan",
     nav_download: "Unduh",
-    nav_features: "Fitur",
-    nav_showcase: "Tampilan Asli",
-    nav_catalog: "Katalog 20 Tema",
-    nav_install: "Pasang Plugin",
+    nav_features: "Fitur Lengkap",
+    nav_catalog: "20 Tema",
     cta_download_hub: "Unduh Android & Windows (v1.1.0)",
+    cta_trailer: "Putar Trailer 5 Srikandi",
+    trailer_back: "← Maskot",
+    frame_kicker: "CARI TEMA & PLUGIN .KPLUG",
+    frame_headline: "Temukan Suara & Irama Daerahmu",
+    cat_expand: "Buka Grid 20 Tema ▾",
+    cat_collapse: "Tutup Grid 20 Tema ▴",
+    dk_tab_0: "Audio Studio C++",
+    dk_tab_1: "Story WA & IG",
+    dk_tab_2: "Spektrum & 90fps",
+    dk_tab_3: "20 Tema & 3D Pigura",
+    dk_tab_4: "100 SS Asli HP",
+    dk_tab_5: "22 Kisah & .kplug",
+    dk0_kicker: "01 / 06 · MESIN SUARA NATIVE 32-BIT FLOAT",
+    dk0_s1: "Mesin audio real-time bebas putus-putus",
+    dk0_s2: "Otomatis beda setelan: Speaker, IEM, Bluetooth, USB DAC",
+    dk1_kicker: "02 / 06 · BAGIKAN LAGU KE MEDIA SOSIAL",
+    dk1_title: "Story WhatsApp & Instagram — Mode Foto & Video MP4!",
+    dk1_desc:
+      "Ubah lagu yang sedang diputar menjadi Story WhatsApp / Instagram yang estetik dalam 1 ketukan. Pilih ekspor Kartu Poster Foto HD atau Video Animasi MP4 1080×1920 lengkap dengan sampul album, kutipan lirik favorit, gelombang spektrum, dan maskot Srikandi bergerak!",
+    dk1_s1: "Bebas pilih gambar diam elegan atau video gerak 9:16",
+    dk1_s2: "Warna & maskot Story otomatis serasi sama tema pilihanmu",
+    dk2_kicker: "03 / 06 · VISUAL AUDIO & ANTARMUKA 90FPS",
+    dk2_title: "5 Spektrum Live + 7 Efek Gerak GPU Material 3 Expressive",
+    dk2_desc:
+      "Nikmati 5 visualizer real-time (Liquid Aurora, Peak Hold Pro, Center Pulse, Ember Matrix, Hi-Res Scope), Header kaca lipat, Lirik Karaoke bergelombang dengan titik jeda, Mini Player selaras tema, mode Video Landscape penuh, serta Saklar Bahasa ID / EN instan tanpa restart.",
+    dk2_s1: "Semua 7 animasi ringan & bisa di-ON/OFF satu per satu",
+    dk2_s2: "Kapsul Mini Player 100% serasi dengan tema aktif",
+    dk3_kicker: "04 / 06 · EKOSISTEM BUDAYA & MASKOT HIDUP",
+    dk3_title: "20 Tema Nusantara, Maskot Mengambang & Galeri Pigura 3D",
+    dk3_desc:
+      "Gabungan 5 tema bawaan HD (Bromo Fajar, Zamrud Toba, Soga Keraton, Indigo Pekalongan, Kapur Ubud) plus 15 tema daerah di Toko Plugin Online (.kplug). Maskot transparan 1024×1024 berkedip hidup, bisa digeser mengambang di layar, dan tampil megah di Galeri Pigura 3D Audio-Reactive.",
+    dk3_s1: "Dari Aceh, Batak, Minang, Jawa, Bali sampai Papua",
+    dk3_s2: "Langsung unduh & pakai tema .kplug dari dalam app",
+    dk5_kicker: "06 / 06 · LITERASI BUDAYA, AUTO-UPDATE & PLUGIN",
+    dk5_title: "22 Kisah Nusantara, Kartu Penjelajah 3D & Pasang .kplug",
+    dk5_desc:
+      "Baca 22 kronik gunung api, legenda klasik & sejarah lautan offline (88 bab) + Wikipedia ID, pamerkan Kartu Penjelajah 3D bisa dibalik dengan cap daerah, Auto-Update Checker, plus cara mudah pasang tema .kplug di bawah ini:",
+    dk5_s1: "Offline penuh tanpa kuota + Kartu Penjelajah 3D",
+    dk5_s2: "Cek rilis baru langsung di app & download APK",
+    hero_badge: "v1.1.0 · ANDROID & WINDOWS PC · 20 TEMA NUSANTARA",
     cta_download_apk: "Unduh Android APK (v1.1.0 · 15 MB)",
     mq_kicker: "DINDING KARYA NUSANTARA · 20 DAERAH",
     mq_title: "Dari Sabang sampai Merauke, Hidup di Layarmu",
@@ -96,12 +135,51 @@ const I18N = {
     m_try_accent: "Coba Tema di Web Ini",
   },
   en: {
+    nav_top: "Overview",
     nav_download: "Download",
-    nav_features: "Features",
-    nav_showcase: "Live Showcase",
+    nav_features: "All Features",
     nav_catalog: "20 Themes",
-    nav_install: "Install Plugin",
     cta_download_hub: "Download Android & Windows (v1.1.0)",
+    cta_trailer: "Play 5-Srikandi Trailer",
+    trailer_back: "← Mascot",
+    frame_kicker: "SEARCH 20 THEMES & .KPLUG",
+    frame_headline: "Find Your Sound & Regional Heritage",
+    cat_expand: "Show All 20 Themes ▾",
+    cat_collapse: "Hide Grid 20 Themes ▴",
+    dk_tab_0: "C++ Audio Studio",
+    dk_tab_1: "WA & IG Stories",
+    dk_tab_2: "5 Visualizers & 90fps",
+    dk_tab_3: "20 Themes & 3D Frame",
+    dk_tab_4: "100 Real Shots",
+    dk_tab_5: "22 Stories & .kplug",
+    dk0_kicker: "01 / 06 · 32-BIT FLOAT NATIVE SOUND ENGINE",
+    dk0_s1: "Lock-free real-time DSP processing",
+    dk0_s2: "Automatic route presets for Speaker, IEM, Bluetooth, and USB DAC",
+    dk1_kicker: "02 / 06 · SHARE MUSIC TO SOCIAL MEDIA",
+    dk1_title: "WhatsApp & Instagram Stories — Both HD Photo & MP4 Video!",
+    dk1_desc:
+      "Turn any playing track into an aesthetic WhatsApp / Instagram Story in 1 tap. Export either a crisp HD Poster Photo or an animated 1080×1920 MP4 Video with album art, custom lyric quote, live spectrum bars, and animated Srikandi mascot!",
+    dk1_s1: "Choose crisp static Story poster or animated 9:16 MP4 video",
+    dk1_s2: "Story backdrop, palette & mascot automatically match your theme",
+    dk2_kicker: "03 / 06 · VISUALIZERS & 90FPS GPU MOTION",
+    dk2_title: "5 Real-Time Spectrums + 7 Material 3 Expressive Motion Effects",
+    dk2_desc:
+      "Enjoy 5 synchronized audio visualizers (Liquid Aurora, Peak Hold Pro, Center Pulse, Ember Matrix, Hi-Res Scope), collapsing glass headers, wave karaoke lyrics with interlude dots, theme-synced Mini Player, fullscreen landscape MV, and instant ID/EN switching.",
+    dk2_s1: "All 7 GPU animations can be toggled individually in Settings",
+    dk2_s2: "Floating Mini Player harmonizes 100% with the active theme",
+    dk3_kicker: "04 / 06 · CULTURAL ECOSYSTEM & LIVING MASCOTS",
+    dk3_title: "20 Nusantara Themes, Floating Mascot & 3D Pigura Gallery",
+    dk3_desc:
+      "5 HD built-in themes plus 15 regional themes in the Online .kplug Store. Transparent 1024×1024 Srikandi mascots blink naturally, float & drag across the screen, and shine inside an audio-reactive 3D Collector Gallery.",
+    dk3_s1: "From Aceh, Batak, Minang, Java, Bali all the way to Papua",
+    dk3_s2: "1-tap download & activate .kplug packs right inside the app",
+    dk5_kicker: "06 / 06 · CULTURAL ARCHIVE, AUTO-UPDATE & PLUGINS",
+    dk5_title: "22 Cultural Stories, 3D Explorer Card & .kplug Install",
+    dk5_desc:
+      "Read 22 offline volcano, folklore & maritime chronicles (88 chapters) + Wikipedia ID, flip your 3D holographic Explorer ID Card, receive automatic update alerts, and install any .kplug theme in 3 steps:",
+    dk5_s1: "Full offline reading + flippable 3D Explorer passport card",
+    dk5_s2: "Built-in update checker & direct official installer",
+    hero_badge: "v1.1.0 · ANDROID & WINDOWS PC · 20 THEMES",
     cta_download_apk: "Download Android APK (v1.1.0 · 15 MB)",
     mq_kicker: "NUSANTARA THEME WALL · 20 REGIONS",
     mq_title: "From Sabang to Merauke, Alive on Your Screen",
@@ -194,38 +272,53 @@ const I18N = {
 const HERO_FRAMES = [
   {
     startSec: 0.0,
+    themeId: "builtin_bromo",
+    badge: "✦ BROMO FAJAR · JAWA TIMUR",
     tag: "Bromo Fajar · Jawa Timur",
     greeting: "“Rahayu! Selamat datang di Kaldera Nusantara.”",
     accent: "#c86418",
     backdrop: "assets/backdrops/builtin_tengger.jpg",
+    mascot: "assets/mascots/builtin_tengger.png",
   },
   {
     startSec: 6.5,
+    themeId: "builtin_toba",
+    badge: "✦ ZAMRUD TOBA · SUMATERA UTARA",
     tag: "Zamrud Toba · Sumatera Utara",
     greeting: "“Horas! Rasakan musik dengan nuansa budaya Indonesia.”",
     accent: "#31b08f",
     backdrop: "assets/backdrops/builtin_toba.jpg",
+    mascot: "assets/mascots/builtin_toba.png",
   },
   {
     startSec: 13.0,
+    themeId: "builtin_jogja",
+    badge: "✦ SOGA KERATON · YOGYAKARTA",
     tag: "Soga Keraton · Yogyakarta",
     greeting: "“Sugeng rawuh. Nikmati kualitas suara studio sejernih kristal.”",
     accent: "#9a4d24",
     backdrop: "assets/backdrops/builtin_jogja.jpg",
+    mascot: "assets/mascots/builtin_jogja.png",
   },
   {
     startSec: 19.5,
+    themeId: "builtin_pekalongan",
+    badge: "✦ INDIGO PEKALONGAN · JAWA TENGAH",
     tag: "Indigo Pekalongan · Jawa Tengah",
     greeting: "“Ganti tema, maskot, dan gayamu hanya dalam satu sentuhan.”",
     accent: "#e0a442",
     backdrop: "assets/backdrops/builtin_pekalongan.jpg",
+    mascot: "assets/mascots/builtin_pekalongan.png",
   },
   {
     startSec: 26.0,
+    themeId: "builtin_ubud",
+    badge: "✦ KAPUR UBUD · BALI",
     tag: "Kapur Ubud · Bali",
     greeting: "“Om Swastiastu. Mari dengarkan nada indah Nusantara bersama kami.”",
     accent: "#1d6b52",
     backdrop: "assets/backdrops/builtin_ubud.jpg",
+    mascot: "assets/mascots/builtin_ubud.png",
   },
 ];
 
@@ -312,6 +405,15 @@ function applyLang(lang) {
   const mqLabel = document.getElementById("marqueeToggleLabel");
   const mqWall = document.getElementById("marqueeWall");
   if (mqLabel && mqWall) mqLabel.textContent = mqWall.classList.contains("is-paused") ? dict.mq_play : dict.mq_pause;
+  const heroSearchInp = document.getElementById("heroSearchInput");
+  if (heroSearchInp) {
+    heroSearchInp.placeholder =
+      lang === "id"
+        ? "Cari tema daerah, batik, maskot (cth. Aceh, Batak, Bali)..."
+        : "Search region, batik, mascot (e.g. Aceh, Batak, Bali)...";
+  }
+  const gridLbl = document.getElementById("toggleCatalogGridLabel");
+  if (gridLbl) gridLbl.textContent = catalogExpanded ? dict.cat_collapse : dict.cat_expand;
   const searchInput = document.getElementById("catalogSearch");
   if (searchInput) {
     searchInput.placeholder =
@@ -342,11 +444,11 @@ const stageProgressFill = document.getElementById("stageProgressFill");
 const stagePills = [...document.querySelectorAll(".stage-pill")];
 
 function syncHeroChapterUI(idx) {
-  if (idx === currentHeroIdx && heroRegionTag.textContent === HERO_FRAMES[idx].tag) return;
+  if (idx === currentHeroIdx && heroRegionTag?.textContent === HERO_FRAMES[idx].tag) return;
   currentHeroIdx = idx;
   const f = HERO_FRAMES[idx];
-  heroRegionTag.textContent = f.tag;
-  heroGreeting.textContent = f.greeting;
+  if (heroRegionTag) heroRegionTag.textContent = f.tag;
+  if (heroGreeting) heroGreeting.textContent = f.greeting;
   stagePills.forEach((btn, i) => {
     const active = i === idx;
     btn.classList.toggle("is-active", active);
@@ -354,8 +456,28 @@ function syncHeroChapterUI(idx) {
   });
   if (!customThemePreviewActive && f.backdrop) {
     setScenicBackdropImage(f.backdrop);
+    setHeroFrameMascot(f.mascot, f.badge);
   }
 }
+
+function setTrailerMode(open) {
+  if (!framedStage || !framedTrailerLayer || !heroVideo) return;
+  framedStage.dataset.mode = open ? "trailer" : "scenic";
+  framedTrailerLayer.hidden = !open;
+  if (open) {
+    heroVideo.muted = false;
+    heroVideo.play().catch(() => {
+      heroVideo.muted = true;
+      heroVideo.play().catch(() => {});
+    });
+    syncMuteUI();
+  } else {
+    heroVideo.pause();
+  }
+}
+
+document.getElementById("openTrailerBtn")?.addEventListener("click", () => setTrailerMode(true));
+document.getElementById("stageCloseTrailerBtn")?.addEventListener("click", () => setTrailerMode(false));
 
 function syncMuteUI() {
   if (!heroVideo) return;
@@ -408,10 +530,22 @@ if (heroVideo) {
   stagePills.forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.frame);
-      heroVideo.currentTime = HERO_FRAMES[idx].startSec;
-      heroVideo.muted = false;
-      heroVideo.play().catch(() => {});
-      syncMuteUI();
+      const themeItem = builtInThemes.find((b) => b.id === btn.dataset.themeId);
+      if (themeItem) {
+        applyFullWebTheme(themeItem, { persist: true, silent: true });
+      } else {
+        const f = HERO_FRAMES[idx];
+        if (f) {
+          setScenicBackdropImage(f.backdrop);
+          setHeroFrameMascot(f.mascot, f.badge);
+        }
+      }
+      if (framedStage?.dataset.mode === "trailer") {
+        heroVideo.currentTime = HERO_FRAMES[idx].startSec;
+        heroVideo.muted = false;
+        heroVideo.play().catch(() => {});
+        syncMuteUI();
+      }
       syncHeroChapterUI(idx);
     });
   });
@@ -508,11 +642,17 @@ const shareModal = document.getElementById("shareModal");
 const webThemeSettingsModal = document.getElementById("webThemeSettingsModal");
 const resetAccentBtn = document.getElementById("resetAccentBtn");
 const webScenicImg = document.getElementById("webScenicImg");
+const heroFrameBg = document.getElementById("heroFrameBg");
+const heroFrameMascot = document.getElementById("heroFrameMascot");
+const heroFrameBadge = document.getElementById("heroFrameBadge");
+const framedStage = document.getElementById("framedStage");
+const framedTrailerLayer = document.getElementById("framedTrailerLayer");
 const webScenicToggle = document.getElementById("webScenicToggle");
 const webScenicOpacity = document.getElementById("webScenicOpacity");
 const webScenicOpacityVal = document.getElementById("webScenicOpacityVal");
 let customThemePreviewActive = false;
 let activeWebThemeId = "builtin_bromo";
+let catalogExpanded = false;
 
 const WEB_THEME_STORAGE_KEY = "kaldera_web_theme_prefs_v1";
 const CUSTOM_WEB_VARS = [
@@ -550,20 +690,30 @@ function saveWebThemePrefs(patch) {
   return next;
 }
 
-function setScenicBackdropImage(src) {
-  if (!webScenicImg || !src) return;
-  if (webScenicImg.getAttribute("src") === src) return;
-  webScenicImg.classList.add("is-swapping");
+function swapImageSmoothly(imgEl, src) {
+  if (!imgEl || !src) return;
+  if (imgEl.getAttribute("src") === src) return;
+  imgEl.classList.add("is-swapping");
   const nextImg = new Image();
   nextImg.onload = () => {
-    webScenicImg.src = src;
-    requestAnimationFrame(() => webScenicImg.classList.remove("is-swapping"));
+    imgEl.src = src;
+    requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
   };
   nextImg.onerror = () => {
-    webScenicImg.src = src;
-    webScenicImg.classList.remove("is-swapping");
+    imgEl.src = src;
+    imgEl.classList.remove("is-swapping");
   };
   nextImg.src = src;
+}
+
+function setScenicBackdropImage(src) {
+  swapImageSmoothly(webScenicImg, src);
+  swapImageSmoothly(heroFrameBg, src);
+}
+
+function setHeroFrameMascot(src, badgeText = "") {
+  if (src) swapImageSmoothly(heroFrameMascot, src);
+  if (heroFrameBadge && badgeText) heroFrameBadge.textContent = badgeText;
 }
 
 function syncScenicControlsUI(prefs = loadWebThemePrefs()) {
@@ -607,6 +757,9 @@ function applyFullWebTheme(item, { persist = true, silent = false } = {}) {
 
   setColorScheme(isDark ? "dark" : "light", false);
   if (item.backdrop) setScenicBackdropImage(item.backdrop);
+  if (item.mascot) {
+    setHeroFrameMascot(item.mascot, `✦ ${String(item.displayName || "").toUpperCase()} · ${String(item.region || "").toUpperCase()}`);
+  }
   resetAccentBtn.hidden = item.id === "builtin_bromo";
 
   if (persist) saveWebThemePrefs({ themeId: item.id });
@@ -628,6 +781,7 @@ function resetWebThemeToDefault(silent = false) {
     metaScheme.content = "light dark";
   }
   setScenicBackdropImage("assets/backdrops/builtin_tengger.jpg");
+  setHeroFrameMascot("assets/mascots/builtin_tengger.png", "✦ BROMO FAJAR · JAWA TIMUR");
   saveWebThemePrefs({ themeId: "" });
   resetAccentBtn.hidden = true;
   renderWebThemePickerGrid();
@@ -722,6 +876,23 @@ function renderCatalog() {
   catalogGrid.appendChild(frag);
 }
 
+const catalogGridWrap = document.getElementById("catalogGridWrap");
+const toggleCatalogGridBtn = document.getElementById("toggleCatalogGridBtn");
+const toggleCatalogGridLabel = document.getElementById("toggleCatalogGridLabel");
+
+function setCatalogGridVisible(visible) {
+  catalogExpanded = Boolean(visible);
+  if (catalogGridWrap) catalogGridWrap.hidden = !catalogExpanded;
+  if (toggleCatalogGridBtn) toggleCatalogGridBtn.setAttribute("aria-expanded", String(catalogExpanded));
+  if (toggleCatalogGridLabel) {
+    toggleCatalogGridLabel.textContent = catalogExpanded ? I18N[currentLang].cat_collapse : I18N[currentLang].cat_expand;
+  }
+}
+
+toggleCatalogGridBtn?.addEventListener("click", () => {
+  setCatalogGridVisible(!catalogExpanded);
+});
+
 filterChips.forEach((chip) => {
   chip.addEventListener("click", () => {
     activeFilter = chip.dataset.filter;
@@ -730,14 +901,70 @@ filterChips.forEach((chip) => {
       c.classList.toggle("is-active", act);
       c.setAttribute("aria-selected", String(act));
     });
+    setCatalogGridVisible(true);
     renderCatalog();
   });
 });
 
 catalogSearch.addEventListener("input", () => {
   searchQuery = catalogSearch.value;
+  if (searchQuery.trim()) setCatalogGridVisible(true);
   renderCatalog();
 });
+
+// Hero Framed Search Bar -> syncs directly to catalog search & jumps cleanly
+const heroSearchInput = document.getElementById("heroSearchInput");
+document.getElementById("heroSearchForm")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = (heroSearchInput?.value || "").trim();
+  searchQuery = q;
+  if (catalogSearch) catalogSearch.value = q;
+  setCatalogGridVisible(true);
+  renderCatalog();
+  document.getElementById("katalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// 6-Icon Feature Concept Deck Controller (01/06 -> 06/06)
+(function initFeatureDeck() {
+  const tabs = [...document.querySelectorAll("[data-deck-idx]")];
+  const panes = [...document.querySelectorAll("[data-deck-pane]")];
+  const dots = [...document.querySelectorAll("[data-deck-dot]")];
+  const counterEl = document.getElementById("editorialCounter");
+  const cardEl = document.getElementById("deckStageCard");
+  if (!tabs.length || !panes.length) return;
+
+  let curDeck = 0;
+  function selectDeck(idx) {
+    curDeck = ((idx % panes.length) + panes.length) % panes.length;
+    if (counterEl) counterEl.textContent = `0${curDeck + 1} / 0${panes.length}`;
+    tabs.forEach((t, i) => {
+      const act = i === curDeck;
+      t.classList.toggle("is-active", act);
+      t.setAttribute("aria-selected", String(act));
+    });
+    panes.forEach((p, i) => {
+      const act = i === curDeck;
+      p.hidden = !act;
+      p.classList.toggle("is-active", act);
+    });
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === curDeck));
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => selectDeck(Number(t.dataset.deckIdx))));
+  dots.forEach((d) => d.addEventListener("click", () => selectDeck(Number(d.dataset.deckDot))));
+  document.getElementById("deckPrevBtn")?.addEventListener("click", () => selectDeck(curDeck - 1));
+  document.getElementById("deckNextBtn")?.addEventListener("click", () => selectDeck(curDeck + 1));
+
+  // Touch swipe left/right inside feature deck stage card
+  if (cardEl) {
+    let sx = 0;
+    cardEl.addEventListener("touchstart", (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
+    cardEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 48) selectDeck(dx < 0 ? curDeck + 1 : curDeck - 1);
+    }, { passive: true });
+  }
+})();
 
 function openThemeModal(item) {
   activeModalItem = item;
