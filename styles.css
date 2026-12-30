@@ -863,12 +863,16 @@ code {
     align-items: center;
     justify-content: space-between;
   }
+  .search-wrap {
+    flex: 1 1 320px;
+    max-width: 460px;
+  }
 }
 
 .search-wrap {
   position: relative;
-  flex: 1 1 320px;
-  max-width: 460px;
+  width: 100%;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
 }
