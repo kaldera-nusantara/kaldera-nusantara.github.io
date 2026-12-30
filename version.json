@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "websiteUrl": "https://kaldera-nusantara.github.io/",
+  "catalogUrl": "https://kaldera-nusantara.github.io/assets/catalog.json",
+  "android": {
+    "versionCode": 2,
+    "versionName": "1.1.0",
+    "minSupportedCode": 1,
+    "releasedAt": "2026-12-30",
+    "changelog": "• Mesin Plugin Tema v2 + Toko Tema Online 15 Daerah Nusantara langsung di dalam aplikasi\n• 5 Tema Bawaan baru (termasuk Bromo Fajar Mode Cerah) & 5 Maskot HD transparan\n• Galeri Koleksi Maskot 3D Holografik & Audio-Reactive Pigura\n• Mini Player 100% selaras warna tema aktif\n• Pemeriksa Pembaruan Otomatis (Auto-Update Checker)",
+    "downloadUrl": "https://kaldera-nusantara.github.io/",
+    "apkDirectUrl": ""
+  },
+  "windows": {
+    "version": "1.1.0",
+    "releasedAt": "2026-12-30",
+    "changelog": "Kaldera Nusantara Desktop Edition",
+    "downloadUrl": "https://kaldera-nusantara.github.io/"
+  }
+}
