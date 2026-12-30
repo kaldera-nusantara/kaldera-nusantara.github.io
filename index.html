@@ -149,41 +149,49 @@
           </dl>
         </div>
 
-        <!-- Interactive 5-Srikandi Hero Trailer Stage -->
+        <!-- Interactive 5-Srikandi Live Video Trailer Stage -->
         <div class="hero-stage-wrap">
-          <div class="stage-phone" id="heroStage">
+          <div class="stage-phone is-playing" id="heroStage">
             <div class="stage-notch" aria-hidden="true"></div>
 
-            <!-- LCP Hero Image (fetchpriority="high", NO loading="lazy") -->
-            <img
-              id="heroFrameImg"
-              src="assets/frames/01_bromo_fajar_frame.jpg"
-              alt="Bromo Fajar — Kaldera Nusantara"
+            <video
+              id="heroTrailerVideo"
+              class="stage-video"
+              src="assets/trailer-5-srikandi.mp4"
+              poster="assets/frames/01_bromo_fajar_frame.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
               width="540"
               height="960"
-              fetchpriority="high"
-              class="stage-frame-img"
-            >
+            ></video>
 
             <div class="stage-top-badge">
               <span class="stage-region-tag" id="heroRegionTag">Bromo Fajar · Jawa Timur</span>
-              <span class="stage-live-pill">5 SRIKANDI</span>
+              <span class="stage-live-pill">TRAILER HD</span>
             </div>
 
             <div class="stage-overlay-bottom">
               <p class="stage-greeting" id="heroGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
-              <canvas id="heroSpectrum" width="360" height="54" aria-hidden="true"></canvas>
+              <canvas id="heroSpectrum" width="360" height="42" aria-hidden="true"></canvas>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div class="stage-progress-fill" id="stageProgressFill"></div>
+              </div>
               <div class="stage-controls">
-                <button type="button" id="stagePlayBtn" class="stage-play-btn" aria-pressed="true">
-                  <span id="stagePlayIcon">❚❚</span>
-                  <span id="stagePlayText" data-i18n="stage_auto">Putar Otomatis</span>
+                <button type="button" id="stageMuteBtn" class="stage-play-btn stage-sound-btn" aria-pressed="false">
+                  <span id="stageMuteIcon">🔇</span>
+                  <span id="stageMuteText" data-i18n="stage_unmute">Nyalakan Suara</span>
                 </button>
-                <span class="stage-hint" data-i18n="stage_hint">Siap pasang Video Veo MP4</span>
+                <button type="button" id="stagePlayBtn" class="stage-play-btn" aria-pressed="true" aria-label="Putar atau jeda trailer">
+                  <span id="stagePlayIcon">❚❚</span>
+                </button>
               </div>
             </div>
           </div>
 
-          <div class="stage-pills" role="tablist" aria-label="Pilih 5 Srikandi Bawaan">
+          <div class="stage-pills" role="tablist" aria-label="Pilih bab 5 Srikandi di trailer">
             <button type="button" class="stage-pill is-active" data-frame="0" role="tab" aria-selected="true">Bromo</button>
             <button type="button" class="stage-pill" data-frame="1" role="tab" aria-selected="false">Toba</button>
             <button type="button" class="stage-pill" data-frame="2" role="tab" aria-selected="false">Jogja</button>

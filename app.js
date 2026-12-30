@@ -28,9 +28,8 @@ const I18N = {
     stat_shots: "SS Asli HP",
     stat_dsp: "C++ NDK DSP",
     stat_gpu: "GPU Motion",
-    stage_auto: "Putar Otomatis",
-    stage_paused: "Dijeda",
-    stage_hint: "Siap pasang Video Veo MP4",
+    stage_unmute: "Nyalakan Suara",
+    stage_muted_on: "Suara Aktif",
     feat_kicker: "TEKNOLOGI & ESTETIKA",
     feat_title: "Diracik Presisi untuk Audiofil & Pencinta Budaya",
     f1_title: "Studio Audio Native C++ NDK (32-Bit Float)",
@@ -103,9 +102,8 @@ const I18N = {
     stat_shots: "Real Android Shots",
     stat_dsp: "C++ NDK DSP",
     stat_gpu: "GPU Motion",
-    stage_auto: "Auto Slideshow",
-    stage_paused: "Paused",
-    stage_hint: "Ready for Veo MP4 Video",
+    stage_unmute: "Enable Sound",
+    stage_muted_on: "Sound On",
     feat_kicker: "ENGINEERING & ARTISTRY",
     feat_title: "Crafted for Audiophiles & Cultural Explorers",
     f1_title: "Native C++ NDK Audio Studio (32-Bit Float)",
@@ -155,31 +153,31 @@ const I18N = {
 
 const HERO_FRAMES = [
   {
-    src: "assets/frames/01_bromo_fajar_frame.jpg",
+    startSec: 0.0,
     tag: "Bromo Fajar · Jawa Timur",
     greeting: "“Rahayu! Selamat datang di Kaldera Nusantara.”",
     accent: "#c86418",
   },
   {
-    src: "assets/frames/02_zamrud_toba_frame.jpg",
+    startSec: 6.5,
     tag: "Zamrud Toba · Sumatera Utara",
     greeting: "“Horas! Rasakan musik dengan nuansa budaya Indonesia.”",
     accent: "#31b08f",
   },
   {
-    src: "assets/frames/03_soga_keraton_frame.jpg",
+    startSec: 13.0,
     tag: "Soga Keraton · Yogyakarta",
     greeting: "“Sugeng rawuh. Nikmati kualitas suara studio sejernih kristal.”",
     accent: "#9a4d24",
   },
   {
-    src: "assets/frames/04_indigo_pekalongan_frame.jpg",
+    startSec: 19.5,
     tag: "Indigo Pekalongan · Jawa Tengah",
     greeting: "“Ganti tema, maskot, dan gayamu hanya dalam satu sentuhan.”",
     accent: "#e0a442",
   },
   {
-    src: "assets/frames/05_kapur_ubud_frame.jpg",
+    startSec: 26.0,
     tag: "Kapur Ubud · Bali",
     greeting: "“Om Swastiastu. Mari dengarkan nada indah Nusantara bersama kami.”",
     accent: "#1d6b52",
@@ -262,8 +260,9 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   }
-  const playText = document.getElementById("stagePlayText");
-  if (playText) playText.textContent = autoPlayHero ? dict.stage_auto : dict.stage_paused;
+  const muteText = document.getElementById("stageMuteText");
+  const vid = document.getElementById("heroTrailerVideo");
+  if (muteText && vid) muteText.textContent = vid.muted ? dict.stage_unmute : dict.stage_muted_on;
   const searchInput = document.getElementById("catalogSearch");
   if (searchInput) {
     searchInput.placeholder =
@@ -280,28 +279,25 @@ langToggle.addEventListener("click", () => {
 });
 
 // =========================================================================
-// 3. Interactive 5-Srikandi Hero Stage + Live Liquid Aurora Canvas
+// 3. Interactive 5-Srikandi Live Video Trailer Stage + Liquid Aurora Canvas
 // =========================================================================
-const heroStage = document.getElementById("heroStage");
-const heroFrameImg = document.getElementById("heroFrameImg");
+const heroVideo = document.getElementById("heroTrailerVideo");
 const heroRegionTag = document.getElementById("heroRegionTag");
 const heroGreeting = document.getElementById("heroGreeting");
 const stagePlayBtn = document.getElementById("stagePlayBtn");
 const stagePlayIcon = document.getElementById("stagePlayIcon");
-const stagePlayText = document.getElementById("stagePlayText");
+const stageMuteBtn = document.getElementById("stageMuteBtn");
+const stageMuteIcon = document.getElementById("stageMuteIcon");
+const stageMuteText = document.getElementById("stageMuteText");
+const stageProgressFill = document.getElementById("stageProgressFill");
 const stagePills = [...document.querySelectorAll(".stage-pill")];
 
-function selectHeroFrame(idx) {
+function syncHeroChapterUI(idx) {
+  if (idx === currentHeroIdx && heroRegionTag.textContent === HERO_FRAMES[idx].tag) return;
   currentHeroIdx = idx;
   const f = HERO_FRAMES[idx];
-  heroFrameImg.style.opacity = "0.25";
-  setTimeout(() => {
-    heroFrameImg.src = f.src;
-    heroFrameImg.alt = f.tag;
-    heroRegionTag.textContent = f.tag;
-    heroGreeting.textContent = f.greeting;
-    heroFrameImg.style.opacity = "1";
-  }, 140);
+  heroRegionTag.textContent = f.tag;
+  heroGreeting.textContent = f.greeting;
   stagePills.forEach((btn, i) => {
     const active = i === idx;
     btn.classList.toggle("is-active", active);
@@ -309,30 +305,65 @@ function selectHeroFrame(idx) {
   });
 }
 
-function startHeroTimer() {
-  clearInterval(heroTimer);
-  heroStage.classList.add("is-playing");
-  heroTimer = setInterval(() => {
-    if (autoPlayHero) selectHeroFrame((currentHeroIdx + 1) % HERO_FRAMES.length);
-  }, 4200);
+function syncMuteUI() {
+  if (!heroVideo) return;
+  const soundOn = !heroVideo.muted;
+  stageMuteBtn.setAttribute("aria-pressed", String(soundOn));
+  stageMuteIcon.textContent = soundOn ? "🔊" : "🔇";
+  stageMuteText.textContent = soundOn ? I18N[currentLang].stage_muted_on : I18N[currentLang].stage_unmute;
 }
 
-stagePills.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    selectHeroFrame(Number(btn.dataset.frame));
-    if (autoPlayHero) startHeroTimer();
+if (heroVideo) {
+  heroVideo.addEventListener("timeupdate", () => {
+    const dur = heroVideo.duration || 32.35;
+    const t = heroVideo.currentTime || 0;
+    if (stageProgressFill) {
+      stageProgressFill.style.width = `${Math.min(100, (t / dur) * 100).toFixed(1)}%`;
+    }
+    let idx = 0;
+    for (let i = HERO_FRAMES.length - 1; i >= 0; i--) {
+      if (t >= HERO_FRAMES[i].startSec) {
+        idx = i;
+        break;
+      }
+    }
+    syncHeroChapterUI(idx);
   });
-});
 
-stagePlayBtn.addEventListener("click", () => {
-  autoPlayHero = !autoPlayHero;
-  stagePlayBtn.setAttribute("aria-pressed", String(autoPlayHero));
-  stagePlayIcon.textContent = autoPlayHero ? "❚❚" : "▶";
-  stagePlayText.textContent = autoPlayHero ? I18N[currentLang].stage_auto : I18N[currentLang].stage_paused;
-  heroStage.classList.toggle("is-playing", autoPlayHero);
-});
+  heroVideo.addEventListener("play", () => {
+    stagePlayBtn.setAttribute("aria-pressed", "true");
+    stagePlayIcon.textContent = "❚❚";
+  });
+  heroVideo.addEventListener("pause", () => {
+    stagePlayBtn.setAttribute("aria-pressed", "false");
+    stagePlayIcon.textContent = "▶";
+  });
 
-startHeroTimer();
+  stageMuteBtn.addEventListener("click", () => {
+    heroVideo.muted = !heroVideo.muted;
+    if (!heroVideo.muted && heroVideo.paused) heroVideo.play().catch(() => {});
+    syncMuteUI();
+  });
+
+  stagePlayBtn.addEventListener("click", () => {
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    } else {
+      heroVideo.pause();
+    }
+  });
+
+  stagePills.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.frame);
+      heroVideo.currentTime = HERO_FRAMES[idx].startSec;
+      heroVideo.muted = false;
+      heroVideo.play().catch(() => {});
+      syncMuteUI();
+      syncHeroChapterUI(idx);
+    });
+  });
+}
 
 (function initLiquidAuroraCanvas() {
   const canvas = document.getElementById("heroSpectrum");
