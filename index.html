@@ -73,7 +73,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.2">
+  <link rel="stylesheet" href="styles.css?v=2.3">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -155,19 +155,19 @@
 
           <dl class="hero-stats">
             <div>
-              <dt>20</dt>
+              <dt data-odometer="20">20</dt>
               <dd data-i18n="stat_themes">Tema &amp; Maskot</dd>
             </div>
             <div>
-              <dt>100</dt>
+              <dt data-odometer="100">100</dt>
               <dd data-i18n="stat_shots">SS Asli HP</dd>
             </div>
             <div>
-              <dt>32-Bit</dt>
+              <dt data-odometer="32" data-odometer-suffix="-Bit">32-Bit</dt>
               <dd data-i18n="stat_dsp">C++ NDK DSP</dd>
             </div>
             <div>
-              <dt>90fps</dt>
+              <dt data-odometer="90" data-odometer-suffix="fps">90fps</dt>
               <dd data-i18n="stat_gpu">GPU Motion</dd>
             </div>
           </dl>
@@ -654,6 +654,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=2.2" defer></script>
+  <script src="app.js?v=2.3" defer></script>
 </body>
 </html>

@@ -2426,3 +2426,272 @@ body.has-floating-dock .site-footer {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* ==========================================================================
+   4-PACK PURE CSS/JS MICRO-INTERACTIONS (v2.3 — ZERO REACT, 60-90FPS)
+   1. Magic UI: Border Beam + Shimmer Button + Copy->Check SVG Morph
+   2. NumberFlow: Per-Digit Odometer Roll on Hero Stats
+   3. Liquid Glass: Apple Optical Rim & Specular Refraction on Header & Dock
+   4. React Bits: SplitText Word Reveal + Cursor Spotlight Cards
+   ========================================================================== */
+
+/* 1a. Magic UI Border Beam (GPU conic-gradient perimeter comet on primary download cards) */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes kalderaBorderBeam {
+  to { --beam-angle: 360deg; }
+}
+
+.dl-card-primary {
+  position: relative;
+  isolation: isolate;
+}
+
+.dl-card-primary::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.6px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 286deg,
+    color-mix(in srgb, var(--accent) 40%, #ffd485) 318deg,
+    var(--accent) 346deg,
+    #fff4dd 356deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.88;
+  animation: kalderaBorderBeam 5.4s linear infinite;
+}
+
+.download-grid .dl-card-primary:nth-of-type(2)::before {
+  animation-delay: -2.7s;
+}
+
+/* 1b. Magic UI Shimmer Sweep on Primary Action Buttons */
+@keyframes kalderaShimmer {
+  0%, 62% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  72% { opacity: 0.55; }
+  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+
+.btn-primary,
+.dock-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.dock-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.42) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: kalderaShimmer 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* 1c. Copy -> Animated SVG Checkmark Pill */
+@keyframes checkStrokeDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+#shareCopyBtn {
+  gap: 0.35rem;
+  min-width: 78px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.16s ease;
+}
+
+#shareCopyBtn.is-copied {
+  background: color-mix(in srgb, #18a96b 18%, var(--elevated));
+  border-color: #18a96b;
+  color: light-dark(#0e6e44, #5ef0ad);
+}
+
+.copy-check-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.copy-check-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkStrokeDraw 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 2. NumberFlow-Style Per-Digit Odometer Roll */
+.odo-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.odo-digit {
+  display: inline-block;
+  height: 1.15em;
+  line-height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0%);
+  will-change: transform;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--odo-delay, 0ms);
+}
+
+.odo-reel span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+}
+
+.odo-wrap.is-rolled .odo-reel {
+  transform: translateY(calc(var(--odo-target, 0) * -1.15em));
+}
+
+/* 3. Apple Liquid Glass Optical Rim & Specular Finish (Header & Floating Dock) */
+.site-header {
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  box-shadow:
+    inset 0 -1px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12)),
+    0 8px 28px light-dark(rgb(34 25 18 / 0.05), rgb(0 0 0 / 0.28));
+}
+
+.floating-dock-inner {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(26px) saturate(1.75) brightness(1.04);
+  -webkit-backdrop-filter: blur(26px) saturate(1.75) brightness(1.04);
+  box-shadow:
+    0 20px 46px rgb(0 0 0 / 0.34),
+    inset 0 1.2px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.24)),
+    inset 0 -1px 0 light-dark(rgb(34 25 18 / 0.08), rgb(255 255 255 / 0.06));
+}
+
+.floating-dock-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.72), transparent);
+  pointer-events: none;
+}
+
+/* 4a. React Bits SplitText Word Reveal on Hero Headline */
+@keyframes splitWordIn {
+  0% {
+    opacity: 0;
+    transform: translateY(42%) scale(0.98);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  animation: splitWordIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--sw-delay, 0ms);
+}
+
+.title-accent .split-word {
+  background: linear-gradient(115deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 62%, #ffd07a) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 4b. React Bits Spotlight Card (Single-listener cursor/touch sheen) */
+.bento-card,
+.dl-card,
+.step-card,
+.theme-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card::after,
+.step-card::after,
+.theme-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 18%, rgb(255 255 255 / 0.14)),
+    transparent 70%
+  );
+}
+
+.bento-card:hover::after,
+.step-card:hover::after,
+.theme-card:hover::after {
+  opacity: 1;
+}
+
+/* Respect prefers-reduced-motion cleanly across all 4 micro-UI packs */
+@media (prefers-reduced-motion: reduce) {
+  .dl-card-primary::before,
+  .btn-primary::after,
+  .dock-btn-primary::after,
+  .split-word {
+    animation: none !important;
+  }
+  .btn-primary::after,
+  .dock-btn-primary::after {
+    display: none;
+  }
+  .odo-reel {
+    transition: none !important;
+  }
+}

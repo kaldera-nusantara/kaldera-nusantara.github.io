@@ -305,6 +305,7 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   }
+  if (typeof animateHeroSplitText === "function") animateHeroSplitText();
   const muteText = document.getElementById("stageMuteText");
   const vid = document.getElementById("heroTrailerVideo");
   if (muteText && vid) muteText.textContent = vid.muted ? dict.stage_unmute : dict.stage_muted_on;
@@ -1126,9 +1127,22 @@ if (marqueeToggleBtn && marqueeWall) {
   document.getElementById("headerShareBtn")?.addEventListener("click", openShare);
   document.getElementById("dockShareBtn")?.addEventListener("click", openShare);
 
+  let copyResetTimer = 0;
   document.getElementById("shareCopyBtn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("shareCopyBtn");
     try {
       await navigator.clipboard.writeText(shareUrl);
+      if (btn) {
+        btn.classList.add("is-copied");
+        btn.innerHTML = `<svg class="copy-check-svg" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5 L7.2 13.2 L14.8 5.2"/></svg><span>${
+          currentLang === "id" ? "Disalin" : "Copied"
+        }</span>`;
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          btn.classList.remove("is-copied");
+          btn.textContent = I18N[currentLang].share_copy;
+        }, 2100);
+      }
       showToast(currentLang === "id" ? "Tautan Kaldera Nusantara berhasil disalin!" : "Kaldera Nusantara link copied!");
     } catch {
       showToast(shareUrl);
@@ -1146,6 +1160,119 @@ if (marqueeToggleBtn && marqueeWall) {
       closeTopLayer(shareModal);
     } catch {}
   });
+})();
+
+// =========================================================================
+// 9. Pure-JS 4-Pack Micro-UI (SplitText · NumberFlow Odometer · Spotlight)
+// =========================================================================
+
+function animateHeroSplitText() {
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const spans = document.querySelectorAll(".hero-title [data-i18n]");
+  if (!spans.length || reduced) return;
+  let wordIndex = 0;
+  spans.forEach((span) => {
+    const text = (span.textContent || "").trim();
+    if (!text) return;
+    const words = text.split(/\s+/);
+    span.innerHTML = words
+      .map((w) => {
+        const delay = wordIndex++ * 58;
+        return `<span class="split-word-mask"><span class="split-word" style="--sw-delay:${delay}ms">${w}</span></span>`;
+      })
+      .join(" ");
+  });
+}
+
+(function initMicroUiPack() {
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  // 1) SplitText Hero Reveal
+  animateHeroSplitText();
+
+  // 2) NumberFlow-Style Per-Digit Odometer Roll on Hero Stats
+  const odoNodes = [...document.querySelectorAll("[data-odometer]")];
+  if (odoNodes.length && !reduced) {
+    const buildOdometer = (el) => {
+      if (el.dataset.odoBuilt === "1") return;
+      el.dataset.odoBuilt = "1";
+      const targetStr = String(el.dataset.odometer || "").trim();
+      const suffix = el.dataset.odometerSuffix || "";
+      const wrap = document.createElement("span");
+      wrap.className = "odo-wrap";
+      wrap.setAttribute("aria-label", `${targetStr}${suffix}`);
+
+      [...targetStr].forEach((ch, idx) => {
+        if (!/\d/.test(ch)) {
+          const lit = document.createElement("span");
+          lit.textContent = ch;
+          wrap.appendChild(lit);
+          return;
+        }
+        const digit = Number(ch);
+        const slot = document.createElement("span");
+        slot.className = "odo-digit";
+        slot.setAttribute("aria-hidden", "true");
+        const reel = document.createElement("span");
+        reel.className = "odo-reel";
+        reel.style.setProperty("--odo-target", String(digit));
+        reel.style.setProperty("--odo-delay", `${idx * 95}ms`);
+        for (let d = 0; d <= 9; d++) {
+          const n = document.createElement("span");
+          n.textContent = String(d);
+          reel.appendChild(n);
+        }
+        slot.appendChild(reel);
+        wrap.appendChild(slot);
+      });
+
+      if (suffix) {
+        const suf = document.createElement("span");
+        suf.textContent = suffix;
+        wrap.appendChild(suf);
+      }
+
+      el.textContent = "";
+      el.appendChild(wrap);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => wrap.classList.add("is-rolled"));
+      });
+    };
+
+    if (typeof IntersectionObserver === "function") {
+      const odoObs = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              buildOdometer(e.target);
+              odoObs.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.35 },
+      );
+      odoNodes.forEach((n) => odoObs.observe(n));
+    } else {
+      odoNodes.forEach(buildOdometer);
+    }
+  }
+
+  // 3) React Bits Spotlight Card (Single delegated pointermove listener, ultra-light)
+  const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
+  if (finePointer && !reduced) {
+    const spotSelector = ".bento-card, .step-card, .theme-card";
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target?.closest?.(spotSelector);
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${(e.clientX - r.left).toFixed(1)}px`);
+        card.style.setProperty("--spot-y", `${(e.clientY - r.top).toFixed(1)}px`);
+      },
+      { passive: true },
+    );
+  }
 })();
 
 // Load 20-Theme + 100-Screenshot Catalog JSON
