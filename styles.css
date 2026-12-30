@@ -3281,3 +3281,130 @@ body.has-floating-dock .site-footer {
       color-mix(in srgb, var(--canvas) 82%, transparent) 100%
     );
 }
+
+
+/* ==========================================================================
+   v3.2 GAYA A: MODERN CLASSIC EDITORIAL HAIRLINE RAIL + COMPACT RHYTHM
+   ========================================================================== */
+
+/* Tighter, cleaner vertical rhythm top-to-bottom */
+.hero {
+  padding: clamp(1.35rem, 3vw, 2.5rem) 0 clamp(1.2rem, 2.6vw, 1.95rem) !important;
+}
+
+.section {
+  padding: clamp(1.65rem, 3.6vw, 2.65rem) 0 !important;
+}
+
+.deck-section {
+  padding: clamp(0.4rem, 1.5vw, 0.9rem) 0 clamp(1.5rem, 3.2vw, 2.2rem) !important;
+}
+
+.marquee-section {
+  padding-bottom: clamp(1.7rem, 3.5vw, 2.6rem) !important;
+}
+
+.marquee-head {
+  margin-bottom: 1.05rem !important;
+}
+
+.section-head {
+  margin-bottom: 1.15rem !important;
+}
+
+/* Gaya A: Borderless Modern-Classic Editorial Hairline Rail (inspired by Explorely!) */
+.deck-icon-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--elevated) 54%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin-bottom: 0.78rem;
+}
+
+@media (min-width: 820px) {
+  .deck-icon-rail {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    padding: 0.32rem 0.38rem;
+    border-radius: 999px;
+  }
+}
+
+.deck-icon-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 0.62rem 0.45rem;
+  border: 0 !important;
+  border-radius: 14px;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
+}
+
+@media (min-width: 820px) {
+  .deck-icon-tab {
+    border-radius: 999px;
+    padding: 0.58rem 0.5rem;
+  }
+  .deck-icon-tab + .deck-icon-tab::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .deck-icon-tab.is-active::before,
+  .deck-icon-tab.is-active + .deck-icon-tab::before {
+    opacity: 0;
+  }
+}
+
+.deck-svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.deck-icon-tab:hover {
+  transform: none;
+  color: var(--text);
+}
+
+.deck-icon-tab:hover .deck-svg {
+  transform: translateY(-2px);
+}
+
+.deck-icon-tab.is-active {
+  background: color-mix(in srgb, var(--accent) 16%, color-mix(in srgb, var(--elevated) 60%, transparent)) !important;
+  color: var(--accent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 44%, transparent) !important;
+}
+
+.deck-icon-tab.is-active .deck-svg {
+  transform: scale(1.08);
+}
+
+.deck-pager {
+  margin-top: 0.7rem !important;
+}
