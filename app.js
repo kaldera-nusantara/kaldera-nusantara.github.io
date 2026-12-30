@@ -41,7 +41,7 @@ const I18N = {
     hero_title_1: "Ruang Dengar",
     hero_title_2: "Musik & Budaya Nusantara",
     hero_lead:
-      "Pemutar musik Android dengan 20 tema & maskot budaya Indonesia, mesin Studio Audio DSP C++ NDK 32-bit float, 5 spektrum audio real-time, dan ekosistem plugin .kplug siap unduh langsung.",
+      "Pemutar musik untuk Android & Windows PC dengan 20 tema & maskot budaya Indonesia, Studio Audio DSP, 5 spektrum real-time, Galeri Maskot 3D, dan ekosistem plugin .kplug siap unduh langsung.",
     cta_explore: "Jelajahi 20 Tema & Plugin",
     cta_showcase: "Lihat 100 Tangkapan Layar",
     stat_themes: "Tema & Maskot",
@@ -135,7 +135,7 @@ const I18N = {
     hero_title_1: "Immersive Space for",
     hero_title_2: "Music & Indonesian Heritage",
     hero_lead:
-      "Open-source Android music player with 20 Indonesian cultural themes & mascots, native 32-bit float C++ NDK Studio DSP, 5 real-time audio visualizers, and direct-download .kplug theme packs.",
+      "Music player for Android & Windows PC featuring 20 Indonesian cultural themes & mascots, Studio Audio DSP, 5 real-time audio visualizers, 3D Mascot Gallery, and direct-download .kplug theme packs.",
     cta_explore: "Explore 20 Themes & Plugins",
     cta_showcase: "Browse 100 Real Screenshots",
     stat_themes: "Themes & Mascots",
