@@ -6,7 +6,7 @@ const I18N = {
     nav_download: "Unduh",
     nav_features: "Fitur Lengkap",
     nav_catalog: "20 Tema",
-    cta_download_hub: "Unduh Android & Windows (v1.1.0)",
+    cta_download_hub: "Unduh Android v1.2.0 & Windows",
     cta_trailer: "Putar Trailer 5 Srikandi",
     trailer_back: "← Maskot",
     frame_kicker: "CARI TEMA & PLUGIN .KPLUG",
@@ -46,8 +46,7 @@ const I18N = {
       "Baca 22 kronik gunung api, legenda klasik & sejarah lautan offline (88 bab) + Wikipedia ID, pamerkan Kartu Penjelajah 3D bisa dibalik dengan cap daerah, Auto-Update Checker, plus cara mudah pasang tema .kplug di bawah ini:",
     dk5_s1: "Offline penuh tanpa kuota + Kartu Penjelajah 3D",
     dk5_s2: "Cek rilis baru langsung di app & download APK",
-    hero_badge: "v1.1.0 · ANDROID & WINDOWS PC · 20 TEMA NUSANTARA",
-    cta_download_apk: "Unduh Android APK (v1.1.0 · 15 MB)",
+    cta_download_apk: "Unduh Android APK (v1.2.0 · 14.3 MB)",
     mq_kicker: "DINDING KARYA NUSANTARA · 20 DAERAH",
     mq_title: "Dari Sabang sampai Merauke, Hidup di Layarmu",
     mq_sub: "Sentuh atau arahkan kursor untuk menjeda, lalu ketuk kartu daerah mana saja untuk melihat 5 tangkapan layar aslinya.",
@@ -57,7 +56,7 @@ const I18N = {
     dock_windows: "Windows",
     share_kicker: "BAGIKAN KALDERA NUSANTARA",
     share_title: "Ajak Teman Nikmati Musik Nusantara",
-    share_desc: "Bagikan halaman resmi Kaldera Nusantara (Android APK & Windows Setup v1.1.0) lewat WhatsApp atau salin tautannya.",
+    share_desc: "Bagikan halaman resmi Kaldera Nusantara (Android v1.2.0 & Windows v1.1.0) lewat WhatsApp atau salin tautannya.",
     share_copy: "Salin",
     share_wa: "Bagikan ke WhatsApp",
     share_native: "Bagikan via Aplikasi Lain…",
@@ -70,13 +69,13 @@ const I18N = {
     dl_kicker: "RILIS RESMI · GRATIS & TANPA IKLAN",
     dl_title: "Unduh Kaldera Nusantara",
     dl_sub: "Satu ruang dengar musik & budaya Nusantara untuk Android dan Windows PC — lengkap dengan Studio Audio DSP, 5 tema bawaan HD, Toko Tema Online 15 daerah, dan Auto-Update Checker.",
-    dl_android_desc: "APK rilis resmi terkompresi R8 + ART Baseline Profile. Sudah termasuk 5 tema bawaan terbaru, Studio Audio DSP C++ NDK, Auto-Update Checker, dan Toko Tema Online.",
-    dl_android_btn: "Unduh APK Resmi (15 MB)",
+    dl_android_desc: "APK rilis resmi terkompresi R8 + ART Baseline Profile. Hadir dengan Galeri Maskot 3D Tahan-Geser & Kilau Kaca Cair, 5 tema bawaan HD, Studio Audio DSP C++ NDK, Story WA/IG Foto & Video, Auto-Update Checker, dan Toko Tema Online.",
+    dl_android_btn: "Unduh APK Resmi (14.3 MB)",
     dl_soon_tag: "v1.1.0 · 81.7 MB",
     dl_win_desc: "Aplikasi Desktop Windows resmi berbalut 5 Srikandi terbaru (Bromo Fajar), Toko Plugin 15 Daerah Online, Maskot Mengambang & Galeri 3D Pigura, Audio Studio 10-Band EQ, serta Arsip 22 Kisah Nusantara.",
     dl_win_eta: "Installer Setup x64 · Resmi",
     dl_win_btn: "Unduh Windows Setup (81.7 MB)",
-    hero_badge: "v1.1.0 · Open Source GPL-3.0 · 20 Tema & 100 SS Asli",
+    hero_badge: "v1.2.0 · Open Source GPL-3.0 · 20 Tema & 100 SS Asli",
     hero_title_1: "Ruang Dengar",
     hero_title_2: "Musik & Budaya Nusantara",
     hero_lead:
@@ -139,7 +138,7 @@ const I18N = {
     nav_download: "Download",
     nav_features: "All Features",
     nav_catalog: "20 Themes",
-    cta_download_hub: "Download Android & Windows (v1.1.0)",
+    cta_download_hub: "Download Android v1.2.0 & Windows",
     cta_trailer: "Play 5-Srikandi Trailer",
     trailer_back: "← Mascot",
     frame_kicker: "SEARCH 20 THEMES & .KPLUG",
@@ -179,8 +178,7 @@ const I18N = {
       "Read 22 offline volcano, folklore & maritime chronicles (88 chapters) + Wikipedia ID, flip your 3D holographic Explorer ID Card, receive automatic update alerts, and install any .kplug theme in 3 steps:",
     dk5_s1: "Full offline reading + flippable 3D Explorer passport card",
     dk5_s2: "Built-in update checker & direct official installer",
-    hero_badge: "v1.1.0 · ANDROID & WINDOWS PC · 20 THEMES",
-    cta_download_apk: "Download Android APK (v1.1.0 · 15 MB)",
+    cta_download_apk: "Download Android APK (v1.2.0 · 14.3 MB)",
     mq_kicker: "NUSANTARA THEME WALL · 20 REGIONS",
     mq_title: "From Sabang to Merauke, Alive on Your Screen",
     mq_sub: "Hover or tap to pause, then tap any regional card to explore its 5 real screenshots and theme palette.",
@@ -190,7 +188,7 @@ const I18N = {
     dock_windows: "Windows",
     share_kicker: "SHARE KALDERA NUSANTARA",
     share_title: "Share Indonesian Music & Heritage",
-    share_desc: "Share the official Kaldera Nusantara website (Android APK & Windows Setup v1.1.0) on WhatsApp or copy the link.",
+    share_desc: "Share the official Kaldera Nusantara website (Android v1.2.0 & Windows v1.1.0) on WhatsApp or copy the link.",
     share_copy: "Copy",
     share_wa: "Share on WhatsApp",
     share_native: "Share via Another App…",
@@ -203,13 +201,13 @@ const I18N = {
     dl_kicker: "OFFICIAL RELEASE · FREE & AD-FREE",
     dl_title: "Download Kaldera Nusantara",
     dl_sub: "One Indonesian music & culture listening space for Android and Windows PC — complete with Studio Audio DSP, 5 HD built-in themes, an Online 15-Region Theme Store, and Auto-Update Checker.",
-    dl_android_desc: "Official R8-optimized & ART-profiled signed APK. Includes all 5 refreshed built-in themes, C++ NDK Audio Studio, Auto-Update Checker, and Online Theme Store.",
-    dl_android_btn: "Download Official APK (15 MB)",
+    dl_android_desc: "Official R8-optimized & ART-profiled signed APK. Features Hold-and-Tilt 3D Liquid-Glass Mascot Gallery, 5 HD built-in themes, C++ NDK Audio Studio, Photo & Video WA/IG Stories, Auto-Update Checker, and Online Theme Store.",
+    dl_android_btn: "Download Official APK (14.3 MB)",
     dl_soon_tag: "v1.1.0 · 81.7 MB",
     dl_win_desc: "Official Windows Desktop app featuring the 5 refreshed Srikandi themes (Bromo Fajar), Online 15-Region Theme Store, Draggable Floating Mascot & 3D Pigura Gallery, 10-Band Audio Studio EQ, and 22 Offline Nusantara Stories.",
     dl_win_eta: "Official x64 Setup Installer",
     dl_win_btn: "Download Windows Setup (81.7 MB)",
-    hero_badge: "v1.1.0 · Open Source GPL-3.0 · 20 Themes & 100 Real Shots",
+    hero_badge: "v1.2.0 · Open Source GPL-3.0 · 20 Themes & 100 Real Shots",
     hero_title_1: "Immersive Space for",
     hero_title_2: "Music & Indonesian Heritage",
     hero_lead:
@@ -1010,7 +1008,7 @@ webScenicOpacity?.addEventListener("input", (e) => {
 
 document.getElementById("modalBuiltInBtn").addEventListener("click", () => {
   if (!activeModalItem) return;
-  showToast(`${activeModalItem.displayName} sudah tersedia bawaan di Kaldera Nusantara v1.1.0!`);
+  showToast(`${activeModalItem.displayName} sudah tersedia bawaan di Kaldera Nusantara v1.2.0!`);
 });
 
 // =========================================================================
@@ -1337,7 +1335,7 @@ if (marqueeToggleBtn && marqueeWall) {
     if (typeof navigator.share !== "function") return;
     try {
       await navigator.share({
-        title: "Kaldera Nusantara v1.1.0",
+        title: "Kaldera Nusantara v1.2.0",
         text: "Ruang dengar musik & 20 tema budaya Indonesia untuk Android & Windows PC!",
         url: shareUrl,
       });
