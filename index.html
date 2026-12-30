@@ -73,7 +73,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -124,61 +124,78 @@
   </header>
 
   <main id="top">
-    <!-- HERO: COMPACT EDITORIAL MAGAZINE STAGE + FRAMED MASCOT & TRAILER + SEARCH PILL -->
-    <section class="hero editorial-hero" id="heroSection" data-ambient-zone="hero">
-      <div class="container">
-        <div class="editorial-topbar">
-          <span class="editorial-kicker">
-            <span class="ed-slash" aria-hidden="true">//</span>
+    <!-- HERO: CLASSIC 9:16 PORTRAIT PHONE TRAILER + QUICK SEARCH & EDITORIAL COPY -->
+    <section class="hero" id="heroSection" data-ambient-zone="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
             <span data-i18n="hero_badge">v1.1.0 · ANDROID &amp; WINDOWS PC · 20 TEMA NUSANTARA</span>
-          </span>
-          <span class="editorial-divider" aria-hidden="true"></span>
-          <span class="editorial-counter" id="editorialCounter">01 / 06</span>
-        </div>
+          </div>
 
-        <div class="editorial-head">
-          <h1 class="hero-title editorial-title">
+          <h1 class="hero-title">
             <span data-i18n="hero_title_1">Ruang Dengar</span>
             <span class="title-accent" data-i18n="hero_title_2">Musik &amp; Budaya Nusantara</span>
           </h1>
-          <p class="editorial-sub" data-i18n="hero_lead">
+
+          <p class="hero-lead" data-i18n="hero_lead">
             Pemutar musik Android &amp; Windows PC dengan 20 tema budaya, Studio Audio DSP C++ NDK, Story WA/IG Foto &amp; Video, Galeri Maskot 3D, dan plugin <code>.kplug</code>.
           </p>
-          <span class="editorial-rule" aria-hidden="true"></span>
+
+          <form id="heroSearchForm" class="framed-search-bar hero-search-bar" role="search">
+            <span class="framed-search-ico" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="heroSearchInput"
+              class="framed-search-input"
+              placeholder="Cari tema daerah, batik, maskot (cth. Aceh, Batak, Bali)..."
+              autocomplete="off"
+              aria-label="Cari tema Nusantara"
+            >
+            <button type="submit" class="framed-search-submit" aria-label="Cari tema sekarang">→</button>
+          </form>
+
+          <div class="hero-cta">
+            <a href="#unduh" class="btn-primary">
+              <span data-i18n="cta_download_hub">Unduh Android &amp; Windows (v1.1.0)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#dinding-tema" class="btn-secondary" data-i18n="cta_explore">
+              Lihat 20 Tema
+            </a>
+          </div>
+
+          <dl class="hero-stats editorial-stats">
+            <div>
+              <dt data-odometer="20">20</dt>
+              <dd data-i18n="stat_themes">Tema &amp; Maskot</dd>
+            </div>
+            <div>
+              <dt data-odometer="100">100</dt>
+              <dd data-i18n="stat_shots">SS Asli HP</dd>
+            </div>
+            <div>
+              <dt data-odometer="32" data-odometer-suffix="-Bit">32-Bit</dt>
+              <dd data-i18n="stat_dsp">C++ NDK DSP</dd>
+            </div>
+            <div>
+              <dt data-odometer="90" data-odometer-suffix="fps">90fps</dt>
+              <dd data-i18n="stat_gpu">GPU Motion</dd>
+            </div>
+          </dl>
         </div>
 
-        <!-- FRAMED SHOWCASE CARD (Scenic Panorama + Srikandi Mascot Bottom-Right + Search Pill + Switchable Trailer) -->
-        <div class="framed-stage" id="framedStage" data-mode="scenic">
-          <!-- Mode A: Scenic Panorama + Corner Srikandi Mascot -->
-          <img
-            id="heroFrameBg"
-            class="framed-stage-bg"
-            src="assets/backdrops/builtin_tengger.jpg"
-            alt="Panorama Nusantara"
-            width="1200"
-            height="680"
-            fetchpriority="high"
-          >
-          <div class="framed-stage-scrim" aria-hidden="true"></div>
+        <!-- Original Crisp 9:16 Portrait Phone Trailer Stage (Zero Black Bars!) -->
+        <div class="hero-stage-wrap">
+          <div class="stage-phone is-playing" id="heroStage">
+            <div class="stage-notch" aria-hidden="true"></div>
 
-          <!-- Active Srikandi Mascot anchored bottom-right like reference explorer -->
-          <img
-            id="heroFrameMascot"
-            class="framed-stage-mascot"
-            src="assets/mascots/mascot_tengger.png"
-            alt="Maskot Nusantara"
-            width="420"
-            height="420"
-            fetchpriority="high"
-          >
-
-          <!-- Mode B: 5-Srikandi Speaking HD Video Trailer (revealed cleanly when Play Trailer is toggled) -->
-          <div class="framed-trailer-layer" id="framedTrailerLayer" hidden>
             <video
               id="heroTrailerVideo"
-              class="framed-trailer-video"
+              class="stage-video"
               src="assets/trailer-5-srikandi.mp4"
               poster="assets/frames/01_bromo_fajar_frame.jpg"
+              autoplay
               muted
               loop
               playsinline
@@ -186,108 +203,52 @@
               width="540"
               height="960"
             ></video>
-            <div class="framed-trailer-hud">
-              <div class="stage-top-badge" style="position:static;padding-inline:0;">
-                <span class="stage-region-tag" id="heroRegionTag">Bromo Fajar · Jawa Timur</span>
-                <span class="stage-live-pill">TRAILER 5 SRIKANDI</span>
+
+            <div class="stage-top-badge">
+              <span class="stage-region-tag" id="heroRegionTag">Bromo Fajar · Jawa Timur</span>
+              <span class="stage-live-pill">TRAILER HD</span>
+            </div>
+
+            <div class="stage-overlay-bottom">
+              <p class="stage-greeting" id="heroGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
+              <canvas id="heroSpectrum" width="360" height="42" aria-hidden="true"></canvas>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div class="stage-progress-fill" id="stageProgressFill"></div>
               </div>
-              <div class="framed-trailer-bottom">
-                <p class="stage-greeting" id="heroGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
-                <canvas id="heroSpectrum" width="360" height="40" aria-hidden="true"></canvas>
-                <div class="stage-progress-track" aria-hidden="true">
-                  <div class="stage-progress-fill" id="stageProgressFill"></div>
-                </div>
-                <div class="stage-controls">
-                  <button type="button" id="stageMuteBtn" class="stage-play-btn stage-sound-btn" aria-pressed="false">
-                    <span id="stageMuteIcon">🔇</span>
-                    <span id="stageMuteText" data-i18n="stage_unmute">Nyalakan Suara</span>
-                  </button>
-                  <div style="display:flex;gap:0.4rem;">
-                    <button type="button" id="stagePlayBtn" class="stage-play-btn" aria-pressed="false" aria-label="Putar atau jeda trailer">
-                      <span id="stagePlayIcon">❚❚</span>
-                    </button>
-                    <button type="button" id="stageCloseTrailerBtn" class="stage-play-btn" aria-label="Kembali ke bingkai maskot">
-                      <span data-i18n="trailer_back">← Maskot</span>
-                    </button>
-                  </div>
-                </div>
+              <div class="stage-controls">
+                <button type="button" id="stageMuteBtn" class="stage-play-btn stage-sound-btn" aria-pressed="false">
+                  <span id="stageMuteIcon">🔇</span>
+                  <span id="stageMuteText" data-i18n="stage_unmute">Nyalakan Suara</span>
+                </button>
+                <button type="button" id="stagePlayBtn" class="stage-play-btn" aria-pressed="true" aria-label="Putar atau jeda trailer">
+                  <span id="stagePlayIcon">❚❚</span>
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- Top-Left & Top-Right Status Badges inside Frame -->
-          <div class="framed-topbar" id="framedTopbar">
-            <span class="framed-pill-badge" id="heroFrameBadge">✦ BROMO FAJAR · JAWA TIMUR</span>
-            <button type="button" id="openTrailerBtn" class="framed-trailer-toggle">
-              <span aria-hidden="true">▶</span>
-              <span data-i18n="cta_trailer">Putar Trailer 5 Srikandi</span>
-            </button>
-          </div>
-
-          <!-- Center Interactive Content inside Frame -->
-          <div class="framed-center" id="framedCenter">
-            <span class="framed-mini-kicker" data-i18n="frame_kicker">CARI TEMA &amp; PLUGIN .KPLUG</span>
-            <h2 class="framed-headline" data-i18n="frame_headline">Temukan Suara &amp; Irama Daerahmu</h2>
-
-            <form id="heroSearchForm" class="framed-search-bar" role="search">
-              <span class="framed-search-ico" aria-hidden="true">⌕</span>
-              <input
-                type="search"
-                id="heroSearchInput"
-                class="framed-search-input"
-                placeholder="Cari tema daerah, batik, maskot (cth. Aceh, Batak, Bali)..."
-                autocomplete="off"
-                aria-label="Cari tema Nusantara"
-              >
-              <button type="submit" class="framed-search-submit" aria-label="Cari tema sekarang">→</button>
-            </form>
-
-            <!-- Quick 5-Srikandi Region Pills inside Frame -->
-            <div class="framed-pills stage-pills" role="tablist" aria-label="Pilih tema 5 Srikandi">
-              <button type="button" class="stage-pill is-active" data-frame="0" data-theme-id="builtin_bromo" role="tab" aria-selected="true">⛰ Bromo</button>
-              <button type="button" class="stage-pill" data-frame="1" data-theme-id="builtin_toba" role="tab" aria-selected="false">🌊 Toba</button>
-              <button type="button" class="stage-pill" data-frame="2" data-theme-id="builtin_jogja" role="tab" aria-selected="false">🏛 Jogja</button>
-              <button type="button" class="stage-pill" data-frame="3" data-theme-id="builtin_pekalongan" role="tab" aria-selected="false">⛵ Pekalongan</button>
-              <button type="button" class="stage-pill" data-frame="4" data-theme-id="builtin_ubud" role="tab" aria-selected="false">🌴 Ubud</button>
-            </div>
-
-            <div class="framed-cta-row">
-              <a href="#unduh" class="btn-primary">
-                <span data-i18n="cta_download_hub">Unduh Android &amp; Windows (v1.1.0)</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a href="#dinding-tema" class="btn-secondary framed-ghost-btn" data-i18n="cta_explore">
-                Lihat 20 Tema
-              </a>
-            </div>
+          <div class="stage-pills" role="tablist" aria-label="Pilih bab 5 Srikandi di trailer">
+            <button type="button" class="stage-pill is-active" data-frame="0" data-theme-id="builtin_bromo" role="tab" aria-selected="true">Bromo</button>
+            <button type="button" class="stage-pill" data-frame="1" data-theme-id="builtin_toba" role="tab" aria-selected="false">Toba</button>
+            <button type="button" class="stage-pill" data-frame="2" data-theme-id="builtin_jogja" role="tab" aria-selected="false">Jogja</button>
+            <button type="button" class="stage-pill" data-frame="3" data-theme-id="builtin_pekalongan" role="tab" aria-selected="false">Pekalongan</button>
+            <button type="button" class="stage-pill" data-frame="4" data-theme-id="builtin_ubud" role="tab" aria-selected="false">Ubud</button>
           </div>
         </div>
-
-        <!-- Compact 4-Stat Odometer Strip -->
-        <dl class="hero-stats editorial-stats">
-          <div>
-            <dt data-odometer="20">20</dt>
-            <dd data-i18n="stat_themes">Tema &amp; Maskot</dd>
-          </div>
-          <div>
-            <dt data-odometer="100">100</dt>
-            <dd data-i18n="stat_shots">SS Asli HP</dd>
-          </div>
-          <div>
-            <dt data-odometer="32" data-odometer-suffix="-Bit">32-Bit</dt>
-            <dd data-i18n="stat_dsp">C++ NDK DSP</dd>
-          </div>
-          <div>
-            <dt data-odometer="90" data-odometer-suffix="fps">90fps</dt>
-            <dd data-i18n="stat_gpu">GPU Motion</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
     <!-- 6-ICON FEATURE CONCEPT DECK (Replaces long vertical Bento + Screenshots + Steps!) -->
     <section id="fitur-deck" class="section deck-section" data-ambient-zone="fitur" data-reveal>
       <div class="container">
+        <div class="editorial-topbar" style="margin-bottom:0.85rem;">
+          <span class="editorial-kicker">
+            <span class="ed-slash" aria-hidden="true">//</span>
+            <span data-i18n="feat_kicker">FITUR LENGKAP KALDERA NUSANTARA</span>
+          </span>
+          <span class="editorial-divider" aria-hidden="true"></span>
+          <span class="editorial-counter" id="editorialCounter">01 / 06</span>
+        </div>
         <div class="deck-icon-rail" role="tablist" aria-label="Jelajahi 6 fitur utama Kaldera Nusantara">
           <button type="button" class="deck-icon-tab is-active" data-deck-idx="0" role="tab" aria-selected="true">
             <span class="deck-ico" aria-hidden="true">🎛️</span>
@@ -766,6 +727,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=3.0" defer></script>
+  <script src="app.js?v=3.1" defer></script>
 </body>
 </html>

@@ -456,28 +456,8 @@ function syncHeroChapterUI(idx) {
   });
   if (!customThemePreviewActive && f.backdrop) {
     setScenicBackdropImage(f.backdrop);
-    setHeroFrameMascot(f.mascot, f.badge);
   }
 }
-
-function setTrailerMode(open) {
-  if (!framedStage || !framedTrailerLayer || !heroVideo) return;
-  framedStage.dataset.mode = open ? "trailer" : "scenic";
-  framedTrailerLayer.hidden = !open;
-  if (open) {
-    heroVideo.muted = false;
-    heroVideo.play().catch(() => {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => {});
-    });
-    syncMuteUI();
-  } else {
-    heroVideo.pause();
-  }
-}
-
-document.getElementById("openTrailerBtn")?.addEventListener("click", () => setTrailerMode(true));
-document.getElementById("stageCloseTrailerBtn")?.addEventListener("click", () => setTrailerMode(false));
 
 function syncMuteUI() {
   if (!heroVideo) return;
@@ -533,19 +513,11 @@ if (heroVideo) {
       const themeItem = builtInThemes.find((b) => b.id === btn.dataset.themeId);
       if (themeItem) {
         applyFullWebTheme(themeItem, { persist: true, silent: true });
-      } else {
-        const f = HERO_FRAMES[idx];
-        if (f) {
-          setScenicBackdropImage(f.backdrop);
-          setHeroFrameMascot(f.mascot, f.badge);
-        }
       }
-      if (framedStage?.dataset.mode === "trailer") {
-        heroVideo.currentTime = HERO_FRAMES[idx].startSec;
-        heroVideo.muted = false;
-        heroVideo.play().catch(() => {});
-        syncMuteUI();
-      }
+      heroVideo.currentTime = HERO_FRAMES[idx].startSec;
+      heroVideo.muted = false;
+      heroVideo.play().catch(() => {});
+      syncMuteUI();
       syncHeroChapterUI(idx);
     });
   });
@@ -642,11 +614,6 @@ const shareModal = document.getElementById("shareModal");
 const webThemeSettingsModal = document.getElementById("webThemeSettingsModal");
 const resetAccentBtn = document.getElementById("resetAccentBtn");
 const webScenicImg = document.getElementById("webScenicImg");
-const heroFrameBg = document.getElementById("heroFrameBg");
-const heroFrameMascot = document.getElementById("heroFrameMascot");
-const heroFrameBadge = document.getElementById("heroFrameBadge");
-const framedStage = document.getElementById("framedStage");
-const framedTrailerLayer = document.getElementById("framedTrailerLayer");
 const webScenicToggle = document.getElementById("webScenicToggle");
 const webScenicOpacity = document.getElementById("webScenicOpacity");
 const webScenicOpacityVal = document.getElementById("webScenicOpacityVal");
@@ -708,12 +675,6 @@ function swapImageSmoothly(imgEl, src) {
 
 function setScenicBackdropImage(src) {
   swapImageSmoothly(webScenicImg, src);
-  swapImageSmoothly(heroFrameBg, src);
-}
-
-function setHeroFrameMascot(src, badgeText = "") {
-  if (src) swapImageSmoothly(heroFrameMascot, src);
-  if (heroFrameBadge && badgeText) heroFrameBadge.textContent = badgeText;
 }
 
 function syncScenicControlsUI(prefs = loadWebThemePrefs()) {
@@ -757,9 +718,6 @@ function applyFullWebTheme(item, { persist = true, silent = false } = {}) {
 
   setColorScheme(isDark ? "dark" : "light", false);
   if (item.backdrop) setScenicBackdropImage(item.backdrop);
-  if (item.mascot) {
-    setHeroFrameMascot(item.mascot, `✦ ${String(item.displayName || "").toUpperCase()} · ${String(item.region || "").toUpperCase()}`);
-  }
   resetAccentBtn.hidden = item.id === "builtin_bromo";
 
   if (persist) saveWebThemePrefs({ themeId: item.id });
@@ -781,7 +739,6 @@ function resetWebThemeToDefault(silent = false) {
     metaScheme.content = "light dark";
   }
   setScenicBackdropImage("assets/backdrops/builtin_tengger.jpg");
-  setHeroFrameMascot("assets/mascots/builtin_tengger.png", "✦ BROMO FAJAR · JAWA TIMUR");
   saveWebThemePrefs({ themeId: "" });
   resetAccentBtn.hidden = true;
   renderWebThemePickerGrid();

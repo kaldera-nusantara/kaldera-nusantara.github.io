@@ -3259,3 +3259,25 @@ body.has-floating-dock .site-footer {
   width: 26px;
   background: var(--accent);
 }
+
+
+/* ==========================================================================
+   v3.1 HERO CONTRAST & CLASSIC 9:16 SEARCH BAR POLISH
+   ========================================================================== */
+.hero-search-bar {
+  max-width: 500px;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.14);
+}
+
+.web-scenic-scrim {
+  background:
+    radial-gradient(circle at 78% 18%, transparent 0%, color-mix(in srgb, var(--canvas) 58%, transparent) 68%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--canvas) 62%, transparent) 0%,
+      color-mix(in srgb, var(--canvas) 68%, transparent) 48%,
+      color-mix(in srgb, var(--canvas) 82%, transparent) 100%
+    );
+}
