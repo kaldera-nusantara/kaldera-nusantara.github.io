@@ -15,9 +15,12 @@
   },
   "windows": {
     "version": "1.1.0",
-    "status": "coming_soon",
+    "status": "live",
     "releasedAt": "2026-12-30",
-    "changelog": "Kaldera Nusantara Desktop (Windows .exe) — segera hadir",
-    "downloadUrl": "https://kaldera-nusantara.github.io/#unduh"
+    "sizeMb": 81.7,
+    "sha256": "3ddd9c249d3662d2a54ae80f17b8010dde673a043107735eb30798704fd2b91b",
+    "changelog": "• 5 Tema Bawaan terbaru (termasuk Bromo Fajar Mode Cerah) & 5 Srikandi transparan HD\n• Toko Plugin Tema Online 15 Daerah Nusantara langsung di dalam aplikasi Desktop\n• Maskot Mengambang Interaktif (drag & drop) + Galeri Maskot 3D Pigura Holografik\n• Audio Studio DSP 10-Band EQ, 3D/8D Spatial, Lirik Karaoke LRCLib & Arsip 22 Kisah Nusantara\n• Auto-Update Checker terhubung ke kaldera-nusantara.github.io",
+    "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
+    "exeDirectUrl": "https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.1.0/Kaldera-Nusantara-Setup-1.1.0-x64.exe"
   }
 }
