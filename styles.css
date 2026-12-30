@@ -2221,3 +2221,208 @@ body.has-floating-dock .site-footer {
   .dock-brand-copy { display: none; }
   .dock-btn { padding: 0 0.72rem; font-size: 0.74rem; }
 }
+
+
+/* ==========================================================================
+   ANDROID-STYLE LIVE SCENIC BACKDROP + TRUE 20-THEME GLASS ENGINE (v2.1)
+   ========================================================================== */
+:root {
+  --web-scenic-opacity: 0.44;
+}
+
+.web-scenic-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+:root[data-scenic="off"] .web-scenic-layer {
+  opacity: 0;
+}
+
+.web-scenic-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: var(--web-scenic-opacity, 0.44);
+  transform: scale(1.04);
+  filter: saturate(1.12);
+  transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.web-scenic-img.is-swapping {
+  opacity: 0;
+}
+
+.web-scenic-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 18%, transparent 0%, color-mix(in srgb, var(--canvas) 54%, transparent) 68%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--canvas) 44%, transparent) 0%,
+      color-mix(in srgb, var(--canvas) 62%, transparent) 48%,
+      color-mix(in srgb, var(--canvas) 78%, transparent) 100%
+    );
+}
+
+/* Frosted glass transparency so Nusantara panorama breathes behind cards just like Android */
+:root[data-scenic="on"] .section-tinted {
+  background: color-mix(in srgb, var(--surface) 46%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:root[data-scenic="on"] .dl-card,
+:root[data-scenic="on"] .bento-card,
+:root[data-scenic="on"] .step-card,
+:root[data-scenic="on"] .hero-stats,
+:root[data-scenic="on"] .bundle-banner,
+:root[data-scenic="on"] .theme-card {
+  background: color-mix(in srgb, var(--elevated) 68%, transparent);
+  backdrop-filter: blur(18px) saturate(1.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.22);
+}
+
+:root[data-scenic="on"] .dl-card-primary {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--elevated) 72%, transparent),
+    color-mix(in srgb, var(--accent) 16%, color-mix(in srgb, var(--surface) 58%, transparent))
+  );
+}
+
+/* Pengaturan Tema & Latar Web Dialog */
+.theme-settings-dialog {
+  width: min(520px, calc(100vw - 1.4rem));
+}
+
+.ts-control-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.ts-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  cursor: pointer;
+}
+
+.ts-toggle-row strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.ts-toggle-row small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.12rem;
+}
+
+.ts-toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ts-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ts-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.ts-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ts-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+  gap: 0.55rem;
+  max-height: 268px;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.ts-theme-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.16s ease, background 0.18s ease;
+}
+
+.ts-theme-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.ts-theme-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+.ts-theme-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.ts-theme-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.ts-theme-copy strong {
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-theme-copy small {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

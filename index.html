@@ -64,10 +64,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2.1">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <!-- Android-style Live Nusantara Scenic Panorama Backdrop -->
+  <div class="web-scenic-layer" id="webScenicLayer" aria-hidden="true">
+    <img id="webScenicImg" class="web-scenic-img" src="assets/backdrops/builtin_tengger.jpg" alt="" decoding="async">
+    <div class="web-scenic-scrim"></div>
+  </div>
   <div class="ambient-bg" id="ambientBg" aria-hidden="true">
     <span class="ambient-orb ambient-orb-a"></span>
     <span class="ambient-orb ambient-orb-b"></span>
@@ -93,6 +98,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="webThemeSettingsBtn" class="pill-btn pill-icon" aria-label="Pengaturan tema dan latar belakang" title="Tema & Latar Nusantara">
+          <span aria-hidden="true">❖</span>
+        </button>
         <button type="button" id="headerShareBtn" class="pill-btn pill-icon" aria-label="Bagikan Kaldera Nusantara" title="Bagikan">
           <span aria-hidden="true">↗</span>
         </button>
@@ -478,6 +486,43 @@
     </div>
   </aside>
 
+  <!-- NATIVE WEB THEME & SCENIC BACKDROP SETTINGS DIALOG (<dialog>) -->
+  <dialog id="webThemeSettingsModal" class="share-dialog theme-settings-dialog" closedby="any" aria-labelledby="webThemeSettingsTitle">
+    <div class="share-shell">
+      <div class="share-head">
+        <div>
+          <span class="section-kicker" style="margin-bottom:0.2rem;display:block;" data-i18n="ts_kicker">PENGATURAN TAMPILAN WEB</span>
+          <h2 id="webThemeSettingsTitle" class="share-title" data-i18n="ts_title">Tema &amp; Latar Nusantara</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="modal-close-btn" aria-label="Tutup pengaturan tampilan">✕</button>
+        </form>
+      </div>
+
+      <div class="ts-control-card">
+        <label class="ts-toggle-row">
+          <div>
+            <strong data-i18n="ts_scenic_label">Foto Latar Pemandangan (Ala Android)</strong>
+            <small data-i18n="ts_scenic_desc">Tampilkan panorama daerah aktif di belakang kartu kaca buram.</small>
+          </div>
+          <input type="checkbox" id="webScenicToggle" checked>
+        </label>
+
+        <label class="ts-slider-row">
+          <span data-i18n="ts_opacity_label">Intensitas Latar</span>
+          <input type="range" id="webScenicOpacity" min="18" max="85" step="1" value="44">
+          <strong id="webScenicOpacityVal">44%</strong>
+        </label>
+      </div>
+
+      <div class="ts-picker-head">
+        <span class="meta-label" data-i18n="ts_pick_label">Pilih Langsung 20 Tema Nusantara</span>
+        <button type="button" id="tsResetBtn" class="pill-btn pill-ghost" style="height:28px;font-size:0.72rem;" data-i18n="reset_theme">Reset Tema Web</button>
+      </div>
+      <div id="webThemePickerGrid" class="ts-picker-grid"></div>
+    </div>
+  </dialog>
+
   <!-- NATIVE SHARE DIALOG (<dialog>, WhatsApp + Web Share + Copy Link) -->
   <dialog id="shareModal" class="share-dialog" closedby="any" aria-labelledby="shareModalTitle">
     <div class="share-shell">
@@ -600,6 +645,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2.1" defer></script>
 </body>
 </html>

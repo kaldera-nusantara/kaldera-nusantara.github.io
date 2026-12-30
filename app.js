@@ -22,6 +22,12 @@ const I18N = {
     share_copy: "Salin",
     share_wa: "Bagikan ke WhatsApp",
     share_native: "Bagikan via Aplikasi Lain…",
+    ts_kicker: "PENGATURAN TAMPILAN WEB",
+    ts_title: "Tema & Latar Nusantara",
+    ts_scenic_label: "Foto Latar Pemandangan (Ala Android)",
+    ts_scenic_desc: "Tampilkan panorama daerah aktif di belakang kartu kaca buram.",
+    ts_opacity_label: "Intensitas Latar",
+    ts_pick_label: "Pilih Langsung 20 Tema Nusantara",
     dl_kicker: "RILIS RESMI · GRATIS & TANPA IKLAN",
     dl_title: "Unduh Kaldera Nusantara",
     dl_sub: "Satu ruang dengar musik & budaya Nusantara untuk Android dan Windows PC — lengkap dengan Studio Audio DSP, 5 tema bawaan HD, Toko Tema Online 15 daerah, dan Auto-Update Checker.",
@@ -110,6 +116,12 @@ const I18N = {
     share_copy: "Copy",
     share_wa: "Share on WhatsApp",
     share_native: "Share via Another App…",
+    ts_kicker: "WEB APPEARANCE SETTINGS",
+    ts_title: "Nusantara Theme & Scenic Backdrop",
+    ts_scenic_label: "Scenic Panorama Backdrop (Android Style)",
+    ts_scenic_desc: "Display the active regional panorama softly behind frosted glass cards.",
+    ts_opacity_label: "Backdrop Intensity",
+    ts_pick_label: "Pick Any of 20 Nusantara Themes",
     dl_kicker: "OFFICIAL RELEASE · FREE & AD-FREE",
     dl_title: "Download Kaldera Nusantara",
     dl_sub: "One Indonesian music & culture listening space for Android and Windows PC — complete with Studio Audio DSP, 5 HD built-in themes, an Online 15-Region Theme Store, and Auto-Update Checker.",
@@ -185,30 +197,35 @@ const HERO_FRAMES = [
     tag: "Bromo Fajar · Jawa Timur",
     greeting: "“Rahayu! Selamat datang di Kaldera Nusantara.”",
     accent: "#c86418",
+    backdrop: "assets/backdrops/builtin_tengger.jpg",
   },
   {
     startSec: 6.5,
     tag: "Zamrud Toba · Sumatera Utara",
     greeting: "“Horas! Rasakan musik dengan nuansa budaya Indonesia.”",
     accent: "#31b08f",
+    backdrop: "assets/backdrops/builtin_toba.jpg",
   },
   {
     startSec: 13.0,
     tag: "Soga Keraton · Yogyakarta",
     greeting: "“Sugeng rawuh. Nikmati kualitas suara studio sejernih kristal.”",
     accent: "#9a4d24",
+    backdrop: "assets/backdrops/builtin_jogja.jpg",
   },
   {
     startSec: 19.5,
     tag: "Indigo Pekalongan · Jawa Tengah",
     greeting: "“Ganti tema, maskot, dan gayamu hanya dalam satu sentuhan.”",
     accent: "#e0a442",
+    backdrop: "assets/backdrops/builtin_pekalongan.jpg",
   },
   {
     startSec: 26.0,
     tag: "Kapur Ubud · Bali",
     greeting: "“Om Swastiastu. Mari dengarkan nada indah Nusantara bersama kami.”",
     accent: "#1d6b52",
+    backdrop: "assets/backdrops/builtin_ubud.jpg",
   },
 ];
 
@@ -334,6 +351,9 @@ function syncHeroChapterUI(idx) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", String(active));
   });
+  if (!customThemePreviewActive && f.backdrop) {
+    setScenicBackdropImage(f.backdrop);
+  }
 }
 
 function syncMuteUI() {
@@ -484,8 +504,158 @@ const catalogSearch = document.getElementById("catalogSearch");
 const filterChips = [...document.querySelectorAll(".filter-chip")];
 const modal = document.getElementById("themeModal");
 const shareModal = document.getElementById("shareModal");
+const webThemeSettingsModal = document.getElementById("webThemeSettingsModal");
 const resetAccentBtn = document.getElementById("resetAccentBtn");
+const webScenicImg = document.getElementById("webScenicImg");
+const webScenicToggle = document.getElementById("webScenicToggle");
+const webScenicOpacity = document.getElementById("webScenicOpacity");
+const webScenicOpacityVal = document.getElementById("webScenicOpacityVal");
 let customThemePreviewActive = false;
+let activeWebThemeId = "builtin_bromo";
+
+const WEB_THEME_STORAGE_KEY = "kaldera_web_theme_prefs_v1";
+const CUSTOM_WEB_VARS = [
+  "--accent",
+  "--canvas",
+  "--surface",
+  "--elevated",
+  "--glass",
+  "--text",
+  "--text-muted",
+  "--border",
+  "--border-strong",
+  "--scroll-orb-a",
+  "--scroll-orb-b",
+];
+
+function loadWebThemePrefs() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WEB_THEME_STORAGE_KEY) || "{}");
+    return {
+      scenicEnabled: parsed.scenicEnabled !== false,
+      scenicOpacity: Math.min(85, Math.max(18, Number(parsed.scenicOpacity ?? 44))),
+      themeId: typeof parsed.themeId === "string" ? parsed.themeId : "",
+    };
+  } catch {
+    return { scenicEnabled: true, scenicOpacity: 44, themeId: "" };
+  }
+}
+
+function saveWebThemePrefs(patch) {
+  const next = { ...loadWebThemePrefs(), ...patch };
+  try {
+    localStorage.setItem(WEB_THEME_STORAGE_KEY, JSON.stringify(next));
+  } catch {}
+  return next;
+}
+
+function setScenicBackdropImage(src) {
+  if (!webScenicImg || !src) return;
+  if (webScenicImg.getAttribute("src") === src) return;
+  webScenicImg.classList.add("is-swapping");
+  const nextImg = new Image();
+  nextImg.onload = () => {
+    webScenicImg.src = src;
+    requestAnimationFrame(() => webScenicImg.classList.remove("is-swapping"));
+  };
+  nextImg.onerror = () => {
+    webScenicImg.src = src;
+    webScenicImg.classList.remove("is-swapping");
+  };
+  nextImg.src = src;
+}
+
+function syncScenicControlsUI(prefs = loadWebThemePrefs()) {
+  document.documentElement.dataset.scenic = prefs.scenicEnabled ? "on" : "off";
+  document.documentElement.style.setProperty("--web-scenic-opacity", (prefs.scenicOpacity / 100).toFixed(2));
+  if (webScenicToggle) webScenicToggle.checked = prefs.scenicEnabled;
+  if (webScenicOpacity) {
+    webScenicOpacity.value = String(prefs.scenicOpacity);
+    webScenicOpacity.disabled = !prefs.scenicEnabled;
+  }
+  if (webScenicOpacityVal) webScenicOpacityVal.textContent = `${prefs.scenicOpacity}%`;
+}
+
+function applyFullWebTheme(item, { persist = true, silent = false } = {}) {
+  if (!item) return;
+  const root = document.documentElement;
+  const isDark = Boolean(item.isDark);
+  const canvas = item.hexCanvas || (isDark ? "#0d0c0b" : "#fbf7f0");
+  const surface = item.hexSurface || (isDark ? "#161412" : "#f2e9da");
+  const elevated = isDark
+    ? `color-mix(in srgb, ${surface} 84%, #ffffff 16%)`
+    : `color-mix(in srgb, ${canvas} 55%, #ffffff 45%)`;
+  const glass = isDark
+    ? `color-mix(in srgb, ${surface} 80%, transparent)`
+    : `color-mix(in srgb, ${canvas} 82%, transparent)`;
+
+  customThemePreviewActive = true;
+  activeWebThemeId = item.id;
+
+  root.style.setProperty("--accent", item.hexAccent);
+  root.style.setProperty("--canvas", canvas);
+  root.style.setProperty("--surface", surface);
+  root.style.setProperty("--elevated", elevated);
+  root.style.setProperty("--glass", glass);
+  root.style.setProperty("--text", isDark ? "#f5f0e8" : "#221912");
+  root.style.setProperty("--text-muted", isDark ? "#b2a79a" : "#645243");
+  root.style.setProperty("--border", isDark ? "rgb(245 240 232 / 0.13)" : "rgb(34 25 18 / 0.12)");
+  root.style.setProperty("--border-strong", isDark ? "rgb(245 240 232 / 0.24)" : "rgb(34 25 18 / 0.22)");
+  root.style.setProperty("--scroll-orb-a", item.hexAccent);
+  root.style.setProperty("--scroll-orb-b", item.hexAccent);
+
+  setColorScheme(isDark ? "dark" : "light", false);
+  if (item.backdrop) setScenicBackdropImage(item.backdrop);
+  resetAccentBtn.hidden = item.id === "builtin_bromo";
+
+  if (persist) saveWebThemePrefs({ themeId: item.id });
+  renderWebThemePickerGrid();
+  if (!silent) {
+    showToast(`Tema & latar ${item.displayName} (${isDark ? "Gelap" : "Cerah"}) diterapkan!`);
+  }
+}
+
+function resetWebThemeToDefault(silent = false) {
+  customThemePreviewActive = false;
+  activeWebThemeId = "builtin_bromo";
+  const root = document.documentElement;
+  for (const prop of CUSTOM_WEB_VARS) root.style.removeProperty(prop);
+  try {
+    const saved = localStorage.getItem("color-scheme");
+    metaScheme.content = saved ?? "light dark";
+  } catch {
+    metaScheme.content = "light dark";
+  }
+  setScenicBackdropImage("assets/backdrops/builtin_tengger.jpg");
+  saveWebThemePrefs({ themeId: "" });
+  resetAccentBtn.hidden = true;
+  renderWebThemePickerGrid();
+  if (!silent) showToast("Tema & latar dikembalikan ke default Bromo Fajar.");
+}
+
+function renderWebThemePickerGrid() {
+  const grid = document.getElementById("webThemePickerGrid");
+  if (!grid || !allThemes.length) return;
+  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const item of allThemes) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ts-theme-chip" + (activeWebThemeId === item.id ? " is-active" : "");
+    btn.innerHTML = `
+      <img class="ts-theme-thumb" src="${item.backdrop}" alt="" loading="lazy">
+      <span class="ts-theme-copy">
+        <strong>${item.displayName}</strong>
+        <small>${item.isDark ? "☾ Gelap" : "☀ Cerah"}</small>
+      </span>
+    `;
+    btn.addEventListener("click", () => applyFullWebTheme(item, { persist: true }));
+    frag.appendChild(btn);
+  }
+  grid.appendChild(frag);
+}
+
+syncScenicControlsUI();
 
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
@@ -628,28 +798,29 @@ function openThemeModal(item) {
 
 document.getElementById("modalApplyAccentBtn").addEventListener("click", () => {
   if (!activeModalItem) return;
-  customThemePreviewActive = true;
-  document.documentElement.style.setProperty("--accent", activeModalItem.hexAccent);
-  document.documentElement.style.setProperty("--scroll-orb-a", activeModalItem.hexAccent);
-  document.documentElement.style.setProperty("--scroll-orb-b", activeModalItem.hexAccent);
-  setColorScheme(activeModalItem.isDark ? "dark" : "light", false);
-  resetAccentBtn.hidden = false;
-  showToast(`Tema ${activeModalItem.displayName} (${activeModalItem.isDark ? "Gelap" : "Cerah"}) diterapkan ke halaman ini!`);
+  applyFullWebTheme(activeModalItem, { persist: true });
 });
 
 resetAccentBtn.addEventListener("click", () => {
-  customThemePreviewActive = false;
-  document.documentElement.style.removeProperty("--accent");
-  document.documentElement.style.removeProperty("--scroll-orb-a");
-  document.documentElement.style.removeProperty("--scroll-orb-b");
-  try {
-    const saved = localStorage.getItem("color-scheme");
-    metaScheme.content = saved ?? "light dark";
-  } catch {
-    metaScheme.content = "light dark";
-  }
-  resetAccentBtn.hidden = true;
-  showToast("Warna website dikembalikan ke default Bromo Fajar.");
+  resetWebThemeToDefault(false);
+});
+
+// Pengaturan Tema & Latar Web Controls (❖ in top header)
+document.getElementById("webThemeSettingsBtn")?.addEventListener("click", () => {
+  renderWebThemePickerGrid();
+  syncScenicControlsUI();
+  if (webThemeSettingsModal && !webThemeSettingsModal.open) webThemeSettingsModal.showModal();
+});
+document.getElementById("tsResetBtn")?.addEventListener("click", () => resetWebThemeToDefault(false));
+webScenicToggle?.addEventListener("change", (e) => {
+  const prefs = saveWebThemePrefs({ scenicEnabled: e.target.checked });
+  syncScenicControlsUI(prefs);
+  showToast(prefs.scenicEnabled ? "Foto latar pemandangan diaktifkan!" : "Foto latar pemandangan dimatikan.");
+});
+webScenicOpacity?.addEventListener("input", (e) => {
+  const val = Number(e.target.value || 44);
+  const prefs = saveWebThemePrefs({ scenicOpacity: val });
+  syncScenicControlsUI(prefs);
 });
 
 document.getElementById("modalBuiltInBtn").addEventListener("click", () => {
@@ -752,7 +923,7 @@ async function closeTopLayer(el) {
   el.close();
 }
 
-for (const dlg of [modal, lightbox, shareModal].filter(Boolean)) {
+for (const dlg of [modal, lightbox, shareModal, webThemeSettingsModal].filter(Boolean)) {
   dlg.addEventListener("cancel", (e) => {
     e.preventDefault();
     closeTopLayer(dlg);
@@ -993,6 +1164,12 @@ fetch("assets/catalog.json")
     renderMarqueeWall();
     renderShowcase("builtin_bromo");
     renderCatalog();
+    renderWebThemePickerGrid();
+    const savedPrefs = loadWebThemePrefs();
+    if (savedPrefs.themeId) {
+      const savedTheme = allThemes.find((t) => t.id === savedPrefs.themeId);
+      if (savedTheme) applyFullWebTheme(savedTheme, { persist: false, silent: true });
+    }
   })
   .catch(() => {
     catalogGrid.innerHTML = "<p>Gagal memuat katalog tema.</p>";
