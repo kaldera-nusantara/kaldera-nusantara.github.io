@@ -806,6 +806,7 @@ function renderCatalog() {
         <img class="card-backdrop" src="${item.backdrop}" alt="" loading="lazy" width="240" height="430">
         <div class="card-scrim" aria-hidden="true"></div>
         <img class="card-mascot" src="${item.mascot}" alt="${item.displayName}" loading="lazy" width="240" height="240">
+        <div class="card-liquid-glare" aria-hidden="true"></div>
         <div class="card-top-pills">
           <span class="card-pill">${item.isDark ? "☾ Gelap" : "☀ Cerah"}</span>
           <span class="card-pill card-pill-kind">${item.kind === "builtin" ? "Bawaan" : ".kplug"}</span>
@@ -1155,6 +1156,7 @@ function buildMarqueeCard(item, isClone = false) {
     <img class="marquee-card-bg" src="${item.backdrop}" alt="" loading="lazy" decoding="async" width="178" height="248">
     <div class="marquee-card-scrim" aria-hidden="true"></div>
     <img class="marquee-card-mascot" src="${item.mascot}" alt="${isClone ? "" : item.displayName}" loading="lazy" decoding="async" width="160" height="160">
+    <div class="card-liquid-glare" aria-hidden="true"></div>
     <div class="marquee-card-top">
       <span class="marquee-dot" aria-hidden="true"></span>
       <span class="marquee-tag">${item.kind === "builtin" ? "Resmi" : ".kplug"}</span>
@@ -1439,7 +1441,7 @@ function animateHeroSplitText() {
     }
   }
 
-  // 3) React Bits Spotlight Card (Single delegated pointermove listener, ultra-light)
+  // 3) React Bits Spotlight Card + 3D Mascot Tilt & Liquid-Glass Glare (Mouse + Touch)
   const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
   if (finePointer && !reduced) {
     const spotSelector = ".bento-card, .step-card, .theme-card";
@@ -1451,6 +1453,124 @@ function animateHeroSplitText() {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--spot-x", `${(e.clientX - r.left).toFixed(1)}px`);
         card.style.setProperty("--spot-y", `${(e.clientY - r.top).toFixed(1)}px`);
+      },
+      { passive: true },
+    );
+  }
+
+  // 4) Interactive 3D Collector Tilt + 2-Layer Parallax + Liquid-Glass Glare on 20-Theme Wall & Grid
+  if (!reduced) {
+    const card3dSelector = ".marquee-card, .theme-card";
+    let activeCard = null;
+    let activePointerId = null;
+    let rafId = 0;
+    let lastClientX = 0;
+    let lastClientY = 0;
+
+    const resetTilt = (card) => {
+      if (!card) return;
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+      card.style.removeProperty("--tilt-lift");
+      card.style.removeProperty("--tilt-scale");
+      card.style.removeProperty("--px-x");
+      card.style.removeProperty("--px-y");
+      card.style.removeProperty("--glare-x");
+      card.style.removeProperty("--glare-y");
+      card.style.removeProperty("--glare-angle");
+      card.style.removeProperty("--glare-alpha");
+    };
+
+    const applyTiltFrame = () => {
+      rafId = 0;
+      const card = activeCard;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const u = Math.max(0, Math.min(1, (lastClientX - rect.left) / rect.width));
+      const v = Math.max(0, Math.min(1, (lastClientY - rect.top) / rect.height));
+      const nx = (u - 0.5) * 2;
+      const ny = (v - 0.5) * 2;
+      const mag = Math.min(1, Math.hypot(nx, ny) / 1.15);
+
+      const rotX = (-ny * 11).toFixed(2);
+      const rotY = (nx * 13).toFixed(2);
+      const pxX = (nx * 8.5).toFixed(2);
+      const pxY = (ny * 6.5).toFixed(2);
+      const angle = (118 + nx * 28 - ny * 14).toFixed(1);
+      const alpha = (0.36 + 0.44 * mag).toFixed(3);
+
+      card.classList.add("is-tilting");
+      card.style.setProperty("--tilt-x", `${rotX}deg`);
+      card.style.setProperty("--tilt-y", `${rotY}deg`);
+      card.style.setProperty("--tilt-lift", "-6px");
+      card.style.setProperty("--tilt-scale", "1.032");
+      card.style.setProperty("--px-x", `${pxX}px`);
+      card.style.setProperty("--px-y", `${pxY}px`);
+      card.style.setProperty("--glare-x", `${(u * 100).toFixed(1)}%`);
+      card.style.setProperty("--glare-y", `${(v * 100).toFixed(1)}%`);
+      card.style.setProperty("--glare-angle", `${angle}deg`);
+      card.style.setProperty("--glare-alpha", alpha);
+    };
+
+    const scheduleTilt = (card, x, y) => {
+      if (activeCard && activeCard !== card) resetTilt(activeCard);
+      activeCard = card;
+      lastClientX = x;
+      lastClientY = y;
+      if (!rafId) rafId = requestAnimationFrame(applyTiltFrame);
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        const card = e.target?.closest?.(card3dSelector);
+        if (!card) return;
+        activePointerId = e.pointerId;
+        scheduleTilt(card, e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const isMouse = e.pointerType === "mouse";
+        if (!isMouse && activePointerId !== e.pointerId) return;
+        const card = isMouse ? e.target?.closest?.(card3dSelector) : activeCard;
+        if (!card) {
+          if (isMouse && activeCard) {
+            resetTilt(activeCard);
+            activeCard = null;
+          }
+          return;
+        }
+        scheduleTilt(card, e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+
+    const endTouchOrMouse = (e) => {
+      if (activePointerId === e.pointerId) activePointerId = null;
+      if (activeCard) {
+        resetTilt(activeCard);
+        activeCard = null;
+      }
+    };
+
+    document.addEventListener("pointerup", endTouchOrMouse, { passive: true });
+    document.addEventListener("pointercancel", endTouchOrMouse, { passive: true });
+    document.addEventListener(
+      "pointerout",
+      (e) => {
+        if (e.pointerType !== "mouse" || !activeCard) return;
+        const nextCard = e.relatedTarget?.closest?.(card3dSelector);
+        if (nextCard !== activeCard) {
+          resetTilt(activeCard);
+          activeCard = null;
+        }
       },
       { passive: true },
     );
