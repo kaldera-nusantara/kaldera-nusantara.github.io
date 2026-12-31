@@ -6,20 +6,20 @@
     "versionCode": 3,
     "versionName": "1.2.0",
     "minSupportedCode": 1,
-    "releasedAt": "2026-12-30",
+    "releasedAt": "2026-12-31",
     "sizeMb": 14.3,
-    "sha256": "3a7a2c29d5d87dbb76b975877eb92b073000197f40612efbe91efdd7d5144bfa",
-    "changelog": "• Galeri Maskot Nusantara 3D Interaktif: tekan & tahan kartu maskot lalu geser untuk memiringkan efek 3D seperti Kartu Penjelajah\n• Efek kilau kaca cair (liquid-glass glare) & paralaks kedalaman latar-maskot dinamis saat kartu digoyangkan\n• Tetap dibekali 5 Tema Bawaan HD, Toko Plugin 15 Daerah, Story WA/IG Foto & Video, serta Studio Audio DSP C++ NDK",
+    "sha256": "2cb6d623936c154f4cbc05fca032c74e27f7daffd1ed9fb84edf76eaad66193f",
+    "changelog": "• Mesin Streaming 4-Mode (Otomatis · InnerTube · Piped · Invidious) dengan modul cadangan :stream-fallback tanpa mengganggu kualitas HD & sinkronisasi InnerTube\n• Perbaikan Cover Hero Beranda OMV: full layar sampai status bar tanpa garis hitam & pudar bawah mulus\n• Galeri Maskot Nusantara 3D Interaktif (tahan-geser + kilau kaca cair) & perbaikan tampilan layar pendek Android 8+\n• Tetap dibekali 5 Tema Bawaan HD, Toko Plugin 15 Daerah, Story WA/IG Foto & Video, serta Studio Audio DSP C++ NDK",
     "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
     "apkDirectUrl": "https://kaldera-nusantara.github.io/downloads/Kaldera-Nusantara-v1.2.0.apk"
   },
   "windows": {
     "version": "1.1.0",
     "status": "live",
-    "releasedAt": "2026-12-30",
+    "releasedAt": "2026-12-31",
     "sizeMb": 81.7,
     "sha256": "3ddd9c249d3662d2a54ae80f17b8010dde673a043107735eb30798704fd2b91b",
-    "changelog": "• 5 Tema Bawaan terbaru (termasuk Bromo Fajar Mode Cerah) & 5 Srikandi transparan HD\n• Toko Plugin Tema Online 15 Daerah Nusantara langsung di dalam aplikasi Desktop\n• Maskot Mengambang Interaktif (drag & drop) + Galeri Maskot 3D Pigura Holografik\n• Audio Studio DSP 10-Band EQ, 3D/8D Spatial, Lirik Karaoke LRCLib & Arsip 22 Kisah Nusantara\n• Auto-Update Checker terhubung ke kaldera-nusantara.github.io",
+    "changelog": "• Mesin Streaming 4-Mode (Otomatis · InnerTube · Piped · Invidious) langsung di Pengaturan Desktop\n• Mini Player Kapsul Mengambang di Tengah berbalut palet hangat Kaldera + piringan putar & maskot\n• Sidebar Kiri Ramping bisa dilipat (Slim Icon Rail + Ikon Monoline Modern) & Kartu Maskot/Tema 3D Miring-Goyang\n• 5 Tema Bawaan terbaru (Bromo Fajar), Toko Plugin 15 Daerah Online, Audio Studio 10-Band EQ & Arsip 22 Kisah Nusantara",
     "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
     "exeDirectUrl": "https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.1.0/Kaldera-Nusantara-Setup-1.1.0-x64.exe"
   }
