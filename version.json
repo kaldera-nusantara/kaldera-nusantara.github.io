@@ -18,7 +18,7 @@
     "status": "live",
     "releasedAt": "2026-12-31",
     "sizeMb": 81.7,
-    "sha256": "3ddd9c249d3662d2a54ae80f17b8010dde673a043107735eb30798704fd2b91b",
+    "sha256": "f74abf210b4fa3e11451bd75e09c50f87db32efda03bc5bc131fcd25aa2a0f3b",
     "changelog": "• Mesin Streaming 4-Mode (Otomatis · InnerTube · Piped · Invidious) langsung di Pengaturan Desktop\n• Mini Player Kapsul Mengambang di Tengah berbalut palet hangat Kaldera + piringan putar & maskot\n• Sidebar Kiri Ramping bisa dilipat (Slim Icon Rail + Ikon Monoline Modern) & Kartu Maskot/Tema 3D Miring-Goyang\n• 5 Tema Bawaan terbaru (Bromo Fajar), Toko Plugin 15 Daerah Online, Audio Studio 10-Band EQ & Arsip 22 Kisah Nusantara",
     "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
     "exeDirectUrl": "https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.1.0/Kaldera-Nusantara-Setup-1.1.0-x64.exe"
