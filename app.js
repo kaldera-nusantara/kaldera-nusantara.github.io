@@ -1240,13 +1240,20 @@ if (marqueeToggleBtn && marqueeWall) {
     return;
   }
 
-  // 2) Ambient color zone observer
+  // 2) Ambient color zone observer + Left Floating Rail active section sync
+  const railBtns = [...document.querySelectorAll("#webLeftRail .web-rail-btn")];
+  const syncRailActive = (zone) => {
+    for (const btn of railBtns) {
+      btn.classList.toggle("is-active", btn.dataset.railZone === zone);
+    }
+  };
   const zoneObserver = new IntersectionObserver(
     (entries) => {
-      if (customThemePreviewActive) return;
       for (const entry of entries) {
         if (entry.isIntersecting && entry.target.dataset.ambientZone) {
-          root.dataset.ambientActive = entry.target.dataset.ambientZone;
+          const z = entry.target.dataset.ambientZone;
+          syncRailActive(z);
+          if (!customThemePreviewActive) root.dataset.ambientActive = z;
         }
       }
     },
