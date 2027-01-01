@@ -6,10 +6,10 @@
     "versionCode": 3,
     "versionName": "1.2.0",
     "minSupportedCode": 1,
-    "releasedAt": "2026-12-31",
+    "releasedAt": "2027-01-01",
     "sizeMb": 14.3,
-    "sha256": "2cb6d623936c154f4cbc05fca032c74e27f7daffd1ed9fb84edf76eaad66193f",
-    "changelog": "• Mesin Streaming 4-Mode (Otomatis · InnerTube · Piped · Invidious) dengan modul cadangan :stream-fallback tanpa mengganggu kualitas HD & sinkronisasi InnerTube\n• Perbaikan Cover Hero Beranda OMV: full layar sampai status bar tanpa garis hitam & pudar bawah mulus\n• Galeri Maskot Nusantara 3D Interaktif (tahan-geser + kilau kaca cair) & perbaikan tampilan layar pendek Android 8+\n• Tetap dibekali 5 Tema Bawaan HD, Toko Plugin 15 Daerah, Story WA/IG Foto & Video, serta Studio Audio DSP C++ NDK",
+    "sha256": "a39279ec9c7ef6b8185e6f21dad8510b93ea4386628a12d946c5902414204286",
+    "changelog": "• Modul Lirik Nusantara Pintar 5-Sumber (lrc.red · SimpMusic · LRCLib · YouTube CC Sinkron · YTM Lyrics), Smart Title Cleaner Indonesia, Cari Lirik Manual & Geser Timing ±0.5s\n• Self-Healing Disk Cache otomatis (anti macet di tengah lagu) & Mesin Streaming 4-Mode (Otomatis · InnerTube · Piped · Invidious)\n• Perbaikan Cover Hero Beranda OMV full layar tanpa garis hitam & Galeri Maskot Nusantara 3D Interaktif\n• Tetap dibekali 5 Tema Bawaan HD, Toko Plugin 15 Daerah, Story WA/IG Foto & Video, serta Studio Audio DSP C++ NDK",
     "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
     "apkDirectUrl": "https://kaldera-nusantara.github.io/downloads/Kaldera-Nusantara-v1.2.0.apk"
   },
