@@ -14,13 +14,13 @@
     "apkDirectUrl": "https://kaldera-nusantara.github.io/downloads/Kaldera-Nusantara-v1.2.0.apk"
   },
   "windows": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "live",
-    "releasedAt": "2027-01-01",
-    "sizeMb": 81.7,
-    "sha256": "27aeb786b4f5b8a5a9e203d1fd33d025c0a2121996caf4993a8b1a7159e304f3",
-    "changelog": "• Mesin Streaming Anti-Putus (InnerTube VISIONOS/ANDROID_VR + deep-byte check & auto-resume) + 4-Mode (Otomatis · InnerTube · Piped · Invidious)\n• Pemutar Video HD/FHD (Auto · 360p · 480p · 720p HD · 1080p FHD) & Mode Layar Penuh Video dengan kontrol HUD\n• Mini Player Kapsul Mengambang di Tengah, Sidebar Ramping Monoline, Kartu Maskot 3D & Ikon Full SVG\n• 5 Tema Bawaan terbaru (Bromo Fajar), Toko Plugin 15 Daerah Online, Audio Studio 10-Band EQ & Arsip 22 Kisah Nusantara",
+    "releasedAt": "2027-01-02",
+    "sizeMb": 81.8,
+    "sha256": "47a366102d5deddbe8f3e08e1a786a1d6284df2ebc9b1eadec960f9bc7ca2ebc",
+    "changelog": "• Peta Nusantara Hidup (Natural Earth 50m) dengan klaster mekar kipas & Panggung 20 Tema Melengkung 3D\n• Ganti Tema Sinematik View Transitions (lingkaran clip-path + partikel + kontras WCAG AA 20 tema)\n• Lebih ringan & hemat CPU/GPU di laptop: efek air default OFF, Smart Auto-Pause Visualizer & Ikon Full SVG Monoline\n• Perbaikan Dynamic Island Now Playing lurus presisi dengan tombol Play, full-bleed glow, dan Banner Hero Beranda lebih tajam\n• Tetap lengkap dengan Smart 5-Source Lyrics ±0.5s, Mesin Streaming 4-Mode, Video HD 1080p & Audio Studio 10-Band EQ",
     "downloadUrl": "https://kaldera-nusantara.github.io/#unduh",
-    "exeDirectUrl": "https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.1.0/Kaldera-Nusantara-Setup-1.1.0-x64.exe"
+    "exeDirectUrl": "https://github.com/kaldera-nusantara/kaldera-nusantara.github.io/releases/download/v1.2.0/Kaldera-Nusantara-Setup-1.2.0-x64.exe"
   }
 }
