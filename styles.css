@@ -2031,28 +2031,16 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   text-overflow: ellipsis;
 }
 
-/* Reduced motion: graceful touch-scrollable horizontal rails */
+/* Reduced motion: keep editorial reveals instant while preserving gentle 3D marquee with Pause button */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-  .marquee-row {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding-inline: 1rem;
-  }
   .marquee-row-left .marquee-track,
   .marquee-row-right .marquee-track {
     animation: none !important;
-  }
-  .marquee-wall {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee-card[data-clone="1"] {
-    display: none;
   }
 }
 
@@ -3497,10 +3485,7 @@ body.has-floating-dock .site-footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-card,
   .theme-card,
-  .marquee-card-bg,
-  .marquee-card-mascot,
   .card-backdrop,
   .card-mascot {
     transform: none !important;
@@ -4619,22 +4604,6 @@ html.is-theme-fade-fallback body {
     animation: none !important;
     transform: none !important;
     translate: none !important;
-  }
-
-  .marquee-wall.is-3d-engine .marquee-row {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding: 1rem;
-  }
-
-  .marquee-wall.is-3d-engine .marquee-card {
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
-
-  .marquee-wall.is-3d-engine .marquee-card-mascot {
-    transform: translate3d(-50%, 0, 0) !important;
   }
 
   ::view-transition-group(*),

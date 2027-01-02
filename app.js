@@ -2233,16 +2233,13 @@ function initMarquee3DStage() {
   };
 
   if (allThemes[0]) updateCenterCaption(allThemes[0].id);
-  if (reduced) {
-    wall.classList.remove("is-3d-engine");
-    return;
-  }
 
   wall.classList.add("is-3d-engine");
 
+  const speedFactor = reduced ? 0.5 : 1;
   const rows = [
-    { rowEl: trackA.parentElement, trackEl: trackA, dir: -1, baseSpeed: 34, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
-    { rowEl: trackB.parentElement, trackEl: trackB, dir: 1, baseSpeed: 29, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
+    { rowEl: trackA.parentElement, trackEl: trackA, dir: -1, baseSpeed: 34 * speedFactor, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
+    { rowEl: trackB.parentElement, trackEl: trackB, dir: 1, baseSpeed: 29 * speedFactor, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
   ];
 
   // Start trackB halfway so scrolling right wraps cleanly immediately
