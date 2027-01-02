@@ -16,6 +16,26 @@ const I18N = {
     map_view_shots: "Lihat Screenshot",
     map_chips_label: "Pilih cepat 20 daerah:",
     reset_theme_bromo: "Kembali ke Bromo Fajar",
+    demo0_badge: "Simulasi web, bukan mesin C++ asli",
+    demo0_play: "Putar Demo",
+    demo0_stop: "Stop Demo",
+    demo0_dsp_on: "DSP ON",
+    demo0_dsp_off: "DSP OFF (Bypass)",
+    demo1_badge: "Preview",
+    demo1_video: "Video 9:16",
+    demo1_photo: "Foto HD",
+    demo1_quote_label: "Tulis kutipan Story kamu:",
+    demo2_idle_badge: "Gelombang halus · Putar suara demo untuk reaktif",
+    demo2_live_badge: "Reaktif langsung ke Web Audio Demo",
+    demo4_desc: "Geser coverflow 3D tangkapan layar asli di Android atau ketuk layar tengah untuk memperbesar detail antarmuka dengan Lightbox penuh.",
+    demo4_s1: "5 layar asli per tema untuk seluruh 20 tema",
+    demo4_s2: "Ketuk layar tengah untuk buka Lightbox penuh",
+    demo5_role: "PENJELAJAH NUSANTARA",
+    demo5_name: "Penjelajah",
+    demo5_sub: "5 Tema Bawaan · 22 Kisah Offline",
+    demo5_flip_hint: "Ketuk kartu untuk melihat cap daerah ↻",
+    demo5_stamps_title: "CAP DAERAH NUSANTARA",
+    demo5_flip_back: "Ketuk lagi untuk kembali ke depan ↻",
     cta_download_hub: "Unduh Android v1.2.0 & Windows",
     cta_trailer: "Putar Trailer 5 Srikandi",
     trailer_back: "← Maskot",
@@ -158,6 +178,26 @@ const I18N = {
     map_view_shots: "View Screenshots",
     map_chips_label: "Quick-pick 20 regions:",
     reset_theme_bromo: "Back to Bromo Fajar",
+    demo0_badge: "Web simulation, not the native C++ engine",
+    demo0_play: "Play Demo",
+    demo0_stop: "Stop Demo",
+    demo0_dsp_on: "DSP ON",
+    demo0_dsp_off: "DSP OFF (Bypass)",
+    demo1_badge: "Preview",
+    demo1_video: "Video 9:16",
+    demo1_photo: "HD Photo",
+    demo1_quote_label: "Type your Story quote:",
+    demo2_idle_badge: "Smooth idle wave · Play demo sound for live reaction",
+    demo2_live_badge: "Reacting live to Web Audio Demo",
+    demo4_desc: "Swipe the 3D Android screenshot coverflow or tap the centered screen to inspect full-resolution details in Lightbox.",
+    demo4_s1: "5 real screens per theme across all 20 themes",
+    demo4_s2: "Tap the centered screen to open full Lightbox",
+    demo5_role: "NUSANTARA EXPLORER",
+    demo5_name: "Explorer",
+    demo5_sub: "5 Built-In Themes · 22 Offline Stories",
+    demo5_flip_hint: "Tap card to inspect regional stamps ↻",
+    demo5_stamps_title: "NUSANTARA REGIONAL STAMPS",
+    demo5_flip_back: "Tap again to flip back ↻",
     cta_download_hub: "Download Android v1.2.0 & Windows",
     cta_trailer: "Play 5-Srikandi Trailer",
     trailer_back: "← Mascot",
@@ -595,24 +635,67 @@ if (heroVideo) {
 const screenshotsGrid = document.getElementById("screenshotsGrid");
 const segButtons = [...document.querySelectorAll(".seg-btn")];
 const BUILTIN_SHOT_LABELS = ["01 · Galeri", "02 · Nusantara", "03 · Pemutar", "04 · Studio DSP", "05 · Beranda"];
+let cfActiveIdx = 0;
+let cfCurrentItem = null;
+
+function updateCoverflowLayout() {
+  if (!screenshotsGrid) return;
+  const cards = [...screenshotsGrid.querySelectorAll(".shot-card")];
+  const caption = document.getElementById("cfCaption");
+  const isCompact = window.innerWidth < 460;
+  const stepX = isCompact ? 62 : 84;
+
+  cards.forEach((card, i) => {
+    const offset = i - cfActiveIdx;
+    const abs = Math.abs(offset);
+    const x = offset * stepX;
+    const z = -abs * 75;
+    const ry = Math.max(-42, Math.min(42, -offset * 28));
+    const scale = Math.max(0.68, 1 - abs * 0.14);
+    const op = abs > 2 ? 0.15 : Math.max(0.42, 1 - abs * 0.25);
+
+    card.style.setProperty("--cf-x", `${x}px`);
+    card.style.setProperty("--cf-z", `${z}px`);
+    card.style.setProperty("--cf-ry", `${ry}deg`);
+    card.style.setProperty("--cf-scale", scale.toFixed(2));
+    card.style.setProperty("--cf-op", op.toFixed(2));
+    card.style.setProperty("--cf-zi", String(10 - abs));
+    card.classList.toggle("is-cf-active", offset === 0);
+  });
+
+  if (caption) {
+    caption.textContent = BUILTIN_SHOT_LABELS[cfActiveIdx] || `0${cfActiveIdx + 1}`;
+  }
+}
 
 function renderShowcase(themeId) {
   const item = builtInThemes.find((b) => b.id === themeId) || builtInThemes[0];
-  if (!item) return;
+  if (!item || !screenshotsGrid) return;
+  cfCurrentItem = item;
+  cfActiveIdx = 2; // Start centered on 03 · Pemutar
   screenshotsGrid.innerHTML = "";
   const frag = document.createDocumentFragment();
   item.screenshots.forEach((src, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "shot-card";
+    btn.setAttribute("aria-label", `${item.displayName} ${BUILTIN_SHOT_LABELS[i]}`);
     btn.innerHTML = `
       <img src="${src}" alt="${item.displayName} ${BUILTIN_SHOT_LABELS[i]}" loading="lazy" width="240" height="533">
       <span>${BUILTIN_SHOT_LABELS[i]}</span>
     `;
-    btn.addEventListener("click", () => openLightbox(item.displayName, item.screenshots, i));
+    btn.addEventListener("click", () => {
+      if (i !== cfActiveIdx) {
+        cfActiveIdx = i;
+        updateCoverflowLayout();
+      } else {
+        openLightbox(item.displayName, item.screenshots, i);
+      }
+    });
     frag.appendChild(btn);
   });
   screenshotsGrid.appendChild(frag);
+  updateCoverflowLayout();
 }
 
 segButtons.forEach((btn) => {
@@ -881,6 +964,7 @@ function applyThemeTokensNow(item, { persist = true, silent = false } = {}) {
   if (persist) saveWebThemePrefs({ themeId: item.id });
   renderWebThemePickerGrid();
   if (typeof syncMapActiveHighlight === "function") syncMapActiveHighlight(item.id);
+  if (typeof syncDemoStagesTheme === "function") syncDemoStagesTheme(item);
   if (!silent) {
     showToast(
       currentLang === "id"
@@ -962,6 +1046,7 @@ function resetWebThemeToDefault(silent = false, origin = {}) {
     resetAccentBtn.hidden = true;
     renderWebThemePickerGrid();
     if (typeof syncMapActiveHighlight === "function") syncMapActiveHighlight("builtin_bromo");
+    if (typeof syncDemoStagesTheme === "function" && bromo) syncDemoStagesTheme(bromo);
     if (!silent) {
       showToast(
         currentLang === "id"
@@ -1133,46 +1218,186 @@ document.getElementById("heroSearchForm")?.addEventListener("submit", (e) => {
   document.getElementById("katalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-// 6-Icon Feature Concept Deck Controller (01/06 -> 06/06)
+// 6-Icon Feature Concept Deck Controller (01/06 -> 06/06) + Auto-Advance 8s + Bromo Wipe
+let syncDemoStagesTheme = null;
+let setDemoDeckState = null;
+
 (function initFeatureDeck() {
+  const sectionEl = document.getElementById("fitur-deck");
+  const railEl = document.getElementById("deckIconRail");
   const tabs = [...document.querySelectorAll("[data-deck-idx]")];
   const panes = [...document.querySelectorAll("[data-deck-pane]")];
   const dots = [...document.querySelectorAll("[data-deck-dot]")];
   const counterEl = document.getElementById("editorialCounter");
   const cardEl = document.getElementById("deckStageCard");
+  const wipeEl = document.getElementById("deckBromoWipe");
   if (!tabs.length || !panes.length) return;
 
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let curDeck = 0;
-  function selectDeck(idx) {
-    curDeck = ((idx % panes.length) + panes.length) % panes.length;
+  let deckInView = false;
+  let autoStoppedPermanently = false;
+  let hoverOrFocusPaused = false;
+  let audioActive = false;
+  let autoTimer = 0;
+  let wipeTimer = 0;
+
+  const clearAutoProgress = () => {
+    clearTimeout(autoTimer);
+    autoTimer = 0;
+    tabs.forEach((t) => t.classList.remove("is-auto-progress"));
+  };
+
+  const canAutoAdvance = () =>
+    !reduced && deckInView && !autoStoppedPermanently && !hoverOrFocusPaused && !audioActive;
+
+  const scheduleAutoAdvance = () => {
+    clearAutoProgress();
+    if (!canAutoAdvance()) return;
+    const activeTab = tabs[curDeck];
+    if (activeTab) {
+      void activeTab.offsetWidth;
+      activeTab.classList.add("is-auto-progress");
+    }
+    autoTimer = setTimeout(() => {
+      if (canAutoAdvance()) selectDeck(curDeck + 1, { fromAuto: true });
+    }, 8000);
+  };
+
+  function selectDeck(idx, { fromAuto = false, initial = false } = {}) {
+    const nextIdx = ((idx % panes.length) + panes.length) % panes.length;
+    if (!fromAuto && !initial) autoStoppedPermanently = true;
+    const changed = nextIdx !== curDeck;
+    curDeck = nextIdx;
+
     if (counterEl) counterEl.textContent = `0${curDeck + 1} / 0${panes.length}`;
     tabs.forEach((t, i) => {
       const act = i === curDeck;
       t.classList.toggle("is-active", act);
       t.setAttribute("aria-selected", String(act));
     });
-    panes.forEach((p, i) => {
-      const act = i === curDeck;
-      p.hidden = !act;
-      p.classList.toggle("is-active", act);
-    });
     dots.forEach((d, i) => d.classList.toggle("is-active", i === curDeck));
+
+    // Center active tab horizontally on mobile rail only when user/auto switches while in view
+    if (!initial && railEl && window.innerWidth < 820 && (deckInView || !fromAuto)) {
+      tabs[curDeck]?.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+
+    const revealPane = () => {
+      panes.forEach((p, i) => {
+        const act = i === curDeck;
+        p.hidden = !act;
+        p.classList.toggle("is-active", act);
+      });
+      if (typeof setDemoDeckState === "function") setDemoDeckState(curDeck, deckInView);
+      scheduleAutoAdvance();
+    };
+
+    if (!initial && changed && wipeEl && !reduced) {
+      clearTimeout(wipeTimer);
+      wipeEl.classList.remove("is-wiping");
+      void wipeEl.offsetWidth;
+      wipeEl.classList.add("is-wiping");
+      wipeTimer = setTimeout(() => {
+        revealPane();
+      }, 220);
+      setTimeout(() => wipeEl.classList.remove("is-wiping"), 640);
+    } else {
+      revealPane();
+    }
   }
 
-  tabs.forEach((t) => t.addEventListener("click", () => selectDeck(Number(t.dataset.deckIdx))));
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => selectDeck(Number(t.dataset.deckIdx)));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = (curDeck + 1) % tabs.length;
+        selectDeck(next);
+        tabs[next].focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = (curDeck - 1 + tabs.length) % tabs.length;
+        selectDeck(prev);
+        tabs[prev].focus();
+      }
+    });
+  });
   dots.forEach((d) => d.addEventListener("click", () => selectDeck(Number(d.dataset.deckDot))));
   document.getElementById("deckPrevBtn")?.addEventListener("click", () => selectDeck(curDeck - 1));
   document.getElementById("deckNextBtn")?.addEventListener("click", () => selectDeck(curDeck + 1));
 
-  // Touch swipe left/right inside feature deck stage card
-  if (cardEl) {
-    let sx = 0;
-    cardEl.addEventListener("touchstart", (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
-    cardEl.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 48) selectDeck(dx < 0 ? curDeck + 1 : curDeck - 1);
+  // Stop auto-advance immediately upon hover, focus, or touch interaction inside #fitur-deck
+  if (sectionEl) {
+    sectionEl.addEventListener("pointerenter", () => {
+      hoverOrFocusPaused = true;
+      clearAutoProgress();
+    });
+    sectionEl.addEventListener("pointerleave", () => {
+      hoverOrFocusPaused = false;
+      scheduleAutoAdvance();
+    });
+    sectionEl.addEventListener("focusin", () => {
+      hoverOrFocusPaused = true;
+      clearAutoProgress();
+    });
+    sectionEl.addEventListener("focusout", (e) => {
+      if (!sectionEl.contains(e.relatedTarget)) {
+        hoverOrFocusPaused = false;
+        scheduleAutoAdvance();
+      }
+    });
+    sectionEl.addEventListener("touchstart", () => {
+      autoStoppedPermanently = true;
+      clearAutoProgress();
     }, { passive: true });
   }
+
+  // Touch swipe left/right inside feature deck stage card (ignore range slider & coverflow drags)
+  if (cardEl) {
+    let sx = 0;
+    let ignoreSwipe = false;
+    cardEl.addEventListener("touchstart", (e) => {
+      ignoreSwipe = Boolean(e.target?.closest?.("input, .coverflow-viewport, .demo-pigura-card"));
+      sx = e.changedTouches[0].clientX;
+    }, { passive: true });
+    cardEl.addEventListener("touchend", (e) => {
+      if (ignoreSwipe) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 54) selectDeck(dx < 0 ? curDeck + 1 : curDeck - 1);
+    }, { passive: true });
+  }
+
+  // Expose hook so Web Audio Engine can pause auto-advance while sound is playing
+  window.__setDeckAudioActive = (isPlaying) => {
+    audioActive = Boolean(isPlaying);
+    if (audioActive) {
+      autoStoppedPermanently = true;
+      clearAutoProgress();
+    }
+  };
+
+  if (sectionEl && typeof IntersectionObserver === "function") {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        deckInView = entries.some((e) => e.isIntersecting);
+        if (typeof setDemoDeckState === "function") setDemoDeckState(curDeck, deckInView);
+        if (deckInView) scheduleAutoAdvance();
+        else clearAutoProgress();
+      },
+      { threshold: 0.12 },
+    );
+    obs.observe(sectionEl);
+  } else {
+    deckInView = true;
+    scheduleAutoAdvance();
+  }
+
+  selectDeck(0, { initial: true });
 })();
 
 function openThemeModal(item) {
@@ -1869,6 +2094,7 @@ fetch("assets/catalog.json")
     renderMarqueeWall();
     initNusantaraMap();
     renderShowcase("builtin_bromo");
+    initInteractiveDemos();
     renderCatalog();
     renderWebThemePickerGrid();
     const savedPrefs = loadWebThemePrefs();
@@ -2620,4 +2846,823 @@ function initNusantaraMap() {
 
   renderChips();
   selectMapTheme("builtin_bromo", { openSheet: false, drawTrail: false, popMascot: false });
+}
+
+
+// =========================================================================
+// 13. FITUR 5: PANGGUNG DEMO INTERAKTIF (6 Tabs: Web Audio, Story, Spectrum,
+//     Pigura 3D, Coverflow 3D, Explorer Card Flip + Sequential .kplug Steps)
+// =========================================================================
+function initInteractiveDemos() {
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  let activeTabIdx = 0;
+  let deckVisible = true;
+
+  // -----------------------------------------------------------------------
+  // SHARED WEB AUDIO SYNTH ENGINE (Original Kendang + Saron Pentatonic Loop)
+  // -----------------------------------------------------------------------
+  const EQ_BANDS = [
+    { freq: 31, label: "31" },
+    { freq: 62, label: "62" },
+    { freq: 125, label: "125" },
+    { freq: 250, label: "250" },
+    { freq: 500, label: "500" },
+    { freq: 1000, label: "1k" },
+    { freq: 2000, label: "2k" },
+    { freq: 4000, label: "4k" },
+    { freq: 8000, label: "8k" },
+    { freq: 16000, label: "16k" },
+  ];
+
+  const EQ_PRESETS = {
+    flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    koplo: [6.5, 5.5, 3.5, 1.0, -1.0, 0.5, 2.5, 4.0, 3.0, 1.5],
+    keroncong: [-2.0, 1.0, 3.0, 2.5, 2.0, 1.5, 0.0, -1.5, -3.5, -5.0],
+  };
+
+  let eqGains = [...EQ_PRESETS.flat];
+  let dspEnabled = true;
+  let audioCtx = null;
+  let eqNodes = [];
+  let analyserNode = null;
+  let masterGain = null;
+  let synthBus = null;
+  let seqTimer = 0;
+  let seqStep = 0;
+  let audioPlaying = false;
+  let freqBuf = new Uint8Array(128);
+  let timeBuf = new Uint8Array(128);
+
+  const playBtn0 = document.getElementById("demoAudioPlayBtn");
+  const playIcon0 = document.getElementById("demoAudioPlayIcon");
+  const playLbl0 = document.getElementById("demoAudioPlayLabel");
+  const playBtn2 = document.getElementById("demoSpecAudioBtn");
+  const playIcon2 = document.getElementById("demoSpecAudioIcon");
+  const playLbl2 = document.getElementById("demoSpecAudioLabel");
+  const dspBtn = document.getElementById("demoDspToggleBtn");
+  const specBadge = document.getElementById("demoSpecSourceBadge");
+
+  const syncAudioButtonsUI = () => {
+    const dict = I18N[currentLang] || I18N.id;
+    [
+      [playBtn0, playIcon0, playLbl0],
+      [playBtn2, playIcon2, playLbl2],
+    ].forEach(([btn, ico, lbl]) => {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(audioPlaying));
+      if (ico) ico.textContent = audioPlaying ? "■" : "▶";
+      if (lbl) lbl.textContent = audioPlaying ? dict.demo0_stop : dict.demo0_play;
+    });
+    if (specBadge) {
+      specBadge.textContent = audioPlaying ? dict.demo2_live_badge : dict.demo2_idle_badge;
+    }
+    if (typeof window.__setDeckAudioActive === "function") {
+      window.__setDeckAudioActive(audioPlaying);
+    }
+  };
+
+  const applyEqToNodes = () => {
+    if (!audioCtx || !eqNodes.length) return;
+    const now = audioCtx.currentTime;
+    eqNodes.forEach((node, i) => {
+      const target = dspEnabled ? eqGains[i] : 0;
+      node.gain.setTargetAtTime(target, now, 0.025);
+    });
+  };
+
+  const ensureAudioGraph = () => {
+    if (audioCtx) return true;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return false;
+    audioCtx = new Ctx();
+    synthBus = audioCtx.createGain();
+    synthBus.gain.value = 0.85;
+
+    let prev = synthBus;
+    eqNodes = EQ_BANDS.map((b) => {
+      const f = audioCtx.createBiquadFilter();
+      f.type = "peaking";
+      f.frequency.value = b.freq;
+      f.Q.value = 1.4;
+      f.gain.value = 0;
+      prev.connect(f);
+      prev = f;
+      return f;
+    });
+
+    analyserNode = audioCtx.createAnalyser();
+    analyserNode.fftSize = 256;
+    analyserNode.smoothingTimeConstant = 0.78;
+    freqBuf = new Uint8Array(analyserNode.frequencyBinCount);
+    timeBuf = new Uint8Array(analyserNode.frequencyBinCount);
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.22; // Gentle initial volume
+
+    prev.connect(analyserNode);
+    analyserNode.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
+    applyEqToNodes();
+    return true;
+  };
+
+  // Original Pelog/Slendro Pentatonic Saron + Kendang Pattern (16-step loop)
+  const SARON_NOTES = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33]; // D4 E4 G4 A4 C5 D5
+  const MELODY_PATTERN = [0, -1, 2, 3, 4, -1, 3, 2, 1, -1, 2, 4, 5, -1, 3, 0];
+
+  const triggerKendangDung = (t, pitch = 112, dur = 0.22) => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(pitch * 1.45, t);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.56, t + dur);
+    g.gain.setValueAtTime(0.55, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(g).connect(synthBus);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  };
+
+  const triggerKendangTak = (t) => {
+    const bufLen = Math.floor(audioCtx.sampleRate * 0.075);
+    const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.24));
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1850;
+    bp.Q.value = 2.2;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+    src.connect(bp).connect(g).connect(synthBus);
+    src.start(t);
+  };
+
+  const triggerSaronNote = (t, freq) => {
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc1.type = "triangle";
+    osc2.type = "sine";
+    osc1.frequency.value = freq;
+    osc2.frequency.value = freq * 2.756; // Bronze metallophone overtone
+    const g2 = audioCtx.createGain();
+    g2.gain.value = 0.22;
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.26, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    osc1.connect(g);
+    osc2.connect(g2).connect(g);
+    g.connect(synthBus);
+    osc1.start(t);
+    osc2.start(t);
+    osc1.stop(t + 0.45);
+    osc2.stop(t + 0.45);
+  };
+
+  const playStep = () => {
+    if (!audioPlaying || !audioCtx) return;
+    const t = audioCtx.currentTime + 0.02;
+    const s = seqStep % 16;
+
+    // Kendang groove (Dut - Tak - Dung - Tak-Dung)
+    if (s === 0 || s === 6 || s === 10) triggerKendangDung(t, s === 0 ? 102 : 126, 0.22);
+    if (s === 3 || s === 4 || s === 12 || s === 14) triggerKendangTak(t);
+    if (s === 8) triggerKendangDung(t, 88, 0.28);
+
+    // Pentatonic Saron melody
+    const noteIdx = MELODY_PATTERN[s];
+    if (noteIdx >= 0) triggerSaronNote(t, SARON_NOTES[noteIdx]);
+
+    seqStep++;
+  };
+
+  const stopDemoAudio = () => {
+    if (!audioPlaying) return;
+    audioPlaying = false;
+    clearInterval(seqTimer);
+    seqTimer = 0;
+    if (audioCtx && audioCtx.state === "running") {
+      audioCtx.suspend().catch(() => {});
+    }
+    syncAudioButtonsUI();
+  };
+
+  const startDemoAudio = () => {
+    if (!ensureAudioGraph()) return;
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    audioPlaying = true;
+    seqStep = 0;
+    playStep();
+    clearInterval(seqTimer);
+    seqTimer = setInterval(playStep, 220);
+    syncAudioButtonsUI();
+  };
+
+  const toggleDemoAudio = () => {
+    if (audioPlaying) stopDemoAudio();
+    else startDemoAudio();
+  };
+
+  playBtn0?.addEventListener("click", toggleDemoAudio);
+  playBtn2?.addEventListener("click", toggleDemoAudio);
+
+  dspBtn?.addEventListener("click", () => {
+    dspEnabled = !dspEnabled;
+    dspBtn.classList.toggle("is-active", dspEnabled);
+    dspBtn.setAttribute("aria-pressed", String(dspEnabled));
+    const dict = I18N[currentLang] || I18N.id;
+    const span = dspBtn.querySelector("span");
+    if (span) span.textContent = dspEnabled ? dict.demo0_dsp_on : dict.demo0_dsp_off;
+    applyEqToNodes();
+    drawEqCurve();
+  });
+
+  // Stop audio safely when leaving page or hiding tab
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopDemoAudio();
+  });
+  window.addEventListener("pagehide", stopDemoAudio);
+
+  // -----------------------------------------------------------------------
+  // TAB 0: BUILD 10-BAND EQ SLIDERS + LIVE SVG CURVE
+  // -----------------------------------------------------------------------
+  const eqSlidersWrap = document.getElementById("demoEqSliders");
+  const eqLinePath = document.getElementById("demoEqLinePath");
+  const eqAreaPath = document.getElementById("demoEqAreaPath");
+  const eqInputs = [];
+  const eqValLabels = [];
+
+  function drawEqCurve() {
+    if (!eqLinePath || !eqAreaPath) return;
+    const W = 360;
+    const H = 76;
+    const midY = H / 2;
+    const pts = eqGains.map((g, i) => {
+      const eff = dspEnabled ? g : 0;
+      const x = (i / (eqGains.length - 1)) * (W - 20) + 10;
+      const y = midY - (eff / 12) * (midY - 8);
+      return [x, y];
+    });
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      const cx = ((x0 + x1) * 0.5).toFixed(1);
+      d += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    eqLinePath.setAttribute("d", d);
+    eqAreaPath.setAttribute("d", `${d} L ${pts[pts.length - 1][0].toFixed(1)} ${H} L ${pts[0][0].toFixed(1)} ${H} Z`);
+  }
+
+  if (eqSlidersWrap) {
+    eqSlidersWrap.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    EQ_BANDS.forEach((b, i) => {
+      const col = document.createElement("div");
+      col.className = "eq-band-col";
+      const valEl = document.createElement("span");
+      valEl.className = "eq-band-val";
+      valEl.textContent = "0";
+      const rWrap = document.createElement("div");
+      rWrap.className = "eq-band-range-wrap";
+      const inp = document.createElement("input");
+      inp.type = "range";
+      inp.className = "eq-band-slider";
+      inp.min = "-12";
+      inp.max = "12";
+      inp.step = "0.5";
+      inp.value = "0";
+      inp.setAttribute("aria-label", `Equalizer ${b.label} Hz`);
+      inp.addEventListener("input", () => {
+        eqGains[i] = Number(inp.value);
+        valEl.textContent = eqGains[i] > 0 ? `+${eqGains[i]}` : String(eqGains[i]);
+        document.querySelectorAll("[data-eq-preset]").forEach((p) => p.classList.remove("is-active"));
+        applyEqToNodes();
+        drawEqCurve();
+      });
+      rWrap.appendChild(inp);
+      const freqEl = document.createElement("span");
+      freqEl.className = "eq-band-freq";
+      freqEl.textContent = b.label;
+      col.append(valEl, rWrap, freqEl);
+      frag.appendChild(col);
+      eqInputs.push(inp);
+      eqValLabels.push(valEl);
+    });
+    eqSlidersWrap.appendChild(frag);
+    drawEqCurve();
+  }
+
+  document.querySelectorAll("[data-eq-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const vals = EQ_PRESETS[btn.dataset.eqPreset];
+      if (!vals) return;
+      eqGains = [...vals];
+      eqInputs.forEach((inp, i) => {
+        inp.value = String(eqGains[i]);
+        if (eqValLabels[i]) eqValLabels[i].textContent = eqGains[i] > 0 ? `+${eqGains[i]}` : String(eqGains[i]);
+      });
+      document.querySelectorAll("[data-eq-preset]").forEach((p) => p.classList.toggle("is-active", p === btn));
+      applyEqToNodes();
+      drawEqCurve();
+    });
+  });
+
+  // -----------------------------------------------------------------------
+  // TAB 1: STORY WA & IG 9:16 CANVAS PREVIEW
+  // -----------------------------------------------------------------------
+  const storyCanvas = document.getElementById("demoStoryCanvas");
+  const storyQuoteInp = document.getElementById("demoStoryQuoteInput");
+  const storyModeBtns = [...document.querySelectorAll("[data-story-mode]")];
+  let storyMode = "video";
+  let storyRaf = 0;
+  let storyT = 0;
+  const storyBgImg = new Image();
+  const storyMascotImg = new Image();
+  let storyThemeItem = allThemes.find((t) => t.id === activeWebThemeId) || builtInThemes[0] || allThemes[0];
+
+  const loadStoryThemeImages = (item) => {
+    if (!item) return;
+    storyThemeItem = item;
+    if (item.backdrop) storyBgImg.src = item.backdrop;
+    if (item.mascot) storyMascotImg.src = item.mascot;
+  };
+  storyBgImg.onload = () => drawStoryFrame(false);
+  storyMascotImg.onload = () => drawStoryFrame(false);
+  loadStoryThemeImages(storyThemeItem);
+
+  function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+    const words = String(text || "").split(/\s+/);
+    let line = "";
+    let curY = y;
+    let lines = 0;
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, curY);
+        line = w;
+        curY += lineH;
+        lines++;
+        if (lines >= 3) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines < 3) ctx.fillText(line, x, curY);
+  }
+
+  function drawStoryFrame(advance = true) {
+    if (!storyCanvas) return;
+    const ctx = storyCanvas.getContext("2d");
+    const w = storyCanvas.width;
+    const h = storyCanvas.height;
+    const accent = storyThemeItem?.hexAccent || "#c86418";
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = storyThemeItem?.hexCanvas || "#1a1410";
+    ctx.fillRect(0, 0, w, h);
+
+    if (storyBgImg.complete && storyBgImg.naturalWidth > 0) {
+      const scale = Math.max(w / storyBgImg.naturalWidth, h / storyBgImg.naturalHeight);
+      const dw = storyBgImg.naturalWidth * scale;
+      const dh = storyBgImg.naturalHeight * scale;
+      ctx.drawImage(storyBgImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+
+    const scrim = ctx.createLinearGradient(0, 0, 0, h);
+    scrim.addColorStop(0, "rgba(12,10,9,0.28)");
+    scrim.addColorStop(0.5, "rgba(12,10,9,0.42)");
+    scrim.addColorStop(1, "rgba(12,10,9,0.92)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, w, h);
+
+    // Mascot float in Video mode, calm still in Photo mode
+    const bobY = storyMode === "video" && !reduced ? Math.sin(storyT * 2.2) * 6 : 0;
+    if (storyMascotImg.complete && storyMascotImg.naturalWidth > 0) {
+      const mw = 184;
+      const mh = 184;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowBlur = 18;
+      ctx.drawImage(storyMascotImg, (w - mw) / 2, 74 + bobY, mw, mh);
+      ctx.restore();
+    }
+
+    // Quote card
+    ctx.fillStyle = "rgba(255,253,249,0.12)";
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(16, 266, w - 32, 114, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#fffbf5";
+    ctx.font = "italic 600 13px 'Playfair Display', Georgia, serif";
+    ctx.textAlign = "center";
+    const quote = (storyQuoteInp?.value || "").trim() || "Alunan fajar dari lereng Nusantara.";
+    wrapCanvasText(ctx, `“${quote}”`, w / 2, 294, w - 54, 19);
+
+    // Spectrum wave bars
+    const bars = 22;
+    const barW = (w - 52) / bars;
+    for (let i = 0; i < bars; i++) {
+      const env = Math.sin((i / (bars - 1)) * Math.PI);
+      const phase = storyMode === "video" && !reduced ? storyT * 3.4 : 0.6;
+      const amp = (0.35 + 0.65 * Math.abs(Math.sin(i * 0.55 + phase))) * env;
+      const bh = 6 + amp * 28;
+      ctx.fillStyle = i % 2 === 0 ? accent : "#ffd485";
+      ctx.beginPath();
+      ctx.roundRect(26 + i * barW, 418 - bh, barW - 3, bh, 3);
+      ctx.fill();
+    }
+
+    // Bottom theme watermark
+    ctx.fillStyle = "rgba(255,255,255,0.82)";
+    ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`KALDERA NUSANTARA · ${(storyThemeItem?.displayName || "Bromo Fajar").toUpperCase()}`, w / 2, 452);
+
+    if (advance) storyT += 0.032;
+  }
+
+  const updateStoryLoop = () => {
+    cancelAnimationFrame(storyRaf);
+    storyRaf = 0;
+    if (activeTabIdx !== 1 || !deckVisible) return;
+    drawStoryFrame(false);
+    if (storyMode === "video" && !reduced) {
+      const loop = () => {
+        if (activeTabIdx !== 1 || !deckVisible || storyMode !== "video") {
+          storyRaf = 0;
+          return;
+        }
+        drawStoryFrame(true);
+        storyRaf = requestAnimationFrame(loop);
+      };
+      storyRaf = requestAnimationFrame(loop);
+    }
+  };
+
+  storyModeBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      storyMode = b.dataset.storyMode;
+      storyModeBtns.forEach((x) => {
+        const act = x === b;
+        x.classList.toggle("is-active", act);
+        x.setAttribute("aria-selected", String(act));
+      });
+      updateStoryLoop();
+    });
+  });
+  storyQuoteInp?.addEventListener("input", () => drawStoryFrame(false));
+
+  // -----------------------------------------------------------------------
+  // TAB 2: 5-MODE SPECTRUM CANVAS (Reactive to Web Audio OR Smooth Mock)
+  // -----------------------------------------------------------------------
+  const specCanvas = document.getElementById("demoSpectrumCanvas");
+  const specBtns = [...document.querySelectorAll("[data-spec-mode]")];
+  let specMode = "aurora";
+  let specRaf = 0;
+  let specT = 0;
+  const peakCaps = new Float32Array(32);
+
+  const getSpectrumBins = (count) => {
+    const out = new Float32Array(count);
+    if (audioPlaying && analyserNode) {
+      analyserNode.getByteFrequencyData(freqBuf);
+      for (let i = 0; i < count; i++) {
+        const idx = Math.min(freqBuf.length - 1, Math.floor((i / count) * (freqBuf.length * 0.72)));
+        out[i] = freqBuf[idx] / 255;
+      }
+      return out;
+    }
+    // Smooth organic idle simulation
+    for (let i = 0; i < count; i++) {
+      const n = i / (count - 1);
+      const env = Math.sin(n * Math.PI);
+      const v =
+        0.24 +
+        0.26 * Math.sin(n * 8 + specT * 1.9) +
+        0.18 * Math.cos(n * 15 - specT * 2.6) +
+        0.12 * Math.sin(n * 4 + specT * 0.9);
+      out[i] = Math.max(0.05, Math.min(0.95, Math.abs(v) * (0.45 + 0.55 * env)));
+    }
+    return out;
+  };
+
+  function drawSpectrumFrame() {
+    if (!specCanvas) return;
+    const ctx = specCanvas.getContext("2d");
+    const w = specCanvas.width;
+    const h = specCanvas.height;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#c86418";
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (specMode === "aurora") {
+      const bins = getSpectrumBins(36);
+      for (let layer = 0; layer < 2; layer++) {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let i = 0; i < bins.length; i++) {
+          const x = (i / (bins.length - 1)) * w;
+          const val = bins[i] * (layer === 0 ? 1 : 0.72);
+          const y = h - 18 - val * (h - 46) - Math.sin(i * 0.4 + specT * (layer === 0 ? 2 : -1.5)) * 8;
+          ctx.lineTo(x, Math.max(12, y));
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 14, 0, h);
+        grad.addColorStop(0, layer === 0 ? accent : "#ffd485");
+        grad.addColorStop(1, "transparent");
+        ctx.globalAlpha = layer === 0 ? 0.76 : 0.42;
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    } else if (specMode === "peak") {
+      const bins = getSpectrumBins(32);
+      const bw = (w - 32) / bins.length;
+      for (let i = 0; i < bins.length; i++) {
+        const bh = Math.max(6, bins[i] * (h - 34));
+        if (bh > peakCaps[i]) peakCaps[i] = bh;
+        else peakCaps[i] = Math.max(bh, peakCaps[i] - 1.5);
+        const x = 16 + i * bw;
+        const grad = ctx.createLinearGradient(0, h - bh, 0, h);
+        grad.addColorStop(0, "#ffd485");
+        grad.addColorStop(1, accent);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(x + 2, h - 12 - bh, bw - 4, bh, 3);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x + 2, h - 16 - peakCaps[i], bw - 4, 3);
+      }
+    } else if (specMode === "pulse") {
+      const bins = getSpectrumBins(36);
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseR = 38;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= bins.length; i++) {
+        const idx = i % bins.length;
+        const ang = (idx / bins.length) * Math.PI * 2 - Math.PI / 2;
+        const r = baseR + bins[idx] * 48;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.22;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 0.62, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffd485";
+      ctx.globalAlpha = 0.35;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (specMode === "ember") {
+      const bins = getSpectrumBins(24);
+      const cols = bins.length;
+      const rows = 10;
+      const cw = (w - 32) / cols;
+      const rh = (h - 28) / rows;
+      for (let c = 0; c < cols; c++) {
+        const lit = Math.round(bins[c] * rows);
+        for (let r = 0; r < rows; r++) {
+          const active = r < lit;
+          ctx.fillStyle = active ? (r > 7 ? "#ffe29a" : accent) : "rgba(255,255,255,0.08)";
+          ctx.beginPath();
+          ctx.roundRect(16 + c * cw + 2, h - 14 - (r + 1) * rh + 2, cw - 4, rh - 4, 2);
+          ctx.fill();
+        }
+      }
+    } else if (specMode === "scope") {
+      ctx.beginPath();
+      ctx.strokeStyle = "#ffd485";
+      ctx.lineWidth = 2.4;
+      const len = 96;
+      if (audioPlaying && analyserNode) analyserNode.getByteTimeDomainData(timeBuf);
+      for (let i = 0; i < len; i++) {
+        const x = (i / (len - 1)) * w;
+        let y;
+        if (audioPlaying && analyserNode) {
+          const v = (timeBuf[i % timeBuf.length] - 128) / 128;
+          y = h / 2 + v * (h * 0.42);
+        } else {
+          const n = i / (len - 1);
+          y = h / 2 + (Math.sin(n * 18 + specT * 3.2) * 28 + Math.sin(n * 34 - specT * 2.1) * 12) * Math.sin(n * Math.PI);
+        }
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    specT += 0.032;
+  }
+
+  const updateSpectrumLoop = () => {
+    cancelAnimationFrame(specRaf);
+    specRaf = 0;
+    if (activeTabIdx !== 2 || !deckVisible) return;
+    drawSpectrumFrame();
+    if (!reduced) {
+      const loop = () => {
+        if (activeTabIdx !== 2 || !deckVisible) {
+          specRaf = 0;
+          return;
+        }
+        drawSpectrumFrame();
+        specRaf = requestAnimationFrame(loop);
+      };
+      specRaf = requestAnimationFrame(loop);
+    }
+  };
+
+  specBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      specMode = b.dataset.specMode;
+      specBtns.forEach((x) => {
+        const act = x === b;
+        x.classList.toggle("is-active", act);
+        x.setAttribute("aria-selected", String(act));
+      });
+      drawSpectrumFrame();
+    });
+  });
+
+  // -----------------------------------------------------------------------
+  // TAB 3: PIGURA 3D INTERAKTIF + 5 BUILT-IN THEMES FROM catalog.json
+  // -----------------------------------------------------------------------
+  const piguraCard = document.getElementById("demoPiguraCard");
+  const piguraPills = document.getElementById("demoPiguraPills");
+  const piguraBubble = document.getElementById("demoPiguraBubble");
+  const piguraBg = document.getElementById("demoPiguraBackdrop");
+  const piguraMascot = document.getElementById("demoPiguraMascot");
+  const piguraRegion = document.getElementById("demoPiguraRegion");
+  const piguraTitle = document.getElementById("demoPiguraTitle");
+
+  const setPiguraTheme = (item) => {
+    if (!item || !piguraCard) return;
+    piguraCard.style.setProperty("--pigura-accent", item.hexAccent);
+    if (piguraBg) piguraBg.src = item.backdrop;
+    if (piguraMascot) {
+      piguraMascot.src = item.mascot;
+      piguraMascot.alt = item.displayName;
+    }
+    if (piguraRegion) piguraRegion.textContent = item.region;
+    if (piguraTitle) piguraTitle.textContent = item.displayName;
+    if (piguraBubble) piguraBubble.textContent = `“${item.greeting}”`;
+    piguraPills?.querySelectorAll(".demo-chip-btn").forEach((b) => {
+      const act = b.dataset.piguraTheme === item.id;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+  };
+
+  if (piguraPills && builtInThemes.length) {
+    piguraPills.innerHTML = "";
+    builtInThemes.forEach((item, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "demo-chip-btn" + (idx === 0 ? " is-active" : "");
+      b.dataset.piguraTheme = item.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(idx === 0));
+      b.textContent = item.displayName.split(" ")[0];
+      b.addEventListener("click", () => setPiguraTheme(item));
+      piguraPills.appendChild(b);
+    });
+    setPiguraTheme(builtInThemes[0]);
+  }
+
+  if (piguraCard && !reduced) {
+    const updateTilt = (clientX, clientY) => {
+      const r = piguraCard.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height - 0.5) * 2));
+      piguraCard.classList.add("is-tilting");
+      piguraCard.style.setProperty("--pg-rx", `${(-ny * 14).toFixed(2)}deg`);
+      piguraCard.style.setProperty("--pg-ry", `${(nx * 16).toFixed(2)}deg`);
+      piguraCard.style.setProperty("--pg-px", `${(nx * 10).toFixed(1)}px`);
+      piguraCard.style.setProperty("--pg-py", `${(ny * 8).toFixed(1)}px`);
+      piguraCard.style.setProperty("--glare-x", `${((nx + 1) * 50).toFixed(1)}%`);
+      piguraCard.style.setProperty("--glare-y", `${((ny + 1) * 50).toFixed(1)}%`);
+      piguraCard.style.setProperty("--glare-alpha", "0.52");
+    };
+    const clearTilt = () => {
+      piguraCard.classList.remove("is-tilting");
+      ["--pg-rx", "--pg-ry", "--pg-px", "--pg-py", "--glare-alpha"].forEach((p) => piguraCard.style.removeProperty(p));
+    };
+    piguraCard.addEventListener("pointermove", (e) => updateTilt(e.clientX, e.clientY), { passive: true });
+    piguraCard.addEventListener("pointerdown", (e) => updateTilt(e.clientX, e.clientY), { passive: true });
+    piguraCard.addEventListener("pointerleave", clearTilt);
+    piguraCard.addEventListener("pointerup", clearTilt);
+    piguraCard.addEventListener("pointercancel", clearTilt);
+  }
+
+  // -----------------------------------------------------------------------
+  // TAB 4: 100 SS COVERFLOW 3D CONTROLS + DRAG + KEYBOARD
+  // -----------------------------------------------------------------------
+  const cfViewport = document.getElementById("demoCoverflowViewport");
+  const shiftCoverflow = (delta) => {
+    const count = cfCurrentItem?.screenshots?.length || 5;
+    cfActiveIdx = (cfActiveIdx + delta + count) % count;
+    updateCoverflowLayout();
+  };
+  document.getElementById("cfPrevBtn")?.addEventListener("click", () => shiftCoverflow(-1));
+  document.getElementById("cfNextBtn")?.addEventListener("click", () => shiftCoverflow(1));
+  cfViewport?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); shiftCoverflow(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); shiftCoverflow(1); }
+  });
+  if (cfViewport) {
+    let sx = 0;
+    cfViewport.addEventListener("pointerdown", (e) => { sx = e.clientX; }, { passive: true });
+    cfViewport.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 36) shiftCoverflow(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  window.addEventListener("resize", updateCoverflowLayout, { passive: true });
+
+  // -----------------------------------------------------------------------
+  // TAB 5: KARTU PENJELAJAH 3D FLIP + 3 SEQUENTIAL .KPLUG STEPS
+  // -----------------------------------------------------------------------
+  const explorerCard = document.getElementById("demoExplorerCard");
+  const kplugSteps = [...document.querySelectorAll("#demoKplugSteps li")];
+  let stepIdx = 0;
+  let stepTimer = 0;
+  let stepManual = false;
+
+  explorerCard?.addEventListener("click", () => {
+    const flipped = explorerCard.classList.toggle("is-flipped");
+    explorerCard.setAttribute("aria-pressed", String(flipped));
+  });
+
+  const renderLitStep = (idx) => {
+    stepIdx = idx % kplugSteps.length;
+    kplugSteps.forEach((li, i) => li.classList.toggle("is-lit", i === stepIdx));
+  };
+
+  kplugSteps.forEach((li) => {
+    li.addEventListener("click", () => {
+      stepManual = true;
+      clearInterval(stepTimer);
+      stepTimer = 0;
+      renderLitStep(Number(li.dataset.stepIdx || 0));
+    });
+  });
+
+  const updateKplugStepLoop = () => {
+    clearInterval(stepTimer);
+    stepTimer = 0;
+    if (activeTabIdx !== 5 || !deckVisible || reduced || stepManual || !kplugSteps.length) return;
+    renderLitStep(stepIdx);
+    stepTimer = setInterval(() => renderLitStep(stepIdx + 1), 1600);
+  };
+
+  // -----------------------------------------------------------------------
+  // MASTER LIFECYCLE SYNC (Pause Canvas & Audio Offscreen / Inactive Tab)
+  // -----------------------------------------------------------------------
+  setDemoDeckState = (tabIdx, inView) => {
+    activeTabIdx = tabIdx;
+    deckVisible = Boolean(inView);
+
+    // Pause Web Audio if section leaves viewport or user switches away from audio tabs (0 & 2)
+    if (!deckVisible || (activeTabIdx !== 0 && activeTabIdx !== 2)) {
+      stopDemoAudio();
+    }
+    updateStoryLoop();
+    updateSpectrumLoop();
+    updateKplugStepLoop();
+    if (activeTabIdx === 4) updateCoverflowLayout();
+  };
+
+  syncDemoStagesTheme = (item) => {
+    if (!item) return;
+    loadStoryThemeImages(item);
+    const expImg = document.getElementById("demoExplorerMascot");
+    if (expImg && item.mascot) expImg.src = item.mascot;
+    if (activeTabIdx === 1) drawStoryFrame(false);
+    if (activeTabIdx === 2) drawSpectrumFrame();
+    drawEqCurve();
+  };
+
+  // Initial draw
+  syncAudioButtonsUI();
+  setDemoDeckState(0, true);
 }

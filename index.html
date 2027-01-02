@@ -82,7 +82,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=4.1">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -335,7 +335,7 @@
           <span class="editorial-divider" aria-hidden="true"></span>
           <span class="editorial-counter" id="editorialCounter">01 / 06</span>
         </div>
-        <div class="deck-icon-rail" role="tablist" aria-label="Jelajahi 6 fitur utama Kaldera Nusantara">
+        <div class="deck-icon-rail" id="deckIconRail" role="tablist" aria-label="Jelajahi 6 fitur utama Kaldera Nusantara">
           <button type="button" class="deck-icon-tab is-active" data-deck-idx="0" role="tab" aria-selected="true">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
@@ -344,6 +344,7 @@
               <line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>
             </svg>
             <span data-i18n="dk_tab_0">Audio Studio C++</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
           <button type="button" class="deck-icon-tab" data-deck-idx="1" role="tab" aria-selected="false">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -352,12 +353,14 @@
               <path d="M18.5 3.5 L19 5 L20.5 5.5 L19 6 L18.5 7.5 L18 6 L16.5 5.5 L18 5 Z"/>
             </svg>
             <span data-i18n="dk_tab_1">Story WA &amp; IG</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
           <button type="button" class="deck-icon-tab" data-deck-idx="2" role="tab" aria-selected="false">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12v-1"/><path d="M7 16V8"/><path d="M11 19V5"/><path d="M15 16V8"/><path d="M19 14v-4"/><path d="M22 12h0"/>
             </svg>
             <span data-i18n="dk_tab_2">Spektrum &amp; 90fps</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
           <button type="button" class="deck-icon-tab" data-deck-idx="3" role="tab" aria-selected="false">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -366,6 +369,7 @@
               <circle cx="10.5" cy="10" r="2.2"/><path d="M7.2 16.5c.8-1.6 2.1-2.3 3.3-2.3s2.5.7 3.3 2.3"/>
             </svg>
             <span data-i18n="dk_tab_3">20 Tema &amp; 3D Pigura</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
           <button type="button" class="deck-icon-tab" data-deck-idx="4" role="tab" aria-selected="false">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -374,6 +378,7 @@
               <path d="M21 15l-4.5-4.5a1.6 1.6 0 0 0-2.3 0L7 17.7"/>
             </svg>
             <span data-i18n="dk_tab_4">100 SS Asli HP</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
           <button type="button" class="deck-icon-tab" data-deck-idx="5" role="tab" aria-selected="false">
             <svg class="deck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -381,14 +386,24 @@
               <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/>
             </svg>
             <span data-i18n="dk_tab_5">22 Kisah &amp; .kplug</span>
+            <span class="deck-tab-progress" aria-hidden="true"></span>
           </button>
         </div>
 
-        <!-- Single Dynamic Glass Panel for Active Feature Slide -->
+        <!-- Single Dynamic Glass Panel for Active Feature Slide + Interactive Stage -->
         <div class="deck-stage-card" id="deckStageCard">
+          <!-- Mount Bromo Silhouette Sweep Transition Overlay (600ms) -->
+          <div class="deck-bromo-wipe" id="deckBromoWipe" aria-hidden="true">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="none">
+              <path d="M0,400 L0,185 Q75,155 150,175 L235,98 Q295,46 355,108 L415,156 Q478,86 540,126 L600,152 L600,400 Z" fill="var(--accent)"/>
+              <path d="M0,400 L0,235 Q95,198 190,218 L278,142 Q336,96 392,150 L488,196 L600,178 L600,400 Z" fill="var(--surface)"/>
+            </svg>
+          </div>
+
+          <!-- TAB 0: AUDIO STUDIO 10-BAND WEB AUDIO EQ -->
           <div class="deck-pane is-active" data-deck-pane="0" role="tabpanel">
-            <div class="deck-pane-grid">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="dk0_kicker">01 / 06 · MESIN SUARA NATIVE 32-BIT FLOAT</span>
                 <h2 class="deck-pane-title" data-i18n="f1_title">Studio Audio Native C++ NDK (32-Bit Float)</h2>
                 <p class="deck-pane-desc" data-i18n="f1_desc">Rantai DSP bebas-lock real-time langsung di C++: Equalizer 10-Band PEQ, AutoEQ ribuan IEM/headphone, Convolver file WAV impuls, Ruang Panggung 3D Spatial, Normalisasi EBU R128 LUFS &amp; 4× True-Peak Limiter anti-kliping.</p>
@@ -396,16 +411,46 @@
                   <span>10-Band PEQ</span><span>AutoEQ</span><span>WAV Convolver</span><span>3D Spatial</span><span>LUFS + 4× Limiter</span><span>Auto Route (IEM / DAC / BT)</span>
                 </div>
               </div>
-              <div class="deck-highlights">
-                <div class="deck-mini-stat"><strong>0 Lock</strong><span data-i18n="dk0_s1">Mesin audio real-time bebas putus-putus</span></div>
-                <div class="deck-mini-stat"><strong>4 Profil</strong><span data-i18n="dk0_s2">Otomatis beda setelan: Speaker, IEM, Bluetooth, USB DAC</span></div>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-audio-box" id="demoAudioStage">
+                  <div class="demo-stage-head">
+                    <span class="demo-badge" data-i18n="demo0_badge">Simulasi web, bukan mesin C++ asli</span>
+                    <div class="demo-audio-actions">
+                      <button type="button" id="demoAudioPlayBtn" class="demo-pill-btn demo-pill-primary" aria-pressed="false">
+                        <span id="demoAudioPlayIcon" aria-hidden="true">▶</span>
+                        <span id="demoAudioPlayLabel" data-i18n="demo0_play">Putar Demo</span>
+                      </button>
+                      <button type="button" id="demoDspToggleBtn" class="demo-pill-btn is-active" aria-pressed="true">
+                        <span data-i18n="demo0_dsp_on">DSP ON</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="demo-preset-row" role="group" aria-label="Preset Equalizer">
+                    <button type="button" class="demo-chip-btn is-active" data-eq-preset="flat">Flat</button>
+                    <button type="button" class="demo-chip-btn" data-eq-preset="koplo">Koplo Kendang Punch</button>
+                    <button type="button" class="demo-chip-btn" data-eq-preset="keroncong">Keroncong Vintage</button>
+                  </div>
+                  <div class="demo-eq-curve-wrap">
+                    <svg id="demoEqCurveSvg" class="demo-eq-curve-svg" viewBox="0 0 360 76" preserveAspectRatio="none" aria-hidden="true">
+                      <line x1="0" y1="38" x2="360" y2="38" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+                      <path id="demoEqAreaPath" d="" fill="var(--accent)" fill-opacity="0.18"/>
+                      <path id="demoEqLinePath" d="" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="demo-eq-sliders" id="demoEqSliders" role="group" aria-label="Equalizer 10-Band 31 Hz hingga 16 kHz"></div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>0 Lock</strong><span data-i18n="dk0_s1">Mesin audio real-time bebas putus-putus</span></div>
+                  <div class="demo-stat-chip"><strong>4 Profil</strong><span data-i18n="dk0_s2">Otomatis beda setelan: Speaker, IEM, Bluetooth, USB DAC</span></div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- TAB 1: STORY WA & IG 9:16 CANVAS PREVIEW -->
           <div class="deck-pane" data-deck-pane="1" role="tabpanel" hidden>
-            <div class="deck-pane-grid">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="dk1_kicker">02 / 06 · BAGIKAN LAGU KE MEDIA SOSIAL</span>
                 <h2 class="deck-pane-title" data-i18n="dk1_title">Story WhatsApp &amp; Instagram — Mode Foto &amp; Video MP4!</h2>
                 <p class="deck-pane-desc" data-i18n="dk1_desc">Ubah lagu yang sedang diputar menjadi Story WhatsApp / Instagram yang estetik dalam 1 ketukan. Pilih ekspor Kartu Poster Foto HD atau Video Animasi MP4 1080×1920 lengkap dengan sampul album, kutipan lirik favorit, gelombang spektrum, dan maskot Srikandi bergerak!</p>
@@ -413,16 +458,35 @@
                   <span>Ekspor Foto HD (PNG)</span><span>Ekspor Video MP4</span><span>Kutipan Lirik Custom</span><span>Maskot &amp; Latar Tema</span><span>Siap Share WA / IG</span>
                 </div>
               </div>
-              <div class="deck-highlights">
-                <div class="deck-mini-stat"><strong>Foto &amp; Video</strong><span data-i18n="dk1_s1">Bebas pilih gambar diam elegan atau video gerak 9:16</span></div>
-                <div class="deck-mini-stat"><strong>Tema Aktif</strong><span data-i18n="dk1_s2">Warna &amp; maskot Story otomatis serasi sama tema pilihanmu</span></div>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-story-box" id="demoStoryStage">
+                  <div class="demo-story-canvas-wrap">
+                    <span class="demo-badge demo-story-tag" data-i18n="demo1_badge">Preview</span>
+                    <canvas id="demoStoryCanvas" class="demo-story-canvas" width="270" height="480" aria-label="Pratinjau Story 9:16 Kaldera Nusantara"></canvas>
+                  </div>
+                  <div class="demo-story-controls">
+                    <div class="demo-mode-switch" role="tablist" aria-label="Mode Story Foto atau Video">
+                      <button type="button" class="demo-chip-btn is-active" data-story-mode="video" role="tab" aria-selected="true" data-i18n="demo1_video">Video 9:16</button>
+                      <button type="button" class="demo-chip-btn" data-story-mode="photo" role="tab" aria-selected="false" data-i18n="demo1_photo">Foto HD</button>
+                    </div>
+                    <label class="demo-quote-field">
+                      <span data-i18n="demo1_quote_label">Tulis kutipan Story kamu:</span>
+                      <input type="text" id="demoStoryQuoteInput" class="demo-quote-input" maxlength="90" value="Alunan fajar dari lereng Nusantara, menenangkan langkah hari ini." aria-label="Ketik kutipan Story">
+                    </label>
+                  </div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>Foto &amp; Video</strong><span data-i18n="dk1_s1">Bebas pilih gambar diam elegan atau video gerak 9:16</span></div>
+                  <div class="demo-stat-chip"><strong>Tema Aktif</strong><span data-i18n="dk1_s2">Warna &amp; maskot Story otomatis serasi sama tema pilihanmu</span></div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- TAB 2: 5 SPECTRUM MODES REACTIVE TO TAB 0 WEB AUDIO -->
           <div class="deck-pane" data-deck-pane="2" role="tabpanel" hidden>
-            <div class="deck-pane-grid">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="dk2_kicker">03 / 06 · VISUAL AUDIO &amp; ANTARMUKA 90FPS</span>
                 <h2 class="deck-pane-title" data-i18n="dk2_title">5 Spektrum Live + 7 Efek Gerak GPU Material 3 Expressive</h2>
                 <p class="deck-pane-desc" data-i18n="dk2_desc">Nikmati 5 visualizer real-time (Liquid Aurora, Peak Hold Pro, Center Pulse, Ember Matrix, Hi-Res Scope), Header kaca lipat, Lirik Karaoke bergelombang dengan titik jeda, Mini Player selaras tema, mode Video Landscape penuh, serta Saklar Bahasa ID / EN instan tanpa restart.</p>
@@ -430,16 +494,36 @@
                   <span>5 Spektrum Live</span><span>7 Efek 90fps Toggleable</span><span>Lirik Karaoke LRCLib</span><span>Video MV Layar Penuh</span><span>ID &amp; EN Instan</span>
                 </div>
               </div>
-              <div class="deck-highlights">
-                <div class="deck-mini-stat"><strong>90fps GPU</strong><span data-i18n="dk2_s1">Semua 7 animasi ringan &amp; bisa di-ON/OFF satu per satu</span></div>
-                <div class="deck-mini-stat"><strong>Sinkron Tema</strong><span data-i18n="dk2_s2">Kapsul Mini Player 100% serasi dengan tema aktif</span></div>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-spectrum-box" id="demoSpectrumStage">
+                  <div class="demo-stage-head">
+                    <span class="demo-badge" id="demoSpecSourceBadge" data-i18n="demo2_idle_badge">Gelombang halus · Putar suara demo untuk reaktif</span>
+                    <button type="button" id="demoSpecAudioBtn" class="demo-pill-btn demo-pill-primary" aria-pressed="false">
+                      <span id="demoSpecAudioIcon" aria-hidden="true">▶</span>
+                      <span id="demoSpecAudioLabel" data-i18n="demo0_play">Putar Demo</span>
+                    </button>
+                  </div>
+                  <canvas id="demoSpectrumCanvas" class="demo-spectrum-canvas" width="520" height="196" aria-label="Canvas 5 mode spektrum audio Kaldera Nusantara"></canvas>
+                  <div class="demo-preset-row demo-spec-modes" role="tablist" aria-label="Pilih mode spektrum audio">
+                    <button type="button" class="demo-chip-btn is-active" data-spec-mode="aurora" role="tab" aria-selected="true">Liquid Aurora</button>
+                    <button type="button" class="demo-chip-btn" data-spec-mode="peak" role="tab" aria-selected="false">Peak Hold Pro</button>
+                    <button type="button" class="demo-chip-btn" data-spec-mode="pulse" role="tab" aria-selected="false">Center Pulse</button>
+                    <button type="button" class="demo-chip-btn" data-spec-mode="ember" role="tab" aria-selected="false">Ember Matrix</button>
+                    <button type="button" class="demo-chip-btn" data-spec-mode="scope" role="tab" aria-selected="false">Hi-Res Scope</button>
+                  </div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>90fps GPU</strong><span data-i18n="dk2_s1">Semua 7 animasi ringan &amp; bisa di-ON/OFF satu per satu</span></div>
+                  <div class="demo-stat-chip"><strong>Sinkron Tema</strong><span data-i18n="dk2_s2">Kapsul Mini Player 100% serasi dengan tema aktif</span></div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- TAB 3: PIGURA 3D INTERAKTIF + 5 TEMA BAWAAN -->
           <div class="deck-pane" data-deck-pane="3" role="tabpanel" hidden>
-            <div class="deck-pane-grid">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="dk3_kicker">04 / 06 · EKOSISTEM BUDAYA &amp; MASKOT HIDUP</span>
                 <h2 class="deck-pane-title" data-i18n="dk3_title">20 Tema Nusantara, Maskot Mengambang &amp; Galeri Pigura 3D</h2>
                 <p class="deck-pane-desc" data-i18n="dk3_desc">Gabungan 5 tema bawaan HD (Bromo Fajar, Zamrud Toba, Soga Keraton, Indigo Pekalongan, Kapur Ubud) plus 15 tema daerah di Toko Plugin Online (.kplug). Maskot transparan 1024×1024 berkedip hidup, bisa digeser mengambang di layar, dan tampil megah di Galeri Pigura 3D Audio-Reactive.</p>
@@ -447,47 +531,123 @@
                   <span>5 Srikandi Bawaan</span><span>Toko 15 Tema Online</span><span>Maskot Mengambang</span><span>Galeri Pigura 3D</span><span>Sapaan 15 Bahasa Daerah</span>
                 </div>
               </div>
-              <div class="deck-highlights">
-                <div class="deck-mini-stat"><strong>20 Daerah</strong><span data-i18n="dk3_s1">Dari Aceh, Batak, Minang, Jawa, Bali sampai Papua</span></div>
-                <div class="deck-mini-stat"><strong>1-Klik Pasang</strong><span data-i18n="dk3_s2">Langsung unduh &amp; pakai tema .kplug dari dalam app</span></div>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-pigura-box" id="demoPiguraStage">
+                  <div class="demo-pigura-bubble" id="demoPiguraBubble" aria-live="polite">“Rahayu! Selamat datang di Kaldera Nusantara.”</div>
+                  <div class="demo-pigura-card" id="demoPiguraCard" tabindex="0" aria-label="Pigura 3D interaktif, miringkan dengan mouse atau jari">
+                    <div class="demo-pigura-frame">
+                      <img id="demoPiguraBackdrop" class="demo-pigura-bg" src="assets/backdrops/builtin_tengger.jpg" alt="" loading="lazy">
+                      <div class="demo-pigura-scrim" aria-hidden="true"></div>
+                      <div class="card-liquid-glare" aria-hidden="true"></div>
+                    </div>
+                    <img id="demoPiguraMascot" class="demo-pigura-mascot" src="assets/mascots/builtin_tengger.png" alt="Bromo Fajar" loading="lazy">
+                    <div class="demo-pigura-meta">
+                      <small id="demoPiguraRegion">Jawa Timur · Bromo Tengger</small>
+                      <strong id="demoPiguraTitle">Bromo Fajar</strong>
+                    </div>
+                  </div>
+                  <div class="demo-preset-row demo-pigura-pills" id="demoPiguraPills" role="tablist" aria-label="Pilih 5 tema bawaan untuk Pigura 3D"></div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>20 Daerah</strong><span data-i18n="dk3_s1">Dari Aceh, Batak, Minang, Jawa, Bali sampai Papua</span></div>
+                  <div class="demo-stat-chip"><strong>1-Klik Pasang</strong><span data-i18n="dk3_s2">Langsung unduh &amp; pakai tema .kplug dari dalam app</span></div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- TAB 4: 100 SS COVERFLOW 3D -->
           <div class="deck-pane" data-deck-pane="4" role="tabpanel" hidden>
-            <div class="deck-pane-head-row">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="ss_kicker">05 / 06 · TAMPILAN ASLI DI ANDROID · KETUK UNTUK ZOOM</span>
                 <h2 class="deck-pane-title" data-i18n="ss_title">5 Tema Bawaan — Cerah maupun Gelap, Serasi Total</h2>
+                <p class="deck-pane-desc" data-i18n="demo4_desc">Geser coverflow 3D tangkapan layar asli di Android atau ketuk layar tengah untuk memperbesar detail antarmuka dengan Lightbox penuh.</p>
+                <div class="segmented" role="tablist" aria-label="Pilih tema bawaan tangkapan layar" style="margin-top:0.85rem;">
+                  <button type="button" class="seg-btn is-active" data-ss-theme="builtin_bromo" role="tab" aria-selected="true">Bromo</button>
+                  <button type="button" class="seg-btn" data-ss-theme="builtin_toba" role="tab" aria-selected="false">Toba</button>
+                  <button type="button" class="seg-btn" data-ss-theme="builtin_jogja" role="tab" aria-selected="false">Jogja</button>
+                  <button type="button" class="seg-btn" data-ss-theme="builtin_pekalongan" role="tab" aria-selected="false">Pekalongan</button>
+                  <button type="button" class="seg-btn" data-ss-theme="builtin_ubud" role="tab" aria-selected="false">Ubud</button>
+                </div>
               </div>
-              <div class="segmented" role="tablist" aria-label="Pilih tema bawaan tangkapan layar">
-                <button type="button" class="seg-btn is-active" data-ss-theme="builtin_bromo" role="tab" aria-selected="true">Bromo</button>
-                <button type="button" class="seg-btn" data-ss-theme="builtin_toba" role="tab" aria-selected="false">Toba</button>
-                <button type="button" class="seg-btn" data-ss-theme="builtin_jogja" role="tab" aria-selected="false">Jogja</button>
-                <button type="button" class="seg-btn" data-ss-theme="builtin_pekalongan" role="tab" aria-selected="false">Pekalongan</button>
-                <button type="button" class="seg-btn" data-ss-theme="builtin_ubud" role="tab" aria-selected="false">Ubud</button>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-coverflow-box" id="demoCoverflowStage">
+                  <div class="coverflow-viewport" id="demoCoverflowViewport" tabindex="0" role="region" aria-label="Coverflow 3D tangkapan layar aplikasi">
+                    <div class="screenshots-grid coverflow-track" id="screenshotsGrid"></div>
+                  </div>
+                  <div class="coverflow-controls">
+                    <button type="button" id="cfPrevBtn" class="demo-pill-btn" aria-label="Screenshot sebelumnya">‹</button>
+                    <span id="cfCaption" class="coverflow-caption">01 · Galeri</span>
+                    <button type="button" id="cfNextBtn" class="demo-pill-btn" aria-label="Screenshot berikutnya">›</button>
+                  </div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>100 SS</strong><span data-i18n="demo4_s1">5 layar asli per tema untuk seluruh 20 tema</span></div>
+                  <div class="demo-stat-chip"><strong>Zoom HD</strong><span data-i18n="demo4_s2">Ketuk layar tengah untuk buka Lightbox penuh</span></div>
+                </div>
               </div>
-            </div>
-            <div class="screenshots-grid" id="screenshotsGrid">
-              <!-- Populated cleanly with 5 real screenshots from catalog.json -->
             </div>
           </div>
 
+          <!-- TAB 5: KARTU PENJELAJAH 3D FLIP + 3 LANGKAH .KPLUG -->
           <div class="deck-pane" data-deck-pane="5" role="tabpanel" hidden>
-            <div class="deck-pane-grid">
-              <div>
+            <div class="deck-pane-grid demo-split-grid">
+              <div class="deck-copy-col">
                 <span class="section-kicker" data-i18n="dk5_kicker">06 / 06 · LITERASI BUDAYA, AUTO-UPDATE &amp; PLUGIN</span>
                 <h2 class="deck-pane-title" data-i18n="dk5_title">22 Kisah Nusantara, Kartu Penjelajah 3D &amp; Pasang .kplug</h2>
                 <p class="deck-pane-desc" data-i18n="dk5_desc">Baca 22 kronik gunung api, legenda klasik &amp; sejarah lautan offline (88 bab) + Wikipedia ID, pamerkan Kartu Penjelajah 3D bisa dibalik dengan cap daerah, Auto-Update Checker, plus cara mudah pasang tema .kplug di bawah ini:</p>
-                <ol class="deck-mini-steps">
-                  <li><strong>01.</strong> <span data-i18n="s1_t">Unduh file .kplug / Master Pack (20.8 MB)</span></li>
-                  <li><strong>02.</strong> <span data-i18n="s2_t">Buka Pengaturan → Plugin &amp; Ekstensi → Pasang Plugin</span></li>
-                  <li><strong>03.</strong> <span data-i18n="s3_t">Pilih tema di Galeri Maskot 3D &amp; nikmati!</span></li>
+                <ol class="deck-mini-steps demo-kplug-steps" id="demoKplugSteps">
+                  <li class="is-lit" data-step-idx="0"><strong>01.</strong> <span data-i18n="s1_t">Unduh file .kplug / Master Pack (20.8 MB)</span></li>
+                  <li data-step-idx="1"><strong>02.</strong> <span data-i18n="s2_t">Buka Pengaturan → Plugin &amp; Ekstensi → Pasang Plugin</span></li>
+                  <li data-step-idx="2"><strong>03.</strong> <span data-i18n="s3_t">Pilih tema di Galeri Maskot 3D &amp; nikmati!</span></li>
                 </ol>
               </div>
-              <div class="deck-highlights">
-                <div class="deck-mini-stat"><strong>22 Kisah</strong><span data-i18n="dk5_s1">Offline penuh tanpa kuota + Kartu Penjelajah 3D</span></div>
-                <div class="deck-mini-stat"><strong>Auto-Update</strong><span data-i18n="dk5_s2">Cek rilis baru langsung di app &amp; download APK</span></div>
+              <div class="deck-demo-col">
+                <div class="demo-stage-box demo-explorer-box">
+                  <div class="explorer-card-scene">
+                    <button type="button" id="demoExplorerCard" class="explorer-card-3d" aria-pressed="false" aria-label="Balik Kartu Penjelajah 3D">
+                      <div class="explorer-face explorer-front">
+                        <div class="exp-top-row">
+                          <span class="exp-kicker">PASPOR BUDAYA · KN-2027</span>
+                          <span class="exp-seal" aria-hidden="true">✦</span>
+                        </div>
+                        <div class="exp-mid">
+                          <img id="demoExplorerMascot" src="assets/mascots/builtin_tengger.png" alt="Penjelajah" loading="lazy" width="78" height="78">
+                          <div>
+                            <small data-i18n="demo5_role">PENJELAJAH NUSANTARA</small>
+                            <strong data-i18n="demo5_name">Penjelajah</strong>
+                            <span class="exp-sub" data-i18n="demo5_sub">5 Tema Bawaan · 22 Kisah Offline</span>
+                          </div>
+                        </div>
+                        <div class="exp-foot">
+                          <span data-i18n="demo5_flip_hint">Ketuk kartu untuk melihat cap daerah ↻</span>
+                        </div>
+                      </div>
+                      <div class="explorer-face explorer-back">
+                        <div class="exp-top-row">
+                          <span class="exp-kicker" data-i18n="demo5_stamps_title">CAP DAERAH NUSANTARA</span>
+                          <span class="exp-seal" aria-hidden="true">❖</span>
+                        </div>
+                        <div class="exp-stamps-grid" aria-label="Stempel daerah">
+                          <span class="exp-stamp"><span>BROMO</span><small>Jatim</small></span>
+                          <span class="exp-stamp"><span>TOBA</span><small>Sumut</small></span>
+                          <span class="exp-stamp"><span>KERATON</span><small>DIY</small></span>
+                          <span class="exp-stamp"><span>PEKALONGAN</span><small>Jateng</small></span>
+                          <span class="exp-stamp"><span>UBUD</span><small>Bali</small></span>
+                          <span class="exp-stamp"><span>PAPUA</span><small>+15 .kplug</small></span>
+                        </div>
+                        <div class="exp-foot">
+                          <span data-i18n="demo5_flip_back">Ketuk lagi untuk kembali ke depan ↻</span>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="demo-stat-chips">
+                  <div class="demo-stat-chip"><strong>22 Kisah</strong><span data-i18n="dk5_s1">Offline penuh tanpa kuota + Kartu Penjelajah 3D</span></div>
+                  <div class="demo-stat-chip"><strong>Auto-Update</strong><span data-i18n="dk5_s2">Cek rilis baru langsung di app &amp; download APK</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -937,6 +1097,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=4.0" defer></script>
+  <script src="app.js?v=4.1" defer></script>
 </body>
 </html>
