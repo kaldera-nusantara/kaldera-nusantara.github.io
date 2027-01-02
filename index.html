@@ -82,7 +82,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.6">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -110,6 +110,7 @@
       <nav class="main-nav" aria-label="Navigasi utama">
         <a href="#top" data-i18n="nav_top">Sorotan</a>
         <a href="#fitur-deck" data-i18n="nav_features">Fitur Lengkap</a>
+        <a href="#peta-nusantara" data-i18n="nav_map">Peta</a>
         <a href="#dinding-tema" data-i18n="nav_catalog">20 Tema</a>
         <a href="#unduh" data-i18n="nav_download">Unduh</a>
       </nav>
@@ -142,6 +143,10 @@
       <span class="web-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>
       <span class="web-rail-text" data-i18n="nav_features">Fitur Lengkap</span>
     </a>
+    <a href="#peta-nusantara" class="web-rail-btn" data-rail-zone="peta">
+      <span class="web-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+      <span class="web-rail-text" data-i18n="nav_map">Peta Nusantara</span>
+    </a>
     <a href="#dinding-tema" class="web-rail-btn" data-rail-zone="marquee">
       <span class="web-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
       <span class="web-rail-text" data-i18n="nav_catalog">20 Tema</span>
@@ -153,8 +158,51 @@
   </nav>
 
   <main id="top">
-    <!-- HERO: CLASSIC 9:16 PORTRAIT PHONE TRAILER + QUICK SEARCH & EDITORIAL COPY -->
-    <section class="hero" id="heroSection" data-ambient-zone="hero">
+    <!-- HERO: LAYERED BROMO DAWN PARALLAX + FLOATING MASCOT + 9:16 PORTRAIT PHONE TRAILER -->
+    <section class="hero hero-layered" id="heroSection" data-ambient-zone="hero">
+      <!-- Fitur 4: Multi-layer Bromo Fajar Parallax Backdrop (SVG/CSS Lightweight) -->
+      <div class="hero-bromo-layers" id="heroBromoLayers" aria-hidden="true">
+        <div class="hb-layer hb-sky" data-depth="0.06"></div>
+        <div class="hb-layer hb-sun-wrap" data-depth="0.14">
+          <div class="hb-sun"></div>
+          <div class="hb-sun-halo"></div>
+        </div>
+        <svg class="hb-layer hb-semeru" data-depth="0.22" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="hbSemeruGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--hb-ridge-far, #8d6852)" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="var(--hb-ridge-far, #8d6852)" stop-opacity="0.14"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,360 L120,312 L260,334 L430,256 L580,292 L760,152 L836,84 L892,138 L1035,232 L1190,208 L1340,268 L1440,242 L1440,420 L0,420 Z" fill="url(#hbSemeruGrad)"/>
+          <path d="M760,152 L836,84 L892,138" fill="none" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="1.6"/>
+        </svg>
+        <div class="hb-layer hb-mist hb-mist-back" data-depth="0.30"></div>
+        <svg class="hb-layer hb-bromo" data-depth="0.38" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="hbBromoGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--hb-ridge-mid, #5c3f2e)" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="var(--canvas)" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,310 Q110,255 230,268 L345,212 Q420,174 495,214 L568,242 Q645,176 725,196 L798,220 L862,216 L930,248 Q1045,195 1175,232 Q1315,274 1440,226 L1440,380 L0,380 Z" fill="url(#hbBromoGrad)"/>
+          <path d="M345,212 Q420,174 495,214 M628,195 Q700,178 798,220" fill="none" stroke="var(--accent)" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="5 6"/>
+        </svg>
+        <div class="hb-layer hb-mist hb-mist-front" data-depth="0.48"></div>
+        <svg class="hb-layer hb-edelweiss" data-depth="0.62" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+          <g fill="var(--hb-edelweiss, #3c291d)" fill-opacity="0.28" stroke="var(--hb-edelweiss, #3c291d)" stroke-opacity="0.34" stroke-linecap="round">
+            <path d="M36,200 Q44,148 56,112 M56,112 Q74,98 86,104 M56,112 Q36,100 24,108" fill="none" stroke-width="2.4"/>
+            <circle cx="56" cy="108" r="7"/><circle cx="44" cy="116" r="4.5"/><circle cx="68" cy="116" r="4.5"/>
+            <path d="M108,200 Q114,158 124,132 M124,132 Q138,122 148,128" fill="none" stroke-width="2"/>
+            <circle cx="124" cy="128" r="5.5"/><circle cx="115" cy="135" r="3.6"/>
+            <path d="M1388,200 Q1378,144 1360,104 M1360,104 Q1340,94 1326,102 M1360,104 Q1382,92 1396,98" fill="none" stroke-width="2.4"/>
+            <circle cx="1360" cy="100" r="7.5"/><circle cx="1346" cy="109" r="4.8"/><circle cx="1374" cy="108" r="4.8"/>
+            <path d="M1316,200 Q1310,162 1296,136" fill="none" stroke-width="1.9"/>
+            <circle cx="1296" cy="132" r="5.2"/><circle cx="1286" cy="140" r="3.4"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-pill">
@@ -216,6 +264,15 @@
 
         <!-- Original Crisp 9:16 Portrait Phone Trailer Stage (Zero Black Bars!) -->
         <div class="hero-stage-wrap">
+          <!-- Floating Active Theme Mascot with Greeting Bubble -->
+          <div class="hero-mascot-float" id="heroMascotFloat">
+            <div class="hero-mascot-bubble" id="heroMascotBubble" role="status" aria-live="polite">
+              <strong id="heroMascotName">Bromo Fajar</strong>
+              <span id="heroMascotGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</span>
+            </div>
+            <img id="heroMascotImg" class="hero-mascot-img" src="assets/mascots/builtin_tengger.png" alt="Maskot Bromo Fajar" width="108" height="108" decoding="async">
+          </div>
+
           <div class="stage-phone is-playing" id="heroStage">
             <div class="stage-notch" aria-hidden="true"></div>
 
@@ -452,6 +509,100 @@
       </div>
     </section>
 
+    <!-- FITUR 2: PETA NUSANTARA HIDUP (Natural Earth 50m Inline SVG + 20 Tema) -->
+    <section id="peta-nusantara" class="section map-section" data-ambient-zone="peta" data-reveal>
+      <div class="container">
+        <div class="section-head section-head-row map-head">
+          <div>
+            <span class="section-kicker" data-i18n="map_kicker">PETA NUSANTARA HIDUP · 20 DAERAH</span>
+            <h2 class="section-title" data-i18n="map_title">Dari Sabang sampai Merauke</h2>
+            <p class="section-sub" data-i18n="map_sub">Ketuk titik daerah di peta untuk melihat maskot melompat hidup, sapaan lokal, pakaian adat, dan langsung mencoba temanya di web ini.</p>
+          </div>
+          <div class="map-zoom-controls" role="group" aria-label="Kontrol zoom peta">
+            <button type="button" id="mapZoomIn" class="pill-btn pill-icon" aria-label="Perbesar peta">+</button>
+            <button type="button" id="mapZoomOut" class="pill-btn pill-icon" aria-label="Perkecil peta">−</button>
+            <button type="button" id="mapZoomReset" class="pill-btn pill-ghost" data-i18n="map_reset_view">Reset Peta</button>
+          </div>
+        </div>
+
+        <div class="nusantara-map-layout">
+          <div class="nusantara-map-stage" id="nusantaraMapStage" tabindex="0" role="region" aria-label="Peta interaktif 20 tema budaya Nusantara">
+            <div class="nusantara-map-viewport" id="nusantaraMapViewport">
+              <svg id="nusantaraSvgMap" class="nusantara-svg-map" viewBox="0 0 1000 390" role="img" aria-label="Peta kepulauan Indonesia berdasarkan data Natural Earth">
+                <defs>
+                  <pattern id="mapContourOcean" width="48" height="48" patternUnits="userSpaceOnUse">
+                    <path d="M0 24 Q12 18 24 24 T48 24" fill="none" stroke="currentColor" stroke-opacity="0.065" stroke-width="1"/>
+                    <path d="M0 44 Q12 38 24 44 T48 44" fill="none" stroke="currentColor" stroke-opacity="0.04" stroke-width="0.9"/>
+                  </pattern>
+                  <linearGradient id="mapIslandFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--map-land-top, #e5d4ba)"/>
+                    <stop offset="100%" stop-color="var(--map-land-bot, #d6bea0)"/>
+                  </linearGradient>
+                  <filter id="mapPinGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="2.8" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <rect x="0" y="0" width="1000" height="390" fill="url(#mapContourOcean)" class="map-ocean-bg"/>
+                <g class="map-graticule" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="3 5" stroke-width="0.8">
+                  <line x1="0" y1="140.8" x2="1000" y2="140.8"/>
+                  <line x1="250" y1="0" x2="250" y2="390"/>
+                  <line x1="500" y1="0" x2="500" y2="390"/>
+                  <line x1="750" y1="0" x2="750" y2="390"/>
+                </g>
+                <path id="indonesiaLandPath" class="map-islands" d="M63.4,109.1L73.0,119.7L70.6,128.6L67.7,127.9L66.0,122.8L61.8,120.3L54.9,109.9L58.4,110.0L60.8,107.5L63.4,109.1Z M99.2,179.4L92.1,175.7L87.3,166.8L88.9,161.9L94.3,161.5L101.4,176.1L101.5,178.5L99.2,179.4Z M471.1,327.5L468.4,332.0L469.9,333.4L462.5,333.9L454.4,331.2L459.1,330.3L458.7,323.6L466.0,318.6L472.7,321.4L471.1,327.5Z M445.7,317.5L451.2,323.0L443.3,327.5L439.3,332.6L437.3,326.6L427.9,322.4L424.8,317.8L434.9,318.2L439.4,315.6L445.7,317.5Z M245.7,177.0L252.5,194.2L262.1,196.6L257.7,203.6L258.9,207.4L244.7,202.0L240.1,188.1L226.2,185.1L231.4,180.1L233.2,175.0L235.9,173.9L238.3,178.3L238.7,174.1L242.8,173.4L245.7,177.0Z M610.2,239.4L610.5,245.3L607.6,243.7L605.8,252.2L609.6,254.0L610.4,256.4L605.7,258.0L602.4,263.7L598.8,263.5L597.6,259.8L601.4,253.7L603.3,240.9L605.3,237.1L608.0,235.9L610.2,239.4Z M598.8,255.0L597.1,257.6L591.6,257.4L591.1,256.1L593.5,250.7L593.0,244.1L600.0,240.9L601.3,247.7L598.2,252.2L598.8,255.0Z M294.0,60.9L289.4,60.6L292.4,58.3L289.1,57.4L287.3,54.5L292.5,49.5L295.6,54.5L294.0,60.9Z M291.6,205.8L288.4,210.7L284.2,207.7L279.0,210.4L277.9,204.1L280.1,196.4L283.8,195.7L291.8,199.3L293.4,202.1L291.6,205.8Z M869.9,154.9L880.7,156.6L891.0,164.5L886.5,167.2L881.2,166.4L877.6,158.7L875.4,159.9L870.9,157.5L869.9,154.9Z M871.8,175.3L902.0,179.8L887.8,181.9L872.1,177.0L871.8,175.3Z M772.6,140.9L782.5,144.1L783.8,147.1L782.1,148.8L775.5,148.1L769.9,142.6L768.9,143.9L774.4,149.8L771.3,150.5L770.0,147.3L767.0,148.8L765.9,146.6L760.4,145.4L763.0,142.4L772.6,140.9Z M722.4,96.4L719.1,96.7L717.4,91.1L719.8,87.3L725.6,84.6L727.4,87.2L726.0,92.6L722.4,96.4Z M716.0,176.8L703.4,178.3L699.9,175.3L705.2,169.7L716.0,176.8Z M671.4,193.9L667.3,185.8L668.6,183.6L670.1,184.4L671.4,193.9Z M670.7,179.6L677.3,180.3L669.3,182.4L658.1,182.8L657.2,180.8L670.7,179.6Z M648.3,177.8L652.9,177.9L655.6,181.5L636.5,184.3L634.7,181.1L636.5,176.8L648.3,177.8Z M783.5,314.2L779.0,314.1L779.5,307.3L790.3,294.9L792.3,296.8L790.3,298.3L791.3,302.0L789.9,306.1L783.5,314.2Z M687.3,307.0L687.5,308.5L682.5,310.0L680.3,313.1L671.1,311.7L665.9,313.8L669.7,306.9L674.8,307.8L683.2,304.9L687.3,307.0Z M639.9,317.2L640.4,318.5L650.0,318.1L651.7,321.2L637.1,323.8L635.2,322.5L636.0,319.6L639.9,317.2Z M776.6,169.3L772.0,168.0L769.6,161.6L777.3,160.7L776.6,169.3Z M42.4,27.5L64.8,28.0L72.5,35.1L74.5,39.8L79.8,45.2L81.0,52.2L111.3,71.9L128.2,93.4L135.9,98.6L134.6,92.2L139.3,91.9L148.4,104.2L155.0,105.7L160.0,109.6L167.9,122.6L179.8,126.4L182.3,130.2L181.0,131.8L171.3,136.1L178.6,134.8L188.1,129.7L195.2,134.6L197.6,139.8L190.0,145.0L189.5,148.7L191.7,150.9L190.2,153.3L196.2,160.0L209.8,163.3L213.1,180.3L220.1,186.2L219.7,189.2L215.9,193.5L216.0,197.1L222.8,192.2L231.9,192.4L235.8,194.8L245.6,208.1L241.4,219.1L243.2,223.9L241.1,231.0L242.3,249.4L239.3,266.9L236.6,266.5L230.8,261.1L225.1,265.3L215.7,260.4L216.7,268.5L214.9,268.8L198.5,250.9L171.0,230.8L162.3,218.8L150.6,209.5L135.9,189.6L135.2,182.7L123.6,158.7L114.0,147.6L110.0,139.9L99.1,133.2L91.4,108.4L87.1,100.4L68.1,89.7L65.8,79.2L61.5,76.4L52.5,63.4L41.4,58.1L19.8,35.4L15.0,26.3L16.6,19.7L26.3,19.9L34.8,26.1L42.4,27.5Z M601.8,327.4L577.7,333.6L572.7,331.8L570.8,334.0L564.6,334.4L554.3,331.5L545.1,331.0L540.6,332.7L538.5,329.3L539.9,323.3L555.5,319.4L573.3,326.7L584.4,324.0L592.0,327.8L603.2,320.8L604.7,319.0L601.2,318.2L603.1,316.2L605.9,317.5L606.5,321.3L602.4,324.6L601.8,327.4Z M542.8,344.0L548.7,349.9L553.3,350.4L559.2,356.6L560.3,358.3L557.4,362.0L551.9,363.9L548.0,362.7L534.1,352.6L522.2,350.3L520.4,347.1L525.2,344.2L538.2,344.1L541.3,342.4L542.8,344.0Z M505.2,321.1L513.0,320.2L515.2,323.2L515.9,321.3L519.7,320.6L524.0,328.6L523.0,330.0L517.5,329.6L515.9,330.1L517.7,332.2L509.1,332.7L508.1,328.8L504.0,332.4L489.5,336.0L480.0,338.0L474.2,336.0L475.2,325.7L482.2,322.1L490.8,323.4L495.9,329.6L499.4,329.9L505.0,327.0L496.1,321.6L494.8,317.4L502.5,316.8L505.2,321.1Z M646.6,119.3L636.8,130.6L622.4,134.2L612.0,133.8L606.3,130.1L564.1,131.3L554.9,129.4L550.0,131.1L546.6,135.0L542.8,145.1L543.9,152.9L547.7,159.6L553.6,163.4L556.8,170.5L564.5,171.3L567.0,169.9L576.1,158.8L584.5,161.1L591.1,157.2L604.0,157.2L602.8,155.1L610.0,153.2L614.5,154.9L615.6,157.7L614.4,162.6L611.2,162.5L607.4,159.7L604.3,160.4L590.4,174.5L582.1,177.5L577.7,181.9L571.4,181.5L576.1,187.4L580.2,189.4L586.9,200.4L591.3,203.8L593.6,210.2L590.5,219.3L597.4,225.0L599.8,229.3L603.1,228.9L603.7,236.0L600.4,234.9L600.5,236.4L587.5,239.2L585.9,245.5L576.4,244.0L574.2,240.1L577.0,229.5L561.5,217.1L565.0,209.5L564.9,200.5L561.3,198.2L556.5,198.6L548.1,204.7L551.8,221.2L550.3,229.4L551.5,240.9L548.5,252.3L551.7,262.0L541.5,261.7L536.5,264.2L533.1,262.4L528.9,256.0L533.9,238.8L534.5,228.2L531.2,216.9L529.0,215.8L521.2,217.5L518.5,214.5L516.7,199.8L523.2,194.6L524.9,187.2L528.1,182.6L527.9,171.3L532.1,160.5L536.4,155.6L539.2,159.5L536.6,142.8L539.7,140.0L538.5,135.7L540.7,131.2L548.3,119.8L551.4,122.4L555.4,122.3L561.0,113.7L565.6,112.1L572.4,113.9L576.4,117.7L594.4,118.8L602.9,122.5L607.8,120.4L626.2,122.4L639.0,114.2L640.4,110.7L644.4,109.0L648.7,104.0L652.4,105.2L653.9,108.3L646.6,119.3Z M273.9,271.0L280.1,275.5L294.3,277.0L301.7,288.0L314.8,289.6L319.2,288.4L338.9,291.4L347.5,280.0L350.5,280.3L354.9,285.7L362.6,284.9L374.2,290.2L383.8,290.9L386.1,297.3L389.2,299.1L389.2,304.5L393.9,306.8L404.2,308.2L416.4,306.2L423.6,309.7L423.1,322.9L427.3,330.8L399.0,320.4L386.8,323.0L361.9,320.8L342.7,317.4L330.6,311.8L314.5,307.8L303.0,307.0L296.8,309.8L291.9,309.5L272.0,302.7L254.4,300.5L253.6,297.7L255.7,293.7L243.5,289.4L228.8,288.9L229.2,286.6L231.3,285.2L233.7,287.8L237.3,281.0L240.1,280.7L241.9,273.4L246.3,269.0L262.2,273.0L266.2,271.0L266.9,268.8L273.9,271.0Z M321.9,96.9L320.0,99.7L322.4,105.8L340.5,122.2L353.2,118.1L368.3,118.9L374.0,116.1L376.3,109.7L382.5,107.1L392.4,106.9L393.8,109.8L406.9,114.1L412.8,109.8L425.8,109.4L432.6,97.9L431.6,92.1L440.0,86.2L437.9,83.8L438.7,78.1L441.4,75.3L445.8,75.1L448.2,66.2L448.3,55.5L450.6,50.0L454.5,46.6L457.9,47.9L462.5,46.3L480.9,46.9L490.9,50.5L488.6,52.5L495.3,60.9L492.1,62.0L489.6,60.0L488.3,62.2L479.9,62.3L486.1,66.6L486.2,71.6L491.7,74.4L492.3,76.9L490.8,77.4L493.6,78.3L492.3,79.6L495.4,81.3L501.4,90.6L495.5,96.9L521.0,119.6L519.0,121.6L511.4,123.2L504.2,121.9L498.1,117.0L499.2,121.6L494.6,125.0L489.8,135.7L488.6,147.8L490.7,157.5L483.8,160.9L476.9,167.3L474.4,166.5L473.2,163.5L473.5,169.6L463.3,179.5L466.5,179.5L467.1,182.5L464.1,187.2L468.7,188.7L469.5,190.7L468.7,195.2L464.2,196.1L465.4,196.7L464.5,203.7L461.0,204.4L462.9,208.6L456.5,218.7L429.7,231.2L428.2,229.9L426.1,214.0L424.4,216.3L422.2,215.5L422.2,210.9L419.9,213.7L416.6,211.9L408.6,215.7L407.1,214.9L406.6,210.1L400.9,211.2L394.3,204.4L393.0,209.9L388.5,212.8L385.1,214.5L378.4,212.8L369.3,217.8L368.6,207.1L365.8,203.4L364.4,205.3L358.9,204.4L349.6,207.4L347.4,205.7L348.9,203.9L344.7,206.3L342.0,203.5L335.2,205.1L331.8,184.2L328.9,181.2L330.6,173.9L329.4,168.5L325.3,162.7L314.0,158.3L316.4,154.7L311.1,149.3L314.0,140.2L307.3,133.1L306.7,121.1L307.6,116.2L311.3,113.7L308.7,114.0L310.1,108.4L316.6,99.2L321.9,96.9Z M707.1,122.5L710.2,122.8L712.1,118.2L716.2,115.7L717.5,110.5L727.4,106.8L727.7,116.9L719.1,121.8L718.3,124.9L725.8,128.9L727.5,133.0L731.9,136.1L712.4,130.6L710.4,134.4L712.3,146.2L721.8,160.2L713.8,156.1L706.2,146.1L706.6,134.6L702.9,127.6L704.4,122.5L700.6,116.1L704.9,100.9L713.5,93.2L710.4,101.1L713.0,104.0L713.0,112.0L705.4,118.9L707.1,122.5Z M750.1,202.9L755.0,205.3L763.4,205.6L767.4,208.7L769.6,214.3L773.6,218.2L772.4,224.4L752.0,212.9L744.9,213.0L744.0,215.7L731.1,210.9L723.8,215.6L715.6,209.2L710.7,216.6L710.2,210.6L717.0,202.9L733.9,202.1L737.8,204.4L744.3,201.2L750.1,202.9Z M688.5,207.7L692.0,209.4L696.7,216.0L696.4,219.5L690.2,222.4L684.8,223.7L681.8,222.6L674.0,218.4L671.4,215.0L670.8,209.5L672.1,208.1L688.5,207.7Z M647.3,334.6L647.6,337.0L652.1,336.8L651.1,339.9L648.1,340.5L650.4,346.9L648.2,350.3L636.8,360.7L624.6,364.9L620.1,364.2L619.4,362.2L621.6,359.2L618.9,356.8L621.5,349.2L628.4,343.2L630.1,345.0L634.5,344.8L637.1,340.0L647.3,334.6Z M856.3,264.5L855.6,277.2L854.0,278.7L849.8,278.1L843.7,272.2L846.9,271.0L847.7,267.2L844.8,264.5L847.7,264.6L852.6,258.4L856.3,264.5Z M851.8,280.4L847.3,289.2L844.7,290.5L842.4,288.9L842.7,281.1L844.6,280.8L843.1,280.1L842.9,275.0L851.8,280.4Z M936.9,320.1L931.8,322.9L918.1,322.5L927.3,304.8L931.8,302.0L941.9,301.0L946.6,307.6L942.3,315.4L936.9,320.1Z M988.8,197.4L988.8,278.3L986.4,286.9L988.8,290.4L988.9,338.4L968.1,318.4L970.6,312.5L966.7,316.4L955.0,318.3L952.1,313.8L944.5,319.3L943.7,317.3L948.7,305.2L941.4,297.9L950.6,296.6L943.5,295.5L938.3,291.1L943.9,289.4L934.9,278.3L931.8,269.7L933.5,267.4L929.8,266.7L932.8,263.8L927.4,264.5L926.8,259.2L910.2,248.0L908.4,249.0L896.1,245.2L882.5,239.0L865.9,237.3L854.9,229.2L855.5,226.5L859.3,226.2L846.1,226.3L843.6,223.1L839.9,223.6L833.6,216.2L834.0,211.2L837.1,207.0L834.1,207.7L833.0,213.7L830.2,214.8L827.7,225.3L824.4,228.8L817.3,228.7L813.9,221.1L816.4,217.8L813.9,212.2L805.3,205.3L799.0,204.0L797.3,201.3L802.8,198.9L813.3,201.3L819.9,194.7L823.2,193.7L834.0,197.7L835.2,193.9L838.4,192.6L838.3,190.8L836.0,190.5L838.8,186.4L818.4,190.1L804.4,189.4L798.4,184.0L796.4,174.6L776.6,170.8L780.7,166.1L782.1,159.4L793.7,156.1L806.3,148.5L816.1,149.9L829.2,156.6L839.9,157.0L842.8,159.2L842.0,162.5L845.9,170.4L842.7,178.1L844.6,190.9L850.2,202.2L850.7,196.8L853.8,195.8L855.4,204.4L858.4,203.9L859.3,210.4L867.1,213.8L872.1,213.3L880.0,205.7L883.3,200.1L888.2,196.8L891.3,190.1L905.8,186.4L907.9,184.7L906.9,180.7L921.4,173.0L939.4,179.6L963.6,191.7L981.3,193.8L984.0,197.3L988.8,197.4Z M944.6,322.6L938.2,322.2L937.5,320.9L942.5,317.9L944.6,322.6Z M153.4,95.8L154.8,98.7L153.6,102.1L149.0,103.3L147.0,97.0L151.9,94.8L153.4,95.8Z M168.7,119.4L165.5,117.5L165.0,110.6L169.0,114.1L168.7,119.4Z M170.0,109.2L170.2,112.0L161.2,108.4L160.1,106.0L170.0,109.2Z M181.4,124.7L170.0,122.3L170.4,117.2L171.3,116.3L180.9,122.2L181.4,124.7Z M184.4,122.0L174.5,118.0L175.0,115.7L180.8,117.7L184.4,122.0Z M186.9,129.1L183.8,128.9L184.8,125.7L186.9,129.1Z M190.4,126.4L188.2,124.0L189.1,122.0L191.4,125.2L190.4,126.4Z M202.7,115.3L205.1,115.6L203.5,119.4L200.7,117.6L202.7,115.3Z M214.6,114.5L216.2,118.1L214.4,122.8L211.2,120.1L211.5,118.1L207.5,118.8L207.3,117.5L214.6,114.5Z M218.7,144.6L220.1,143.9L223.5,147.0L221.6,147.8L211.6,144.9L213.7,140.4L218.7,144.6Z M212.2,148.1L214.7,150.9L209.9,155.1L207.6,150.9L212.2,148.1Z M196.5,148.4L190.7,148.6L192.5,145.8L196.5,148.4Z M323.6,166.4L318.4,168.5L318.6,162.2L324.3,163.4L323.6,166.4Z M411.6,294.8L396.3,297.4L387.8,294.1L390.8,290.3L414.4,289.7L416.7,292.3L411.6,294.8Z M861.0,165.0L857.6,163.3L859.3,161.2L861.6,163.2L861.0,165.0Z M696.8,151.6L694.0,152.1L694.2,146.9L697.7,147.0L696.8,151.6Z M703.6,147.7L706.0,151.0L704.4,154.1L710.2,158.4L707.7,160.0L704.8,157.4L701.3,158.3L701.5,154.8L697.9,151.7L698.4,148.1L701.2,149.6L703.6,147.7Z M817.6,268.7L815.9,270.6L817.8,264.0L822.1,256.1L821.7,261.6L817.6,268.7Z M815.0,267.6L813.8,269.7L812.4,268.9L811.3,262.3L813.6,263.5L815.0,267.6Z M718.6,220.4L712.3,222.5L711.2,221.0L718.4,216.9L719.8,217.0L718.6,220.4Z M687.6,53.4L685.2,52.6L687.5,48.6L685.6,46.7L686.3,42.3L688.6,43.8L689.8,47.9L687.6,53.4Z M662.9,66.4L659.8,65.8L658.9,59.9L662.9,66.4Z M773.7,321.1L777.0,316.1L780.3,317.0L773.7,321.1Z M751.9,313.2L749.2,315.0L746.6,312.4L747.0,309.9L751.3,310.3L751.9,313.2Z M709.0,316.3L715.3,317.9L713.3,319.7L709.0,318.3L709.0,316.3Z M762.8,177.5L764.2,183.5L760.6,185.2L752.9,183.9L749.7,181.3L762.8,177.5Z M167.4,259.5L161.9,256.2L167.5,257.1L167.4,259.5Z M126.1,209.8L126.9,213.0L124.4,210.8L121.4,205.5L121.2,201.2L126.7,205.9L126.1,209.8Z M121.4,200.2L117.3,201.9L116.8,195.6L121.4,200.2Z M113.7,191.6L108.7,189.7L107.2,187.7L107.9,184.7L110.3,185.5L113.7,191.6Z M84.2,152.3L81.1,152.4L83.6,145.7L81.3,140.9L83.3,141.2L86.0,146.4L84.2,152.3Z M41.8,89.7L27.8,83.3L25.9,79.6L27.8,77.7L29.7,78.2L40.8,86.3L41.8,89.7Z M586.0,258.7L584.7,259.2L581.0,254.7L583.3,250.7L586.0,252.6L586.0,258.7Z M610.9,166.2L611.4,170.9L615.6,167.6L618.0,169.8L617.3,172.2L614.2,173.5L612.2,172.0L610.1,175.8L609.6,169.1L604.1,175.2L602.4,171.9L604.4,166.4L610.9,166.2Z M582.2,149.6L582.6,151.7L577.8,152.2L579.8,149.7L582.2,149.6Z M553.8,277.3L552.9,280.9L551.8,274.7L552.7,266.0L553.8,277.3Z M444.2,291.9L440.9,291.5L441.3,289.5L447.3,290.4L444.2,291.9Z M463.9,224.6L459.4,228.7L457.8,221.0L459.9,213.2L463.2,211.3L463.9,224.6Z M605.3,377.2L602.7,377.0L603.1,374.0L614.3,367.8L615.3,371.6L605.3,377.2Z M633.8,321.3L630.8,325.7L626.1,323.9L632.8,318.6L633.8,321.3Z M626.1,320.1L623.1,320.7L618.1,326.4L611.3,325.7L616.5,321.1L614.7,320.2L619.2,320.5L622.9,318.3L626.1,320.1Z M613.1,321.9L606.9,322.7L611.0,319.3L613.5,320.0L613.1,321.9Z M189.9,118.1L188.6,119.0L187.6,117.6L188.9,116.3L189.9,118.1Z M207.2,122.8L205.9,123.4L204.4,120.6L207.2,122.8Z M216.8,139.5L212.7,135.8L216.8,139.5Z M250.8,72.4L250.7,73.9L249.0,71.4L250.8,72.4Z M239.6,78.8L238.1,74.5L241.2,76.3L239.6,78.8Z M306.1,77.9L304.0,78.3L306.1,75.9L306.1,77.9Z M307.5,175.9L305.1,176.8L304.3,174.8L307.6,174.7L307.5,175.9Z M263.5,205.9L260.5,204.4L264.1,204.4L263.5,205.9Z M387.6,266.7L384.8,266.6L387.0,264.9L387.6,266.7Z M228.8,284.7L226.0,284.2L228.9,282.2L228.8,284.7Z M60.3,95.9L55.5,92.8L59.4,93.1L60.3,95.9Z M18.3,14.9L15.3,13.2L18.3,13.5L18.3,14.9Z M619.1,177.8L616.6,177.3L617.6,173.4L619.1,177.8Z M611.5,229.9L608.0,232.4L605.7,228.1L610.9,227.4L611.5,229.9Z M531.2,330.2L529.5,330.1L530.8,323.5L533.1,325.4L531.2,330.2Z M522.8,319.3L521.7,318.5L523.4,317.2L522.8,319.3Z M449.1,330.8L446.4,329.7L448.1,328.7L449.1,330.8Z M492.5,50.5L497.5,50.1L498.4,53.0L494.4,54.1L492.5,50.5Z M492.7,69.8L490.4,66.5L493.2,67.0L492.7,69.8Z M619.7,255.1L618.8,257.1L617.9,255.0L619.7,255.1Z M559.0,295.1L556.2,295.0L556.0,292.9L559.0,295.1Z M490.6,322.1L489.2,321.7L489.2,318.1L492.9,317.4L490.6,322.1Z M466.5,215.9L465.7,219.6L464.4,217.5L466.5,215.9Z M831.3,232.8L826.0,229.9L831.3,232.8Z M774.6,157.7L773.0,159.5L763.9,160.9L765.6,158.9L774.6,157.7Z M768.7,152.3L765.2,151.4L768.4,149.9L769.9,151.0L768.7,152.3Z M745.7,144.9L740.6,139.8L745.7,144.9Z M697.9,157.8L694.8,157.3L695.9,154.3L697.9,157.8Z M728.1,217.7L725.9,218.6L725.2,216.9L728.1,217.7Z M724.7,218.5L721.1,219.7L722.4,217.0L724.7,218.5Z M685.5,56.9L683.8,53.3L685.5,56.9Z M797.5,296.9L792.6,295.0L796.2,294.8L797.5,296.9Z M727.0,296.5L724.0,295.4L726.1,294.0L727.0,296.5Z M700.4,306.0L699.0,306.5L699.4,303.6L701.6,304.0L700.4,306.0Z M615.2,364.1L613.3,364.8L613.3,363.2L616.1,360.5L615.2,364.1Z M582.6,370.3L578.8,369.5L582.3,367.0L585.1,367.2L582.6,370.3Z M854.8,287.1L853.8,286.3L856.1,284.3L854.8,287.1Z M605.9,326.0L605.2,327.3L604.3,325.7L606.6,323.9L609.6,324.5L605.9,326.0Z" fill="url(#mapIslandFill)" stroke="var(--accent)" stroke-opacity="0.68" stroke-width="1.05" stroke-linejoin="round"/>
+                <path id="mapTrailPath" class="map-trail-path" d="" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5"/>
+                <g id="mapMarkersLayer" class="map-markers-layer"></g>
+              </svg>
+
+              <!-- Spring-animated mascot pop-out overlay above selected marker -->
+              <div id="mapMascotPop" class="map-mascot-pop" aria-hidden="true" hidden>
+                <img id="mapMascotPopImg" src="" alt="" width="120" height="120" decoding="async">
+              </div>
+            </div>
+            <p class="map-hint-bar" data-i18n="map_hint">Geser atau perbesar peta · Ketuk penanda berangka untuk memekarkan daerah berdekatan</p>
+          </div>
+
+          <!-- Desktop side panel / Mobile bottom sheet -->
+          <aside id="mapDetailCard" class="map-detail-card" aria-live="polite" aria-label="Detail tema daerah terpilih">
+            <div class="map-sheet-handle" aria-hidden="true"></div>
+            <button type="button" id="mapDetailCloseBtn" class="map-detail-close" aria-label="Tutup kartu daerah">✕</button>
+            <div class="map-detail-hero">
+              <img id="mapDetailBackdrop" class="map-detail-backdrop" src="assets/backdrops/builtin_tengger.jpg" alt="" loading="lazy">
+              <div class="map-detail-scrim" aria-hidden="true"></div>
+              <img id="mapDetailMascot" class="map-detail-mascot" src="assets/mascots/builtin_tengger.png" alt="Bromo Fajar" loading="lazy">
+              <span class="map-detail-mode" id="mapDetailMode">☀ Cerah</span>
+            </div>
+            <div class="map-detail-body">
+              <span class="map-detail-region" id="mapDetailRegion">Jawa Timur · Bromo Tengger</span>
+              <h3 class="map-detail-title" id="mapDetailTitle">Bromo Fajar</h3>
+              <p class="map-detail-greeting" id="mapDetailGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
+              <dl class="map-detail-meta">
+                <div>
+                  <dt data-i18n="m_attire">Pakaian Adat</dt>
+                  <dd id="mapDetailAttire">—</dd>
+                </div>
+                <div>
+                  <dt data-i18n="m_icons">Ikon Budaya</dt>
+                  <dd id="mapDetailIcons">—</dd>
+                </div>
+              </dl>
+              <div class="map-detail-actions">
+                <button type="button" id="mapTryThemeBtn" class="btn-primary map-action-btn" data-i18n="map_try_theme">Coba Tema Ini</button>
+                <button type="button" id="mapViewShotsBtn" class="btn-secondary map-action-btn" data-i18n="map_view_shots">Lihat Screenshot</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Mobile & Keyboard Alternative: 20 Regional Chips -->
+        <div class="map-chips-wrap">
+          <span class="map-chips-label" data-i18n="map_chips_label">Pilih cepat 20 daerah:</span>
+          <div id="mapRegionChips" class="map-region-chips" role="tablist" aria-label="Daftar 20 daerah Nusantara"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- SPOTIFY-STYLE 2-ROW FLOWING 20-THEME WALL MARQUEE + EXPANDABLE CATALOG GRID -->
     <section id="dinding-tema" class="section section-tinted marquee-section" data-ambient-zone="marquee" data-reveal>
       <div class="container">
@@ -479,6 +630,11 @@
         </div>
         <div class="marquee-row marquee-row-right">
           <div class="marquee-track" id="marqueeTrackB"></div>
+        </div>
+        <div class="marquee-center-caption" id="marqueeCenterCaption" aria-live="polite">
+          <span class="mcc-region" id="mccRegion">Jawa Timur · Bromo Tengger</span>
+          <strong class="mcc-name" id="mccName">Bromo Fajar</strong>
+          <p class="mcc-greeting" id="mccGreeting">“Rahayu! Selamat datang di Kaldera Nusantara.”</p>
         </div>
       </div>
 
@@ -687,8 +843,11 @@
 
   <!-- Floating Reset Live-Theme Preview Pill -->
   <button type="button" id="resetAccentBtn" class="reset-accent-pill" hidden>
-    ↺ <span data-i18n="reset_theme">Reset Tema Web</span>
+    ↺ <span data-i18n="reset_theme_bromo">Kembali ke Bromo Fajar</span>
   </button>
+
+  <!-- Fitur 3: Thematic Particle Burst Layer -->
+  <div id="themeParticleLayer" class="theme-particle-layer" aria-hidden="true"></div>
 
   <!-- NATIVE THEME DETAIL MODAL (<dialog>, closedby="any", @starting-style) -->
   <dialog id="themeModal" closedby="any" aria-labelledby="modalTitle">
@@ -778,6 +937,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=3.5" defer></script>
+  <script src="app.js?v=4.0" defer></script>
 </body>
 </html>

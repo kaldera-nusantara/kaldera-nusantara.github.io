@@ -5,7 +5,17 @@ const I18N = {
     nav_top: "Sorotan",
     nav_download: "Unduh",
     nav_features: "Fitur Lengkap",
+    nav_map: "Peta",
     nav_catalog: "20 Tema",
+    map_kicker: "PETA NUSANTARA HIDUP · 20 DAERAH",
+    map_title: "Dari Sabang sampai Merauke",
+    map_sub: "Ketuk titik daerah di peta untuk melihat maskot melompat hidup, sapaan lokal, pakaian adat, dan langsung mencoba temanya di web ini.",
+    map_reset_view: "Reset Peta",
+    map_hint: "Geser atau perbesar peta · Ketuk penanda berangka untuk memekarkan daerah berdekatan",
+    map_try_theme: "Coba Tema Ini",
+    map_view_shots: "Lihat Screenshot",
+    map_chips_label: "Pilih cepat 20 daerah:",
+    reset_theme_bromo: "Kembali ke Bromo Fajar",
     cta_download_hub: "Unduh Android v1.2.0 & Windows",
     cta_trailer: "Putar Trailer 5 Srikandi",
     trailer_back: "← Maskot",
@@ -137,7 +147,17 @@ const I18N = {
     nav_top: "Overview",
     nav_download: "Download",
     nav_features: "All Features",
+    nav_map: "Map",
     nav_catalog: "20 Themes",
+    map_kicker: "LIVING NUSANTARA MAP · 20 REGIONS",
+    map_title: "From Sabang to Merauke",
+    map_sub: "Tap any regional pin on the map to watch its mascot spring to life with local greetings, attire, and instant theme preview.",
+    map_reset_view: "Reset View",
+    map_hint: "Drag or zoom the map · Tap numbered markers to fan out nearby regions",
+    map_try_theme: "Try This Theme",
+    map_view_shots: "View Screenshots",
+    map_chips_label: "Quick-pick 20 regions:",
+    reset_theme_bromo: "Back to Bromo Fajar",
     cta_download_hub: "Download Android v1.2.0 & Windows",
     cta_trailer: "Play 5-Srikandi Trailer",
     trailer_back: "← Mascot",
@@ -454,6 +474,7 @@ function syncHeroChapterUI(idx) {
   });
   if (!customThemePreviewActive && f.backdrop) {
     setScenicBackdropImage(f.backdrop);
+    syncHeroMascotBadge(f.tag.split("·")[0].trim(), f.greeting, f.mascot);
   }
 }
 
@@ -506,11 +527,16 @@ if (heroVideo) {
   });
 
   stagePills.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
       const idx = Number(btn.dataset.frame);
       const themeItem = builtInThemes.find((b) => b.id === btn.dataset.themeId);
       if (themeItem) {
-        applyFullWebTheme(themeItem, { persist: true, silent: true });
+        applyFullWebTheme(themeItem, {
+          persist: true,
+          silent: true,
+          originX: e.clientX,
+          originY: e.clientY,
+        });
       }
       heroVideo.currentTime = HERO_FRAMES[idx].startSec;
       heroVideo.muted = false;
@@ -622,6 +648,8 @@ let catalogExpanded = false;
 const WEB_THEME_STORAGE_KEY = "kaldera_web_theme_prefs_v1";
 const CUSTOM_WEB_VARS = [
   "--accent",
+  "--accent-fg",
+  "--accent-ink",
   "--canvas",
   "--surface",
   "--elevated",
@@ -632,6 +660,11 @@ const CUSTOM_WEB_VARS = [
   "--border-strong",
   "--scroll-orb-a",
   "--scroll-orb-b",
+  "--hb-ridge-far",
+  "--hb-ridge-mid",
+  "--hb-edelweiss",
+  "--map-land-top",
+  "--map-land-bot",
 ];
 
 function loadWebThemePrefs() {
@@ -686,12 +719,122 @@ function syncScenicControlsUI(prefs = loadWebThemePrefs()) {
   if (webScenicOpacityVal) webScenicOpacityVal.textContent = `${prefs.scenicOpacity}%`;
 }
 
-function applyFullWebTheme(item, { persist = true, silent = false } = {}) {
-  if (!item) return;
+function parseHexRgb(hexStr) {
+  const clean = String(hexStr || "#c86418").replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+  return [
+    parseInt(full.slice(0, 2), 16) || 0,
+    parseInt(full.slice(2, 4), 16) || 0,
+    parseInt(full.slice(4, 6), 16) || 0,
+  ];
+}
+
+function rgbToHex([r, g, b]) {
+  return (
+    "#" +
+    [r, g, b]
+      .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+function relativeLuminance(rgb) {
+  const lin = rgb.map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatioHex(hexA, hexB) {
+  const la = relativeLuminance(parseHexRgb(hexA));
+  const lb = relativeLuminance(parseHexRgb(hexB));
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function ensureAccessibleAccentInk(accentHex, canvasHex, isDark) {
+  if (contrastRatioHex(accentHex, canvasHex) >= 4.6) return accentHex;
+  const base = parseHexRgb(accentHex);
+  const target = isDark ? [255, 245, 232] : [30, 18, 10];
+  for (let step = 1; step <= 14; step++) {
+    const t = step / 14;
+    const mixed = base.map((c, i) => c + (target[i] - c) * t);
+    const candidate = rgbToHex(mixed);
+    if (contrastRatioHex(candidate, canvasHex) >= 4.7) return candidate;
+  }
+  return isDark ? "#f6d7b0" : "#6c2e06";
+}
+
+function syncHeroMascotBadge(name, greeting, mascotSrc) {
+  const img = document.getElementById("heroMascotImg");
+  const nameEl = document.getElementById("heroMascotName");
+  const greetEl = document.getElementById("heroMascotGreeting");
+  if (nameEl && name) nameEl.textContent = name;
+  if (greetEl && greeting) {
+    const clean = greeting.startsWith("“") ? greeting : `“${greeting}”`;
+    greetEl.textContent = clean;
+  }
+  if (img && mascotSrc) {
+    img.alt = name ? `Maskot ${name}` : "Maskot Kaldera Nusantara";
+    swapImageSmoothly(img, mascotSrc);
+  }
+}
+
+function getThemeParticleKind(item) {
+  const id = (item?.id || "").toLowerCase();
+  if (id.includes("bali") || id.includes("ubud") || id.includes("sunda")) return "petal";
+  if (id.includes("toraja") || id.includes("bromo") || id.includes("toba") || id.includes("batak")) return "mist";
+  if (item?.isDark) return "star";
+  return "spark";
+}
+
+function spawnThemeParticles(item, originX, originY) {
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const layer = document.getElementById("themeParticleLayer");
+  if (!layer || reduced) return;
+
+  const kind = getThemeParticleKind(item);
+  const count = kind === "mist" ? 12 : 18;
+  const ox = Number.isFinite(originX) && originX > 0 ? originX : window.innerWidth * 0.5;
+  const oy = Number.isFinite(originY) && originY > 0 ? originY : window.innerHeight * 0.4;
+  const palette = [item.hexAccent, item.isDark ? "#ffe5a8" : "#fff5e2", item.hexSurface];
+
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = `theme-particle kind-${kind}`;
+    p.style.left = `${ox}px`;
+    p.style.top = `${oy}px`;
+    p.style.setProperty("--p-color", palette[i % palette.length]);
+    layer.appendChild(p);
+
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const dist = kind === "mist" ? 90 + Math.random() * 170 : 75 + Math.random() * 210;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist + (kind === "petal" ? 75 : -20);
+    const rot = (Math.random() - 0.5) * 320;
+    const dur = 680 + Math.random() * 520;
+
+    if (typeof p.animate === "function") {
+      const anim = p.animate(
+        [
+          { transform: "translate3d(-50%, -50%, 0) scale(0.4) rotate(0deg)", opacity: 0.95 },
+          { transform: `translate3d(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px), 0) scale(${kind === "mist" ? 1.8 : 1.05}) rotate(${rot.toFixed(0)}deg)`, opacity: 0 },
+        ],
+        { duration: dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+      );
+      anim.finished.then(() => p.remove()).catch(() => p.remove());
+    } else {
+      setTimeout(() => p.remove(), 400);
+    }
+  }
+}
+
+function applyThemeTokensNow(item, { persist = true, silent = false } = {}) {
   const root = document.documentElement;
   const isDark = Boolean(item.isDark);
   const canvas = item.hexCanvas || (isDark ? "#0d0c0b" : "#fbf7f0");
   const surface = item.hexSurface || (isDark ? "#161412" : "#f2e9da");
+  const accent = item.hexAccent || "#c86418";
   const elevated = isDark
     ? `color-mix(in srgb, ${surface} 84%, #ffffff 16%)`
     : `color-mix(in srgb, ${canvas} 55%, #ffffff 45%)`;
@@ -699,48 +842,155 @@ function applyFullWebTheme(item, { persist = true, silent = false } = {}) {
     ? `color-mix(in srgb, ${surface} 80%, transparent)`
     : `color-mix(in srgb, ${canvas} 82%, transparent)`;
 
+  // WCAG AA computed foreground on accent (strict >= 4.5:1 across all 20 themes) & readable accent-ink on canvas
+  const whiteCR = contrastRatioHex(accent, "#ffffff");
+  const darkCR = contrastRatioHex(accent, "#0a0806");
+  const accentFg = darkCR >= whiteCR ? "#0a0806" : "#ffffff";
+  const accentInk = ensureAccessibleAccentInk(accent, canvas, isDark);
+
   customThemePreviewActive = true;
   activeWebThemeId = item.id;
 
-  root.style.setProperty("--accent", item.hexAccent);
+  root.style.setProperty("--accent", accent);
+  root.style.setProperty("--accent-fg", accentFg);
+  root.style.setProperty("--accent-ink", accentInk);
   root.style.setProperty("--canvas", canvas);
   root.style.setProperty("--surface", surface);
   root.style.setProperty("--elevated", elevated);
   root.style.setProperty("--glass", glass);
   root.style.setProperty("--text", isDark ? "#f5f0e8" : "#221912");
-  root.style.setProperty("--text-muted", isDark ? "#b2a79a" : "#645243");
-  root.style.setProperty("--border", isDark ? "rgb(245 240 232 / 0.13)" : "rgb(34 25 18 / 0.12)");
-  root.style.setProperty("--border-strong", isDark ? "rgb(245 240 232 / 0.24)" : "rgb(34 25 18 / 0.22)");
-  root.style.setProperty("--scroll-orb-a", item.hexAccent);
-  root.style.setProperty("--scroll-orb-b", item.hexAccent);
+  root.style.setProperty("--text-muted", isDark ? "#c0b4a6" : "#5a493b");
+  root.style.setProperty("--border", isDark ? "rgb(245 240 232 / 0.14)" : "rgb(34 25 18 / 0.12)");
+  root.style.setProperty("--border-strong", isDark ? "rgb(245 240 232 / 0.25)" : "rgb(34 25 18 / 0.22)");
+  root.style.setProperty("--scroll-orb-a", accent);
+  root.style.setProperty("--scroll-orb-b", accent);
+  root.style.setProperty("--hb-ridge-far", isDark ? `color-mix(in srgb, ${surface} 70%, ${accent} 30%)` : "#8d6852");
+  root.style.setProperty("--hb-ridge-mid", isDark ? surface : "#5c3f2e");
+  root.style.setProperty("--hb-edelweiss", isDark ? "#e5d7c4" : "#3b281c");
+  root.style.setProperty("--map-land-top", isDark ? `color-mix(in srgb, ${surface} 78%, #ffffff 22%)` : "#e5d4ba");
+  root.style.setProperty("--map-land-bot", isDark ? surface : "#d4bc9c");
 
   setColorScheme(isDark ? "dark" : "light", false);
   if (item.backdrop) setScenicBackdropImage(item.backdrop);
+  if (item.mascot) syncHeroMascotBadge(item.displayName, item.greeting, item.mascot);
+  if (heroRegionTag && item.region) heroRegionTag.textContent = `${item.displayName} · ${item.region}`;
+  if (heroGreeting && item.greeting) heroGreeting.textContent = `“${item.greeting}”`;
+
   resetAccentBtn.hidden = item.id === "builtin_bromo";
 
   if (persist) saveWebThemePrefs({ themeId: item.id });
   renderWebThemePickerGrid();
+  if (typeof syncMapActiveHighlight === "function") syncMapActiveHighlight(item.id);
   if (!silent) {
-    showToast(`Tema & latar ${item.displayName} (${isDark ? "Gelap" : "Cerah"}) diterapkan!`);
+    showToast(
+      currentLang === "id"
+        ? `Tema ${item.displayName} (${isDark ? "Gelap" : "Cerah"}) diterapkan!`
+        : `Applied ${item.displayName} (${isDark ? "Dark" : "Light"}) theme!`,
+    );
   }
 }
 
-function resetWebThemeToDefault(silent = false) {
-  customThemePreviewActive = false;
-  activeWebThemeId = "builtin_bromo";
-  const root = document.documentElement;
-  for (const prop of CUSTOM_WEB_VARS) root.style.removeProperty(prop);
-  try {
-    const saved = localStorage.getItem("color-scheme");
-    metaScheme.content = saved ?? "light dark";
-  } catch {
-    metaScheme.content = "light dark";
+function applyFullWebTheme(item, { persist = true, silent = false, originX, originY, animate = true } = {}) {
+  if (!item) return;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const x = Number.isFinite(originX) && originX > 0 ? originX : window.innerWidth * 0.5;
+  const y = Number.isFinite(originY) && originY > 0 ? originY : window.innerHeight * 0.45;
+
+  if (!animate || reduced) {
+    applyThemeTokensNow(item, { persist, silent });
+    return;
   }
-  setScenicBackdropImage("assets/backdrops/builtin_tengger.jpg");
-  saveWebThemePrefs({ themeId: "" });
-  resetAccentBtn.hidden = true;
-  renderWebThemePickerGrid();
-  if (!silent) showToast("Tema & latar dikembalikan ke default Bromo Fajar.");
+
+  if (typeof document.startViewTransition === "function") {
+    const maxR = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    try {
+      const vt = document.startViewTransition(() => {
+        applyThemeTokensNow(item, { persist, silent });
+      });
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR.toFixed(1)}px at ${x}px ${y}px)`],
+            },
+            {
+              duration: 900,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        })
+        .catch(() => {});
+      spawnThemeParticles(item, x, y);
+      return;
+    } catch {
+      // Fall through to graceful fade fallback
+    }
+  }
+
+  document.documentElement.classList.add("is-theme-fade-fallback");
+  applyThemeTokensNow(item, { persist, silent });
+  spawnThemeParticles(item, x, y);
+  setTimeout(() => document.documentElement.classList.remove("is-theme-fade-fallback"), 520);
+}
+
+function resetWebThemeToDefault(silent = false, origin = {}) {
+  const bromo = allThemes.find((t) => t.id === "builtin_bromo");
+  const doReset = () => {
+    customThemePreviewActive = false;
+    activeWebThemeId = "builtin_bromo";
+    const root = document.documentElement;
+    for (const prop of CUSTOM_WEB_VARS) root.style.removeProperty(prop);
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      metaScheme.content = saved ?? "light dark";
+    } catch {
+      metaScheme.content = "light dark";
+    }
+    setScenicBackdropImage("assets/backdrops/builtin_tengger.jpg");
+    syncHeroMascotBadge(
+      bromo?.displayName || "Bromo Fajar",
+      bromo?.greeting || "Rahayu! Selamat datang di Kaldera Nusantara.",
+      bromo?.mascot || "assets/mascots/builtin_tengger.png",
+    );
+    if (heroRegionTag) heroRegionTag.textContent = HERO_FRAMES[0].tag;
+    if (heroGreeting) heroGreeting.textContent = HERO_FRAMES[0].greeting;
+    saveWebThemePrefs({ themeId: "" });
+    resetAccentBtn.hidden = true;
+    renderWebThemePickerGrid();
+    if (typeof syncMapActiveHighlight === "function") syncMapActiveHighlight("builtin_bromo");
+    if (!silent) {
+      showToast(
+        currentLang === "id"
+          ? "Kembali ke tema default Bromo Fajar."
+          : "Restored default Bromo Fajar theme.",
+      );
+    }
+  };
+
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const x = Number.isFinite(origin.originX) && origin.originX > 0 ? origin.originX : window.innerWidth * 0.5;
+  const y = Number.isFinite(origin.originY) && origin.originY > 0 ? origin.originY : window.innerHeight * 0.85;
+  if (!reduced && typeof document.startViewTransition === "function") {
+    const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    try {
+      const vt = document.startViewTransition(doReset);
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR.toFixed(1)}px at ${x}px ${y}px)`] },
+            { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        })
+        .catch(() => {});
+      if (bromo) spawnThemeParticles(bromo, x, y);
+      return;
+    } catch {}
+  }
+  doReset();
 }
 
 function renderWebThemePickerGrid() {
@@ -759,7 +1009,10 @@ function renderWebThemePickerGrid() {
         <small>${item.isDark ? "☾ Gelap" : "☀ Cerah"}</small>
       </span>
     `;
-    btn.addEventListener("click", () => applyFullWebTheme(item, { persist: true }));
+    btn.addEventListener("click", (e) => {
+      if (webThemeSettingsModal?.open) webThemeSettingsModal.close();
+      applyFullWebTheme(item, { persist: true, originX: e.clientX, originY: e.clientY });
+    });
     frag.appendChild(btn);
   }
   grid.appendChild(frag);
@@ -980,13 +1233,16 @@ function openThemeModal(item) {
   modal.showModal();
 }
 
-document.getElementById("modalApplyAccentBtn").addEventListener("click", () => {
+document.getElementById("modalApplyAccentBtn").addEventListener("click", (e) => {
   if (!activeModalItem) return;
-  applyFullWebTheme(activeModalItem, { persist: true });
+  const x = e.clientX;
+  const y = e.clientY;
+  if (modal?.open) modal.close();
+  applyFullWebTheme(activeModalItem, { persist: true, originX: x, originY: y });
 });
 
-resetAccentBtn.addEventListener("click", () => {
-  resetWebThemeToDefault(false);
+resetAccentBtn.addEventListener("click", (e) => {
+  resetWebThemeToDefault(false, { originX: e.clientX, originY: e.clientY });
 });
 
 // Pengaturan Tema & Latar Web Controls (❖ in top header)
@@ -995,7 +1251,10 @@ document.getElementById("webThemeSettingsBtn")?.addEventListener("click", () => 
   syncScenicControlsUI();
   if (webThemeSettingsModal && !webThemeSettingsModal.open) webThemeSettingsModal.showModal();
 });
-document.getElementById("tsResetBtn")?.addEventListener("click", () => resetWebThemeToDefault(false));
+document.getElementById("tsResetBtn")?.addEventListener("click", (e) => {
+  if (webThemeSettingsModal?.open) webThemeSettingsModal.close();
+  resetWebThemeToDefault(false, { originX: e.clientX, originY: e.clientY });
+});
 webScenicToggle?.addEventListener("change", (e) => {
   const prefs = saveWebThemePrefs({ scenicEnabled: e.target.checked });
   syncScenicControlsUI(prefs);
@@ -1146,6 +1405,7 @@ function buildMarqueeCard(item, isClone = false) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "marquee-card";
+  btn.dataset.themeId = item.id;
   btn.style.setProperty("--mq-accent", item.hexAccent);
   if (isClone) {
     btn.dataset.clone = "1";
@@ -1153,10 +1413,12 @@ function buildMarqueeCard(item, isClone = false) {
     btn.setAttribute("aria-hidden", "true");
   }
   btn.innerHTML = `
-    <img class="marquee-card-bg" src="${item.backdrop}" alt="" loading="lazy" decoding="async" width="178" height="248">
-    <div class="marquee-card-scrim" aria-hidden="true"></div>
+    <div class="marquee-card-frame" aria-hidden="true">
+      <img class="marquee-card-bg" src="${item.backdrop}" alt="" loading="lazy" decoding="async" width="178" height="248">
+      <div class="marquee-card-scrim"></div>
+      <div class="card-liquid-glare"></div>
+    </div>
     <img class="marquee-card-mascot" src="${item.mascot}" alt="${isClone ? "" : item.displayName}" loading="lazy" decoding="async" width="160" height="160">
-    <div class="card-liquid-glare" aria-hidden="true"></div>
     <div class="marquee-card-top">
       <span class="marquee-dot" aria-hidden="true"></span>
       <span class="marquee-tag">${item.kind === "builtin" ? "Resmi" : ".kplug"}</span>
@@ -1166,7 +1428,13 @@ function buildMarqueeCard(item, isClone = false) {
       <strong>${item.displayName}</strong>
     </div>
   `;
-  btn.addEventListener("click", () => openThemeModal(item));
+  btn.addEventListener("click", (e) => {
+    if (btn.closest(".marquee-row")?.dataset.wasDragged === "1") {
+      e.preventDefault();
+      return;
+    }
+    openThemeModal(item);
+  });
   return btn;
 }
 
@@ -1189,6 +1457,7 @@ function renderMarqueeWall() {
 
   fillTrack(trackA, rowA);
   fillTrack(trackB, rowB.length ? rowB : rowA);
+  initMarquee3DStage();
 }
 
 // Marquee Pause / Play Control
@@ -1598,15 +1867,757 @@ fetch("assets/catalog.json")
       badge.textContent = `MASTER PACK v1.2.0 · ${data.masterPack.sizeMb} MB · 15 TEMA SEKALIGUS`;
     }
     renderMarqueeWall();
+    initNusantaraMap();
     renderShowcase("builtin_bromo");
     renderCatalog();
     renderWebThemePickerGrid();
     const savedPrefs = loadWebThemePrefs();
     if (savedPrefs.themeId) {
       const savedTheme = allThemes.find((t) => t.id === savedPrefs.themeId);
-      if (savedTheme) applyFullWebTheme(savedTheme, { persist: false, silent: true });
+      if (savedTheme) applyFullWebTheme(savedTheme, { persist: false, silent: true, animate: false });
     }
   })
   .catch(() => {
     catalogGrid.innerHTML = "<p>Gagal memuat katalog tema.</p>";
   });
+
+// =========================================================================
+// 10. FITUR 4: HERO BROMO BERLAPIS (Sunrise 1.8s + Scroll & Mouse Parallax)
+// =========================================================================
+(function initHeroBromoParallax() {
+  const hero = document.getElementById("heroSection");
+  const layerWrap = document.getElementById("heroBromoLayers");
+  if (!hero || !layerWrap) return;
+
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const supportsCssScrollParallax =
+    typeof CSS !== "undefined" &&
+    CSS.supports?.("(animation-timeline: view()) and (animation-range: entry)");
+
+  if (!reduced) {
+    requestAnimationFrame(() => hero.classList.add("is-dawn-ready"));
+  } else {
+    hero.classList.add("is-dawn-ready");
+    return;
+  }
+
+  let heroInView = true;
+  if (typeof IntersectionObserver === "function") {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        heroInView = entries.some((e) => e.isIntersecting);
+      },
+      { threshold: 0 },
+    );
+    obs.observe(hero);
+  }
+
+  // Fallback JS scroll parallax for browsers without native CSS scroll-driven animations
+  if (!supportsCssScrollParallax) {
+    const layers = [...layerWrap.querySelectorAll(".hb-layer[data-depth]")];
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (!heroInView || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const rect = hero.getBoundingClientRect();
+        const prog = Math.max(-0.5, Math.min(1.5, -rect.top / Math.max(1, rect.height)));
+        for (const el of layers) {
+          const d = Number(el.dataset.depth || 0);
+          const dir = el.classList.contains("hb-edelweiss") ? -1 : 1;
+          el.style.setProperty("--hb-scroll-y", `${(prog * 90 * d * dir).toFixed(1)}px`);
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Gentle desktop mouse parallax (skipped on touch / mobile)
+  const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
+  if (finePointer) {
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let mouseRaf = 0;
+
+    const tickMouse = () => {
+      mouseRaf = 0;
+      if (!heroInView) return;
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      layerWrap.style.setProperty("--px-mouse-x", `${curX.toFixed(2)}px`);
+      layerWrap.style.setProperty("--px-mouse-y", `${curY.toFixed(2)}px`);
+      if (Math.abs(targetX - curX) > 0.08 || Math.abs(targetY - curY) > 0.08) {
+        mouseRaf = requestAnimationFrame(tickMouse);
+      }
+    };
+
+    hero.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!heroInView || e.pointerType !== "mouse") return;
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        targetX = nx * 16;
+        targetY = ny * 10;
+        if (!mouseRaf) mouseRaf = requestAnimationFrame(tickMouse);
+      },
+      { passive: true },
+    );
+
+    hero.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      if (!mouseRaf) mouseRaf = requestAnimationFrame(tickMouse);
+    });
+  }
+})();
+
+// =========================================================================
+// 11. FITUR 1: DINDING TEMA 3D (Semicircle Arc + Pop-Out + Drag Momentum)
+// =========================================================================
+let marquee3dCleanup = null;
+
+function initMarquee3DStage() {
+  if (typeof marquee3dCleanup === "function") {
+    marquee3dCleanup();
+    marquee3dCleanup = null;
+  }
+
+  const wall = document.getElementById("marqueeWall");
+  const trackA = document.getElementById("marqueeTrackA");
+  const trackB = document.getElementById("marqueeTrackB");
+  const mccRegion = document.getElementById("mccRegion");
+  const mccName = document.getElementById("mccName");
+  const mccGreeting = document.getElementById("mccGreeting");
+  if (!wall || !trackA || !trackB) return;
+
+  const themeMap = new Map(allThemes.map((t) => [t.id, t]));
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  const updateCenterCaption = (themeId) => {
+    const item = themeMap.get(themeId);
+    if (!item) return;
+    if (mccRegion) mccRegion.textContent = item.region;
+    if (mccName) mccName.textContent = item.displayName;
+    if (mccGreeting) mccGreeting.textContent = `“${item.greeting}”`;
+  };
+
+  if (allThemes[0]) updateCenterCaption(allThemes[0].id);
+  if (reduced) {
+    wall.classList.remove("is-3d-engine");
+    return;
+  }
+
+  wall.classList.add("is-3d-engine");
+
+  const rows = [
+    { rowEl: trackA.parentElement, trackEl: trackA, dir: -1, baseSpeed: 34, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
+    { rowEl: trackB.parentElement, trackEl: trackB, dir: 1, baseSpeed: 29, offset: 0, vel: 0, resumeAt: 0, dragging: false, lastX: 0, startX: 0 },
+  ];
+
+  // Start trackB halfway so scrolling right wraps cleanly immediately
+  requestAnimationFrame(() => {
+    const halfB = trackB.scrollWidth / 2;
+    if (halfB > 0) rows[1].offset = -halfB * 0.5;
+  });
+
+  let inView = false;
+  let rafId = 0;
+  let lastTs = 0;
+  let activeCaptionId = "";
+
+  const wrapOffset = (off, halfW) => {
+    if (halfW <= 0) return 0;
+    let x = off % halfW;
+    if (x > 0) x -= halfW;
+    return x;
+  };
+
+  const apply3DCurve = (rowState, isPrimaryRow) => {
+    const rowRect = rowState.rowEl.getBoundingClientRect();
+    const stageCenterX = rowRect.left + rowRect.width * 0.5;
+    const isMobile = window.innerWidth < 640;
+    const halfSpan = Math.max(180, rowRect.width * (isMobile ? 0.56 : 0.48));
+    const cards = rowState.trackEl.children;
+
+    let closestDist = Infinity;
+    let closestCard = null;
+
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const r = card.getBoundingClientRect();
+      if (r.right < rowRect.left - 180 || r.left > rowRect.right + 180) {
+        if (card.classList.contains("is-center-focus")) card.classList.remove("is-center-focus");
+        continue;
+      }
+      const cx = r.left + r.width * 0.5;
+      const d = Math.max(-1.45, Math.min(1.45, (cx - stageCenterX) / halfSpan));
+      const absD = Math.abs(d);
+      const centerWeight = Math.max(0, 1 - absD * 1.15);
+
+      const rotY = (-d * (isMobile ? 16 : 32)).toFixed(2);
+      const z = (-(d * d) * (isMobile ? 48 : 118) + centerWeight * 22).toFixed(1);
+      const y = ((d * d) * (isMobile ? 8 : 16) - centerWeight * 6).toFixed(1);
+      const scale = (0.86 + centerWeight * 0.29).toFixed(3); // Peaks at 1.15x in center
+      const opacity = (0.46 + centerWeight * 0.54).toFixed(3);
+      const bright = (0.76 + centerWeight * 0.30).toFixed(3);
+      const popY = (-centerWeight * (isMobile ? 18 : 26)).toFixed(1);
+      const mascotScale = (0.96 + centerWeight * 0.16).toFixed(3);
+      const bgPx = (d * 14).toFixed(1);
+
+      card.style.setProperty("--arc-ry", `${rotY}deg`);
+      card.style.setProperty("--arc-z", `${z}px`);
+      card.style.setProperty("--arc-y", `${y}px`);
+      card.style.setProperty("--arc-scale", scale);
+      card.style.setProperty("--arc-opacity", opacity);
+      card.style.setProperty("--arc-bright", bright);
+      card.style.setProperty("--arc-pop-y", `${popY}px`);
+      card.style.setProperty("--arc-mascot-scale", mascotScale);
+      card.style.setProperty("--arc-bg-px", `${bgPx}px`);
+
+      const isFocus = absD < 0.26;
+      card.classList.toggle("is-center-focus", isFocus);
+      if (absD < closestDist) {
+        closestDist = absD;
+        closestCard = card;
+      }
+    }
+
+    if (isPrimaryRow && closestCard && closestCard.dataset.themeId !== activeCaptionId) {
+      activeCaptionId = closestCard.dataset.themeId;
+      updateCenterCaption(activeCaptionId);
+    }
+  };
+
+  const step = (ts) => {
+    rafId = 0;
+    if (!inView) return;
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const globallyPaused = wall.classList.contains("is-paused");
+
+    rows.forEach((r, idx) => {
+      const halfW = r.trackEl.scrollWidth / 2;
+      if (halfW > 0) {
+        if (!r.dragging) {
+          if (Math.abs(r.vel) > 1.5) {
+            r.offset += r.vel * dt;
+            r.vel *= Math.pow(0.06, dt); // Smooth momentum friction
+          } else {
+            r.vel = 0;
+            if (!globallyPaused && ts >= r.resumeAt && !r.rowEl.matches(":hover")) {
+              r.offset += r.dir * r.baseSpeed * dt;
+            }
+          }
+        }
+        r.offset = wrapOffset(r.offset, halfW);
+        r.trackEl.style.transform = `translate3d(${r.offset.toFixed(1)}px, 0, 0)`;
+      }
+      apply3DCurve(r, idx === 0);
+    });
+
+    rafId = requestAnimationFrame(step);
+  };
+
+  const listeners = [];
+  rows.forEach((r) => {
+    const onDown = (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      r.dragging = true;
+      r.startX = e.clientX;
+      r.lastX = e.clientX;
+      r.vel = 0;
+      r.rowEl.dataset.wasDragged = "0";
+      r.rowEl.classList.add("is-dragging");
+      try { r.rowEl.setPointerCapture(e.pointerId); } catch {}
+    };
+    const onMove = (e) => {
+      if (!r.dragging) return;
+      const dx = e.clientX - r.lastX;
+      r.lastX = e.clientX;
+      if (Math.abs(e.clientX - r.startX) > 8) r.rowEl.dataset.wasDragged = "1";
+      r.offset += dx;
+      r.vel = dx * 48;
+    };
+    const onUp = () => {
+      if (!r.dragging) return;
+      r.dragging = false;
+      r.rowEl.classList.remove("is-dragging");
+      r.resumeAt = performance.now() + 3000; // Resume auto-flow after 3 seconds
+      setTimeout(() => { r.rowEl.dataset.wasDragged = "0"; }, 60);
+    };
+    r.rowEl.addEventListener("pointerdown", onDown);
+    r.rowEl.addEventListener("pointermove", onMove);
+    r.rowEl.addEventListener("pointerup", onUp);
+    r.rowEl.addEventListener("pointercancel", onUp);
+    listeners.push(() => {
+      r.rowEl.removeEventListener("pointerdown", onDown);
+      r.rowEl.removeEventListener("pointermove", onMove);
+      r.rowEl.removeEventListener("pointerup", onUp);
+      r.rowEl.removeEventListener("pointercancel", onUp);
+    });
+  });
+
+  let obs = null;
+  if (typeof IntersectionObserver === "function") {
+    obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible && !inView) {
+          inView = true;
+          lastTs = 0;
+          if (!rafId) rafId = requestAnimationFrame(step);
+        } else if (!visible) {
+          inView = false;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    obs.observe(wall);
+  } else {
+    inView = true;
+    rafId = requestAnimationFrame(step);
+  }
+
+  marquee3dCleanup = () => {
+    inView = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    obs?.disconnect();
+    listeners.forEach((fn) => fn());
+  };
+}
+
+// =========================================================================
+// 12. FITUR 2: PETA NUSANTARA HIDUP (Natural Earth SVG + Clusters + Sheet)
+// =========================================================================
+const NUSANTARA_COORDS = {
+  builtin_bromo: [-7.94, 112.95],
+  builtin_toba: [2.68, 98.87],
+  builtin_jogja: [-7.80, 110.37],
+  builtin_pekalongan: [-6.89, 109.67],
+  builtin_ubud: [-8.51, 115.26],
+  nusantara_aceh_serambi_emas: [5.55, 95.32],
+  nusantara_batak_danau_toba: [2.61, 98.70],
+  nusantara_minangkabau_ranah_minang: [-0.95, 100.35],
+  nusantara_melayu_sriwijaya: [-2.99, 104.76],
+  nusantara_betawi_batavia: [-6.18, 106.83],
+  nusantara_sunda_parahyangan: [-6.91, 107.61],
+  nusantara_jawa_borobudur: [-7.61, 110.20],
+  nusantara_bali_pura_dewata: [-8.28, 115.17],
+  nusantara_dayak_borneo: [-1.68, 113.38],
+  nusantara_bugis_makassar_pinisi: [-5.15, 119.43],
+  nusantara_toraja_awan: [-3.05, 119.85],
+  nusantara_minahasa_bunaken: [1.62, 124.76],
+  nusantara_sasak_ntt_komodo: [-8.77, 120.28],
+  nusantara_papua_cenderawasih: [-0.23, 130.52],
+  nusantara_madura_suramadu: [-7.18, 112.78],
+};
+
+const MAP_CLUSTERS = [
+  { id: "cluster_toba", label: "Sumatera Utara", members: ["builtin_toba", "nusantara_batak_danau_toba"] },
+  { id: "cluster_jateng", label: "Jawa Tengah & DIY", members: ["builtin_jogja", "builtin_pekalongan", "nusantara_jawa_borobudur"] },
+  { id: "cluster_jatim", label: "Jawa Timur & Madura", members: ["builtin_bromo", "nusantara_madura_suramadu"] },
+  { id: "cluster_bali", label: "Bali", members: ["builtin_ubud", "nusantara_bali_pura_dewata"] },
+];
+
+function projectLatLonToSvg(lat, lon) {
+  const x = ((lon - 94.5) / (141.5 - 94.5)) * 1000;
+  const y = ((6.5 - lat) / (6.5 - -11.5)) * 390;
+  return { x, y };
+}
+
+let syncMapActiveHighlight = null;
+
+function initNusantaraMap() {
+  const markersLayer = document.getElementById("mapMarkersLayer");
+  const trailPath = document.getElementById("mapTrailPath");
+  const mascotPop = document.getElementById("mapMascotPop");
+  const mascotPopImg = document.getElementById("mapMascotPopImg");
+  const detailCard = document.getElementById("mapDetailCard");
+  const chipsWrap = document.getElementById("mapRegionChips");
+  const mapStage = document.getElementById("nusantaraMapStage");
+  const mapViewport = document.getElementById("nusantaraMapViewport");
+  if (!markersLayer || !allThemes.length) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const themeById = new Map(allThemes.map((t) => [t.id, t]));
+  const clusteredIds = new Set(MAP_CLUSTERS.flatMap((c) => c.members));
+
+  let openClusterId = null;
+  let selectedThemeId = "builtin_bromo";
+  let prevPoint = projectLatLonToSvg(...NUSANTARA_COORDS.builtin_bromo);
+
+  const svgEl = (tag, attrs = {}) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  };
+
+  const getFanCoords = (center, count, idx) => {
+    const radius = count === 2 ? 24 : 28;
+    const startAngle = count === 2 ? -Math.PI * 0.72 : -Math.PI * 0.88;
+    const spread = count === 2 ? Math.PI * 0.78 : Math.PI * 0.92;
+    const ang = count === 1 ? -Math.PI / 2 : startAngle + (spread * idx) / (count - 1);
+    return {
+      x: center.x + Math.cos(ang) * radius,
+      y: center.y + Math.sin(ang) * radius,
+    };
+  };
+
+  const drawJourneyTrail = (fromPt, toPt) => {
+    if (!trailPath || !fromPt || !toPt) return;
+    const dx = toPt.x - fromPt.x;
+    const dy = toPt.y - fromPt.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 4) return;
+    const mx = (fromPt.x + toPt.x) * 0.5;
+    const my = (fromPt.y + toPt.y) * 0.5 - Math.min(72, dist * 0.24);
+    trailPath.setAttribute("d", `M ${fromPt.x.toFixed(1)} ${fromPt.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${toPt.x.toFixed(1)} ${toPt.y.toFixed(1)}`);
+
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && typeof trailPath.getTotalLength === "function" && typeof trailPath.animate === "function") {
+      const len = trailPath.getTotalLength();
+      trailPath.style.strokeDasharray = `${len.toFixed(1)}`;
+      trailPath.animate(
+        [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+        { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+      );
+    } else {
+      trailPath.style.strokeDasharray = "6 5";
+      trailPath.style.strokeDashoffset = "0";
+    }
+  };
+
+  const triggerMascotSpringPop = (item, pt) => {
+    if (!mascotPop || !mascotPopImg || !item?.mascot) return;
+    mascotPopImg.src = item.mascot;
+    mascotPopImg.alt = item.displayName;
+    mascotPop.style.left = `${(pt.x / 1000) * 100}%`;
+    mascotPop.style.top = `${(pt.y / 390) * 100}%`;
+    mascotPop.hidden = false;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && typeof mascotPop.animate === "function") {
+      mascotPop.animate(
+        [
+          { transform: "translate3d(0, 28px, 0) scale(0.25)", opacity: 0 },
+          { transform: "translate3d(0, -10px, 0) scale(1.12)", opacity: 1, offset: 0.62 },
+          { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1 },
+        ],
+        { duration: 640, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "forwards" },
+      );
+    }
+  };
+
+  const populateDetailCard = (item, openMobileSheet = false) => {
+    if (!item || !detailCard) return;
+    document.getElementById("mapDetailBackdrop").src = item.backdrop;
+    const mImg = document.getElementById("mapDetailMascot");
+    mImg.src = item.mascot;
+    mImg.alt = item.displayName;
+    document.getElementById("mapDetailMode").textContent = item.isDark ? "☾ Gelap" : "☀ Cerah";
+    document.getElementById("mapDetailRegion").textContent = item.region;
+    document.getElementById("mapDetailTitle").textContent = item.displayName;
+    document.getElementById("mapDetailGreeting").textContent = `“${item.greeting}”`;
+    document.getElementById("mapDetailAttire").textContent = item.traditionalAttire || "—";
+    document.getElementById("mapDetailIcons").textContent = item.culturalIcons || "—";
+    detailCard.dataset.themeId = item.id;
+    if (openMobileSheet && window.innerWidth < 768) {
+      detailCard.classList.add("is-sheet-open");
+    }
+  };
+
+  const selectMapTheme = (themeId, { fromPoint, openSheet = true, drawTrail = true, popMascot = true } = {}) => {
+    const item = themeById.get(themeId);
+    if (!item) return;
+    const coords = NUSANTARA_COORDS[themeId];
+    const targetPt = fromPoint || (coords ? projectLatLonToSvg(coords[0], coords[1]) : null);
+
+    selectedThemeId = themeId;
+    if (drawTrail && prevPoint && targetPt) {
+      drawJourneyTrail(prevPoint, targetPt);
+    }
+    if (targetPt) {
+      prevPoint = targetPt;
+      if (popMascot) triggerMascotSpringPop(item, targetPt);
+    }
+    populateDetailCard(item, openSheet);
+    renderMarkers();
+    renderChipsActive();
+  };
+
+  const renderMarkers = () => {
+    markersLayer.innerHTML = "";
+
+    // 1. Standalone markers (not in any cluster)
+    for (const item of allThemes) {
+      if (clusteredIds.has(item.id)) continue;
+      const coords = NUSANTARA_COORDS[item.id];
+      if (!coords) continue;
+      const pt = projectLatLonToSvg(coords[0], coords[1]);
+      const isSelected = item.id === selectedThemeId;
+
+      const g = svgEl("g", {
+        class: `map-marker-group${isSelected ? " is-selected" : ""}`,
+        tabindex: "0",
+        role: "button",
+        "aria-label": `${item.displayName}, ${item.region}`,
+      });
+      g.style.setProperty("--pin-color", item.hexAccent);
+      g.appendChild(svgEl("circle", { class: "map-marker-pulse", cx: pt.x, cy: pt.y, r: 7.5 }));
+      g.appendChild(svgEl("circle", { class: "map-marker-dot", cx: pt.x, cy: pt.y, r: isSelected ? 7.2 : 5.8, filter: "url(#mapPinGlow)" }));
+
+      const shortName = item.displayName.split(" ")[0];
+      const lbl = svgEl("text", { class: "map-marker-label", x: pt.x, y: pt.y - 10, "text-anchor": "middle" });
+      lbl.textContent = shortName;
+      g.appendChild(lbl);
+
+      const activate = () => {
+        openClusterId = null;
+        selectMapTheme(item.id, { fromPoint: pt, openSheet: true });
+      };
+      g.addEventListener("click", (e) => { e.stopPropagation(); activate(); });
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+      });
+      markersLayer.appendChild(g);
+    }
+
+    // 2. Smart Regional Clusters (numbered marker -> radial fan-out!)
+    for (const cluster of MAP_CLUSTERS) {
+      const memberItems = cluster.members.map((id) => themeById.get(id)).filter(Boolean);
+      if (!memberItems.length) continue;
+      const avgLat = cluster.members.reduce((s, id) => s + NUSANTARA_COORDS[id][0], 0) / cluster.members.length;
+      const avgLon = cluster.members.reduce((s, id) => s + NUSANTARA_COORDS[id][1], 0) / cluster.members.length;
+      const center = projectLatLonToSvg(avgLat, avgLon);
+      const isOpen = openClusterId === cluster.id;
+
+      if (isOpen) {
+        memberItems.forEach((mItem, idx) => {
+          const fanPt = getFanCoords(center, memberItems.length, idx);
+          markersLayer.appendChild(svgEl("line", {
+            class: "map-fan-spoke",
+            x1: center.x, y1: center.y, x2: fanPt.x, y2: fanPt.y,
+          }));
+          const mg = svgEl("g", {
+            class: `map-marker-group${mItem.id === selectedThemeId ? " is-selected" : ""}`,
+            tabindex: "0",
+            role: "button",
+            "aria-label": `${mItem.displayName}, ${mItem.region}`,
+          });
+          mg.style.setProperty("--pin-color", mItem.hexAccent);
+          mg.appendChild(svgEl("circle", { class: "map-marker-dot", cx: fanPt.x, cy: fanPt.y, r: 6.8 }));
+          const lbl = svgEl("text", { class: "map-marker-label", x: fanPt.x, y: fanPt.y - 10, "text-anchor": "middle" });
+          lbl.textContent = mItem.displayName;
+          mg.appendChild(lbl);
+
+          const pickMember = () => selectMapTheme(mItem.id, { fromPoint: fanPt, openSheet: true });
+          mg.addEventListener("click", (e) => { e.stopPropagation(); pickMember(); });
+          mg.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickMember(); }
+          });
+          markersLayer.appendChild(mg);
+        });
+      }
+
+      const cg = svgEl("g", {
+        class: `map-marker-group${memberItems.some((m) => m.id === selectedThemeId) ? " is-selected" : ""}`,
+        tabindex: "0",
+        role: "button",
+        "aria-expanded": String(isOpen),
+        "aria-label": `${cluster.label} (${memberItems.length} tema)`,
+      });
+      cg.appendChild(svgEl("circle", { class: "map-marker-pulse", cx: center.x, cy: center.y, r: 10.5 }));
+      cg.appendChild(svgEl("circle", { class: "map-cluster-badge", cx: center.x, cy: center.y, r: 10.2 }));
+      const cnt = svgEl("text", { class: "map-cluster-count", x: center.x, y: center.y });
+      cnt.textContent = String(memberItems.length);
+      cg.appendChild(cnt);
+
+      const toggleCluster = () => {
+        openClusterId = isOpen ? null : cluster.id;
+        renderMarkers();
+      };
+      cg.addEventListener("click", (e) => { e.stopPropagation(); toggleCluster(); });
+      cg.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCluster(); }
+      });
+      markersLayer.appendChild(cg);
+    }
+  };
+
+  // Build 20 regional quick chips
+  const renderChips = () => {
+    if (!chipsWrap) return;
+    chipsWrap.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    for (const item of allThemes) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "map-chip" + (item.id === selectedThemeId ? " is-active" : "");
+      chip.dataset.mapChip = item.id;
+      chip.setAttribute("role", "tab");
+      chip.setAttribute("aria-selected", String(item.id === selectedThemeId));
+      chip.innerHTML = `<span class="map-chip-dot" style="background:${item.hexAccent}" aria-hidden="true"></span><span>${item.displayName}</span>`;
+      chip.addEventListener("click", () => {
+        const hostCluster = MAP_CLUSTERS.find((c) => c.members.includes(item.id));
+        openClusterId = hostCluster ? hostCluster.id : null;
+        selectMapTheme(item.id, { openSheet: true });
+      });
+      frag.appendChild(chip);
+    }
+    chipsWrap.appendChild(frag);
+  };
+
+  const renderChipsActive = () => {
+    if (!chipsWrap) return;
+    chipsWrap.querySelectorAll(".map-chip").forEach((c) => {
+      const act = c.dataset.mapChip === selectedThemeId;
+      c.classList.toggle("is-active", act);
+      c.setAttribute("aria-selected", String(act));
+    });
+  };
+
+  // Action buttons inside map detail card
+  document.getElementById("mapTryThemeBtn")?.addEventListener("click", (e) => {
+    const item = themeById.get(selectedThemeId);
+    if (!item) return;
+    detailCard?.classList.remove("is-sheet-open");
+    applyFullWebTheme(item, { persist: true, originX: e.clientX, originY: e.clientY });
+  });
+
+  document.getElementById("mapViewShotsBtn")?.addEventListener("click", () => {
+    const item = themeById.get(selectedThemeId);
+    if (!item) return;
+    detailCard?.classList.remove("is-sheet-open");
+    if (item.screenshots?.length) {
+      openLightbox(item.displayName, item.screenshots, 0);
+    } else {
+      openThemeModal(item);
+    }
+  });
+
+  document.getElementById("mapDetailCloseBtn")?.addEventListener("click", () => {
+    detailCard?.classList.remove("is-sheet-open");
+  });
+
+  // Pan & Zoom Controls on #nusantaraMapStage
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  const applyTransform = () => {
+    if (!mapViewport) return;
+    const maxPanX = (zoom - 1) * 260;
+    const maxPanY = (zoom - 1) * 130;
+    panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+    panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    mapViewport.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(2)})`;
+  };
+
+  document.getElementById("mapZoomIn")?.addEventListener("click", () => {
+    zoom = Math.min(2.6, zoom + 0.35);
+    applyTransform();
+  });
+  document.getElementById("mapZoomOut")?.addEventListener("click", () => {
+    zoom = Math.max(1, zoom - 0.35);
+    applyTransform();
+  });
+  document.getElementById("mapZoomReset")?.addEventListener("click", () => {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    openClusterId = null;
+    applyTransform();
+    renderMarkers();
+  });
+
+  if (mapStage) {
+    let panning = false;
+    let sx = 0;
+    let sy = 0;
+    let origPanX = 0;
+    let origPanY = 0;
+    const activePointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+
+    mapStage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".map-marker-group")) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartZoom = zoom;
+        panning = false;
+      } else if (activePointers.size === 1) {
+        panning = true;
+        sx = e.clientX;
+        sy = e.clientY;
+        origPanX = panX;
+        origPanY = panY;
+        mapStage.classList.add("is-panning");
+      }
+      try { mapStage.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    mapStage.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        zoom = Math.max(1, Math.min(2.6, pinchStartZoom * (dist / pinchStartDist)));
+        applyTransform();
+      } else if (panning && zoom > 1) {
+        panX = origPanX + (e.clientX - sx);
+        panY = origPanY + (e.clientY - sy);
+        applyTransform();
+      }
+    });
+
+    const endPan = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStartDist = 0;
+      if (activePointers.size === 0) {
+        panning = false;
+        mapStage.classList.remove("is-panning");
+      }
+    };
+    mapStage.addEventListener("pointerup", endPan);
+    mapStage.addEventListener("pointercancel", endPan);
+
+    mapStage.addEventListener("click", (e) => {
+      if (!e.target.closest(".map-marker-group") && openClusterId) {
+        openClusterId = null;
+        renderMarkers();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (openClusterId) {
+        openClusterId = null;
+        renderMarkers();
+      }
+      detailCard?.classList.remove("is-sheet-open");
+    }
+  });
+
+  syncMapActiveHighlight = (themeId) => {
+    if (!themeById.has(themeId)) return;
+    selectedThemeId = themeId;
+    populateDetailCard(themeById.get(themeId), false);
+    renderMarkers();
+    renderChipsActive();
+  };
+
+  renderChips();
+  selectMapTheme("builtin_bromo", { openSheet: false, drawTrail: false, popMascot: false });
+}

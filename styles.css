@@ -3608,3 +3608,1042 @@ body.has-floating-dock .site-footer {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   v4.0 REDESIGN SINEMATIK — FITUR 4, 1, 2, 3
+   Kaldera Nusantara (Editorial Warm Craft · 60fps Compositor · WCAG AA)
+   ========================================================================== */
+
+:root {
+  --accent-ink: light-dark(#9a470e, #f4a45e);
+  --hb-ridge-far: light-dark(#8d6852, #2b221c);
+  --hb-ridge-mid: light-dark(#5c3f2e, #1a1512);
+  --hb-edelweiss: light-dark(#3b281c, #d9c7b0);
+  --map-land-top: light-dark(#e5d4ba, #2c2620);
+  --map-land-bot: light-dark(#d4bc9c, #1f1a16);
+}
+
+/* Global accessible focus ring (never clipped) */
+:where(button, a, input, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--accent-ink, var(--accent));
+  outline-offset: 3px;
+}
+
+/* Ensure WCAG AA accessible text on accent surfaces & small accent labels */
+.section-kicker,
+.eyebrow-pill,
+.card-region,
+.editorial-kicker,
+.map-detail-region,
+.mcc-region {
+  color: var(--accent-ink, var(--accent));
+}
+
+.btn-primary,
+.dock-btn-primary,
+.stage-pill.is-active,
+.filter-chip.is-active,
+.seg-btn.is-active,
+.web-rail-btn.is-active {
+  color: var(--accent-fg);
+}
+
+/* --------------------------------------------------------------------------
+   FITUR 4: HERO BROMO BERLAPIS (Dawn Sunrise + Layered Parallax + Mascot)
+   -------------------------------------------------------------------------- */
+.hero.hero-layered {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.hero-bromo-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --px-mouse-x: 0px;
+  --px-mouse-y: 0px;
+}
+
+.hb-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+  transform: translate3d(
+    calc(var(--px-mouse-x, 0px) * var(--mx-mult, 0)),
+    calc(var(--hb-scroll-y, 0px) + var(--px-mouse-y, 0px) * var(--my-mult, 0)),
+    0
+  );
+}
+
+.hb-sky {
+  --mx-mult: -0.25;
+  --my-mult: -0.15;
+  background:
+    radial-gradient(ellipse 75% 58% at 72% 28%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 68%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 14%, var(--canvas)) 0%,
+      color-mix(in srgb, var(--surface) 74%, var(--canvas)) 54%,
+      var(--canvas) 100%
+    );
+}
+
+.hb-sun-wrap {
+  --mx-mult: -0.45;
+  --my-mult: -0.35;
+}
+
+.hb-sun {
+  position: absolute;
+  right: clamp(6%, 14vw, 22%);
+  top: clamp(10%, 16%, 22%);
+  width: clamp(110px, 16vw, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 247 224 / 0.92) 0%,
+    color-mix(in srgb, var(--accent) 46%, #ffd699) 48%,
+    transparent 74%
+  );
+  filter: blur(2px);
+  opacity: 0.78;
+}
+
+.hb-sun-halo {
+  position: absolute;
+  right: clamp(0%, 9vw, 16%);
+  top: clamp(2%, 9%, 16%);
+  width: clamp(220px, 34vw, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 24%, #ffcf87) 0%,
+    transparent 70%
+  );
+  opacity: 0.56;
+}
+
+.hb-semeru {
+  --mx-mult: -0.7;
+  --my-mult: -0.35;
+  top: auto;
+  bottom: 8%;
+  height: clamp(180px, 34vw, 350px);
+}
+
+.hb-bromo {
+  --mx-mult: -1.1;
+  --my-mult: -0.5;
+  top: auto;
+  bottom: 0;
+  height: clamp(160px, 30vw, 310px);
+}
+
+.hb-mist {
+  top: auto;
+  height: clamp(100px, 18vw, 190px);
+  background:
+    radial-gradient(ellipse 46% 62% at 22% 58%, color-mix(in srgb, var(--canvas) 82%, #ffffff) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 66% at 68% 48%, color-mix(in srgb, var(--canvas) 76%, #ffffff) 0%, transparent 74%),
+    radial-gradient(ellipse 42% 58% at 92% 64%, color-mix(in srgb, var(--canvas) 80%, #ffffff) 0%, transparent 72%);
+  opacity: 0.68;
+}
+
+.hb-mist-back {
+  --mx-mult: -0.9;
+  --my-mult: -0.25;
+  bottom: 13%;
+}
+
+.hb-mist-front {
+  --mx-mult: -1.45;
+  --my-mult: -0.45;
+  bottom: 2%;
+  opacity: 0.82;
+}
+
+.hb-edelweiss {
+  --mx-mult: -1.85;
+  --my-mult: -0.7;
+  top: auto;
+  bottom: -4px;
+  height: clamp(95px, 15vw, 165px);
+}
+
+/* Sunrise entrance (1.8s) + mist parting only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hbSunrise {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 74px, 0) scale(0.84);
+    }
+    100% {
+      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes hbHaloBloom {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 56px, 0) scale(0.75);
+    }
+    100% {
+      opacity: 0.56;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes hbMistPartLeft {
+    0% {
+      opacity: 0.96;
+      transform: translate3d(18px, 10px, 0);
+    }
+    100% {
+      opacity: 0.68;
+      transform: translate3d(-12px, 0, 0);
+    }
+  }
+
+  @keyframes hbMistPartRight {
+    0% {
+      opacity: 0.98;
+      transform: translate3d(-20px, 12px, 0);
+    }
+    100% {
+      opacity: 0.82;
+      transform: translate3d(14px, 0, 0);
+    }
+  }
+
+  .hero-layered.is-dawn-ready .hb-sun {
+    animation: hbSunrise 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-layered.is-dawn-ready .hb-sun-halo {
+    animation: hbHaloBloom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-layered.is-dawn-ready .hb-mist-back {
+    animation: hbMistPartLeft 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-layered.is-dawn-ready .hb-mist-front {
+    animation: hbMistPartRight 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Native CSS Scroll-Driven Parallax where supported */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes hbScrollParallax {
+      from { translate: 0 0; }
+      to { translate: 0 var(--hb-scroll-travel, 48px); }
+    }
+
+    .hero-layered {
+      view-timeline: --hero-bromo block;
+    }
+
+    .hb-sun-wrap { --hb-scroll-travel: 54px; }
+    .hb-semeru { --hb-scroll-travel: 42px; }
+    .hb-mist-back { --hb-scroll-travel: 28px; }
+    .hb-bromo { --hb-scroll-travel: 22px; }
+    .hb-mist-front { --hb-scroll-travel: 14px; }
+    .hb-edelweiss { --hb-scroll-travel: -18px; }
+
+    .hb-layer:not(.hb-sky) {
+      animation: hbScrollParallax linear both;
+      animation-timeline: --hero-bromo;
+      animation-range: exit-crossing 0% exit 100%;
+    }
+  }
+}
+
+.hero-layered .hero-grid {
+  position: relative;
+  z-index: 2;
+}
+
+/* Guaranteed crisp readability for Hero Copy & "Musik & Budaya Nusantara" */
+.hero-layered .hero-copy {
+  position: relative;
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 0.06);
+}
+
+.hero-layered .hero-title .title-accent {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--accent-ink, #9a470e) !important;
+  display: inline-block;
+  padding: 0.04em 0.18em 0.08em;
+  margin-top: 0.06em;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--elevated) 82%, transparent) !important;
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--canvas) 78%, transparent);
+}
+
+/* Hero Floating Mascot with Greeting Bubble */
+.hero-stage-wrap {
+  position: relative;
+}
+
+.hero-mascot-float {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.hero-mascot-bubble {
+  flex: 1;
+  background: color-mix(in srgb, var(--elevated) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border-strong));
+  border-radius: 16px 16px 4px 16px;
+  padding: 0.55rem 0.78rem;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.14);
+  font-size: 0.75rem;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.hero-mascot-bubble strong {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink, var(--accent));
+  margin-bottom: 0.14rem;
+}
+
+.hero-mascot-img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.34));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroMascotBob {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -7px, 0); }
+  }
+  .hero-mascot-img {
+    animation: heroMascotBob 3.8s ease-in-out infinite;
+  }
+}
+
+@media (min-width: 980px) {
+  .hero-mascot-float {
+    margin-bottom: 0.75rem;
+    max-width: 360px;
+  }
+  .hero-mascot-img {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FITUR 1: DINDING TEMA 3D (Curved Semicircle Stage + Pop-Out Center Mascot)
+   -------------------------------------------------------------------------- */
+.marquee-wall {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  gap: 0.35rem;
+  padding-top: 0.6rem;
+}
+
+.marquee-row {
+  overflow: visible;
+  overflow-x: clip;
+  padding: 2.35rem 0 1.25rem;
+  perspective: 1150px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.marquee-row.is-dragging {
+  cursor: grabbing;
+}
+
+/* JS rAF drives curved 3D stage smoothly with drag momentum; disable old CSS keyframes when JS active */
+.marquee-wall.is-3d-engine .marquee-track {
+  animation: none !important;
+  transform-style: preserve-3d;
+  gap: 1.05rem;
+  will-change: transform;
+}
+
+.marquee-wall.is-3d-engine .marquee-card {
+  overflow: visible;
+  width: 146px;
+  height: 204px;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transform: perspective(1000px)
+    translate3d(0, var(--arc-y, 0px), var(--arc-z, 0px))
+    rotateY(var(--arc-ry, 0deg))
+    rotateX(var(--tilt-x, 0deg))
+    scale(var(--arc-scale, 0.92));
+  opacity: var(--arc-opacity, 0.72);
+  filter: brightness(var(--arc-bright, 0.86));
+  transition: border-color 0.22s ease, box-shadow 0.28s ease;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 639px) {
+  /* Max ~3 visible cards per row on 360px-639px mobile with gentle curve */
+  .marquee-wall.is-3d-engine .marquee-card {
+    width: 118px;
+    height: 168px;
+  }
+  .marquee-row {
+    padding: 2rem 0 1rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .marquee-wall.is-3d-engine .marquee-card {
+    width: 174px;
+    height: 244px;
+  }
+}
+
+.marquee-card-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marquee-wall.is-3d-engine .marquee-card.is-center-focus {
+  z-index: 8;
+  border-color: var(--mq-accent, var(--accent));
+  box-shadow:
+    0 24px 48px color-mix(in srgb, var(--mq-accent, var(--accent)) 30%, rgb(0 0 0 / 0.44)),
+    0 0 0 1px color-mix(in srgb, var(--mq-accent, var(--accent)) 55%, transparent);
+}
+
+.marquee-wall.is-3d-engine .marquee-card-bg {
+  transform: translate3d(
+    calc(var(--arc-bg-px, 0px) + var(--px-x, 0px) * -0.5),
+    calc(var(--px-y, 0px) * -0.45),
+    0
+  ) scale(1.1);
+  transition: none;
+}
+
+/* Pop-out mascot rises cleanly ABOVE the top border on center-focused cards! */
+.marquee-wall.is-3d-engine .marquee-card-mascot {
+  z-index: 6;
+  bottom: 34px;
+  height: 76%;
+  width: 90%;
+  transform: translate3d(
+    calc(-50% + var(--px-x, 0px) * 0.7),
+    calc(var(--arc-pop-y, 0px) + var(--px-y, 0px) * 0.5),
+    36px
+  ) scale(var(--arc-mascot-scale, 1));
+  filter: drop-shadow(0 14px 20px rgb(0 0 0 / 0.54));
+  transition: filter 0.25s ease;
+}
+
+.marquee-wall.is-3d-engine .marquee-card.is-center-focus .marquee-card-mascot {
+  filter:
+    drop-shadow(0 20px 26px rgb(0 0 0 / 0.62))
+    drop-shadow(0 4px 12px color-mix(in srgb, var(--mq-accent, var(--accent)) 36%, transparent));
+}
+
+.marquee-center-caption {
+  margin: 0.35rem auto 0;
+  padding: 0.85rem 1.25rem;
+  max-width: min(560px, calc(100% - 2rem));
+  text-align: center;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--elevated) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.10);
+}
+
+.mcc-region {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mcc-name {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  margin: 0.14rem 0 0.22rem;
+  color: var(--text);
+}
+
+.mcc-greeting {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   FITUR 2: PETA NUSANTARA HIDUP (Natural Earth SVG + Clusters + Bottom Sheet)
+   -------------------------------------------------------------------------- */
+.map-section {
+  position: relative;
+}
+
+.map-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.nusantara-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+@media (min-width: 1020px) {
+  .nusantara-map-layout {
+    grid-template-columns: minmax(0, 1.68fr) minmax(300px, 0.92fr);
+    gap: 1.35rem;
+  }
+}
+
+.nusantara-map-stage {
+  position: relative;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surface) 82%, var(--canvas));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.nusantara-map-stage.is-panning {
+  cursor: grabbing;
+}
+
+.nusantara-map-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 430;
+  min-height: 240px;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nusantara-map-stage.is-panning .nusantara-map-viewport {
+  transition: none;
+}
+
+.nusantara-svg-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+}
+
+.map-islands {
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.map-trail-path {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+/* Interactive Map Markers & Clusters */
+.map-marker-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-marker-pulse {
+  fill: var(--pin-color, var(--accent));
+  opacity: 0.28;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mapPinPulse {
+    0% { transform: scale(0.9); opacity: 0.42; }
+    70% { transform: scale(2.15); opacity: 0; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
+  .map-marker-pulse {
+    animation: mapPinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+.map-marker-dot {
+  fill: var(--pin-color, var(--accent));
+  stroke: var(--canvas);
+  stroke-width: 2.2;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), r 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-marker-group:hover .map-marker-dot,
+.map-marker-group:focus-visible .map-marker-dot,
+.map-marker-group.is-selected .map-marker-dot {
+  transform: scale(1.32);
+  stroke: #fff;
+  stroke-width: 2.6;
+}
+
+.map-cluster-badge {
+  fill: var(--accent);
+  stroke: var(--canvas);
+  stroke-width: 2.4;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-marker-group:hover .map-cluster-badge,
+.map-marker-group:focus-visible .map-cluster-badge {
+  transform: scale(1.16);
+}
+
+.map-cluster-count {
+  fill: var(--accent-fg);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map-fan-spoke {
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.map-marker-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--canvas);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-hint-bar {
+  margin: 0;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--elevated) 78%, transparent);
+}
+
+/* Flying mascot spring pop-out above clicked pin */
+.map-mascot-pop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin-left: -42px;
+  margin-top: -86px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.map-mascot-pop img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.48));
+}
+
+/* Map Detail Card (Desktop side card, Mobile bottom sheet!) */
+.map-detail-card {
+  position: relative;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--elevated) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.map-sheet-handle,
+.map-detail-close {
+  display: none;
+}
+
+.map-detail-hero {
+  position: relative;
+  height: 158px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.map-detail-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-detail-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(14 11 9 / 0.16) 0%, rgb(14 11 9 / 0.82) 100%);
+}
+
+.map-detail-mascot {
+  position: absolute;
+  right: 12px;
+  bottom: -4px;
+  width: 128px;
+  height: 146px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.55));
+}
+
+.map-detail-mode {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgb(14 11 9 / 0.68);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.map-detail-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+.map-detail-region {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.map-detail-title {
+  margin: 0.18rem 0 0.26rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.38rem;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.map-detail-greeting {
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.map-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 0.9rem;
+}
+
+.map-detail-meta > div {
+  padding: 0.55rem 0.68rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  border: 1px solid var(--border);
+}
+
+.map-detail-meta dt {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.18rem;
+}
+
+.map-detail-meta dd {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.map-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.map-action-btn {
+  flex: 1 1 120px;
+  justify-content: center;
+  padding: 0.68rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+/* Mobile bottom sheet behavior (< 768px) */
+@media (max-width: 767px) {
+  .map-detail-card {
+    position: fixed;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 65;
+    max-height: 78dvh;
+    overflow-y: auto;
+    border-radius: 26px;
+    transform: translateY(112%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+
+  .map-detail-card.is-sheet-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .map-sheet-handle {
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.65);
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+
+  .map-detail-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.34);
+    background: rgb(14 11 9 / 0.65);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+}
+
+/* 20 Regional Chips Strip (Mobile + Keyboard alternative) */
+.map-chips-wrap {
+  margin-top: 1rem;
+}
+
+.map-chips-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.map-region-chips {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.5rem;
+  scrollbar-width: thin;
+}
+
+.map-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--elevated) 84%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.map-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-chip:hover {
+  border-color: var(--accent);
+}
+
+.map-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* --------------------------------------------------------------------------
+   FITUR 3: GANTI TEMA SINEMATIK (View Transitions Circle + Theme Particles)
+   -------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback smooth fade when View Transitions API is unavailable */
+html.is-theme-fade-fallback body {
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.theme-particle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.theme-particle {
+  position: fixed;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.theme-particle.kind-petal {
+  width: 14px;
+  height: 10px;
+  border-radius: 80% 10% 80% 10%;
+  background: radial-gradient(circle at 30% 30%, #fff6e5, var(--p-color, var(--accent)));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.16);
+}
+
+.theme-particle.kind-mist {
+  width: 56px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse, rgb(255 255 255 / 0.72), transparent 72%);
+  filter: blur(4px);
+}
+
+.theme-particle.kind-star {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-color, #ffe3a3);
+  box-shadow: 0 0 12px var(--p-color, #ffe3a3);
+}
+
+.theme-particle.kind-spark {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: var(--p-color, var(--accent));
+}
+
+/* Reduced Motion overrides for ALL v4.0 Cinematic Features */
+@media (prefers-reduced-motion: reduce) {
+  .hb-layer,
+  .hb-sun,
+  .hb-sun-halo,
+  .hb-mist,
+  .hero-mascot-img,
+  .map-marker-pulse {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  .marquee-wall.is-3d-engine .marquee-row {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 1rem;
+  }
+
+  .marquee-wall.is-3d-engine .marquee-card {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .marquee-wall.is-3d-engine .marquee-card-mascot {
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.2s !important;
+  }
+
+  .theme-particle-layer {
+    display: none !important;
+  }
+}
